@@ -1,0 +1,51 @@
+// Comeco do jogo: cartao "Capitulo 1 - O inicio", depois voce acorda no quarto e o irmao chama.
+#include <EasyRPG.hpp>
+
+class IntroMansao : public easyrpg::Script
+{
+    static constexpr float kCartao = 4.5f;
+    float t = -1.f; // <0: nao mostrando
+
+    void falas()
+    {
+        say("Narrador", "Mais uma noite no quarto da velha mansao. Ela serve de igreja ha muitos anos.");
+        say("Irmao", "Acorde! O padre quer falar com voce. Ele espera no altar, na nave principal.");
+        say("Irmao", "Pode explorar a mansao se quiser. Os quartos guardam coisas interessantes.");
+        showText("objetivo", "Objetivo: fale com o padre no altar", 8.f, 8.f);
+    }
+
+    void onStart() override
+    {
+        if (inventory().has("Bencao"))
+            return;
+        if (value("cap1_visto") == 0)
+        {
+            value("cap1_visto") = 1;
+            t = 0.f;
+            pauseGame(true);
+        }
+        else
+            falas();
+    }
+
+    void onUI(float dt) override
+    {
+        if (t < 0.f)
+            return;
+        t += dt;
+        const Vec2  s = screenSize();
+        const float f = t < 0.8f ? t / 0.8f : (t > kCartao - 0.8f ? (kCartao - t) / 0.8f : 1.f);
+        const auto  a = static_cast<std::uint8_t>(std::clamp(f, 0.f, 1.f) * 255);
+        drawRect(0, 0, s.x, s.y, {0, 0, 0, 255});
+        drawText("CAPITULO 1", s.x / 2.f - 130.f, s.y / 2.f - 50.f, {200, 60, 60, a}, 3.f);
+        drawText("O INICIO", s.x / 2.f - 80.f, s.y / 2.f + 10.f, {230, 230, 230, a}, 2.f);
+        if (t >= kCartao || keyPressed(Key::Enter) || keyPressed(Key::Space))
+        {
+            t = -1.f;
+            pauseGame(false);
+            falas();
+        }
+    }
+};
+
+EASYRPG_SCRIPT(IntroMansao)

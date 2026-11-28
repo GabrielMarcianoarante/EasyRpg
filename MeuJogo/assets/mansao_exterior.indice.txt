@@ -1,0 +1,26 @@
+0: grama
+1: grama escura
+2: caminho terra
+3: calcada pedra
+4: cascalho
+5: agua  [SOLIDO]
+6: grama flores
+7: telhado  [SOLIDO]
+8: telhado topo  [SOLIDO]
+9: parede mansao  [SOLIDO]
+10: janela arco  [SOLIDO]
+11: rosace/vitral  [SOLIDO]
+12: porta mansao
+13: cerca ferro  [SOLIDO]
+14: portao  [SOLIDO]
+15: arvore morta  [SOLIDO]
+16: arvore  [SOLIDO]
+17: arbusto  [SOLIDO]
+18: lapide  [SOLIDO]
+19: cruz tumulo  [SOLIDO]
+20: fonte  [SOLIDO]
+21: banco jardim  [SOLIDO]
+22: poste lampiao  [SOLIDO]
+23: degrau
+24: pilar  [SOLIDO]
+25: torre sino  [SOLIDO]

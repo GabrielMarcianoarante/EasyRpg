@@ -1,0 +1,343 @@
+#include "Graphics/src/Hud.hpp"
+#include "Resources/src/ResourceAccess.hpp"
+
+#include <SFML/Graphics/Image.hpp>
+#include <SFML/Graphics/RectangleShape.hpp>
+#include <SFML/Graphics/Sprite.hpp>
+#include <SFML/Graphics/Texture.hpp>
+#include <SFML/Graphics/VertexArray.hpp>
+
+#include <algorithm>
+#include <cstdint>
+#include <memory>
+#include <utility>
+#include <vector>
+
+namespace easyrpg::detail
+{
+namespace
+{
+// Fonte 5x7 embutida (ASCII 32..126): cada letra e 5 colunas, bit 0 = linha de cima.
+// Assim o jogo mostra texto sem precisar de nenhum arquivo de fonte.
+constexpr std::uint8_t kFont[95][5] = {
+    {0x00, 0x00, 0x00, 0x00, 0x00}, {0x00, 0x00, 0x5F, 0x00, 0x00}, {0x00, 0x07, 0x00, 0x07, 0x00},
+    {0x14, 0x7F, 0x14, 0x7F, 0x14}, {0x24, 0x2A, 0x7F, 0x2A, 0x12}, {0x23, 0x13, 0x08, 0x64, 0x62},
+    {0x36, 0x49, 0x56, 0x20, 0x50}, {0x00, 0x05, 0x03, 0x00, 0x00}, {0x00, 0x1C, 0x22, 0x41, 0x00},
+    {0x00, 0x41, 0x22, 0x1C, 0x00}, {0x2A, 0x1C, 0x7F, 0x1C, 0x2A}, {0x08, 0x08, 0x3E, 0x08, 0x08},
+    {0x00, 0x80, 0x70, 0x30, 0x00}, {0x08, 0x08, 0x08, 0x08, 0x08}, {0x00, 0x00, 0x60, 0x60, 0x00},
+    {0x20, 0x10, 0x08, 0x04, 0x02}, {0x3E, 0x51, 0x49, 0x45, 0x3E}, {0x00, 0x42, 0x7F, 0x40, 0x00},
+    {0x72, 0x49, 0x49, 0x49, 0x46}, {0x21, 0x41, 0x49, 0x4D, 0x33}, {0x18, 0x14, 0x12, 0x7F, 0x10},
+    {0x27, 0x45, 0x45, 0x45, 0x39}, {0x3C, 0x4A, 0x49, 0x49, 0x31}, {0x41, 0x21, 0x11, 0x09, 0x07},
+    {0x36, 0x49, 0x49, 0x49, 0x36}, {0x46, 0x49, 0x49, 0x29, 0x1E}, {0x00, 0x00, 0x14, 0x00, 0x00},
+    {0x00, 0x40, 0x34, 0x00, 0x00}, {0x00, 0x08, 0x14, 0x22, 0x41}, {0x14, 0x14, 0x14, 0x14, 0x14},
+    {0x00, 0x41, 0x22, 0x14, 0x08}, {0x02, 0x01, 0x59, 0x09, 0x06}, {0x3E, 0x41, 0x5D, 0x59, 0x4E},
+    {0x7C, 0x12, 0x11, 0x12, 0x7C}, {0x7F, 0x49, 0x49, 0x49, 0x36}, {0x3E, 0x41, 0x41, 0x41, 0x22},
+    {0x7F, 0x41, 0x41, 0x41, 0x3E}, {0x7F, 0x49, 0x49, 0x49, 0x41}, {0x7F, 0x09, 0x09, 0x09, 0x01},
+    {0x3E, 0x41, 0x41, 0x51, 0x73}, {0x7F, 0x08, 0x08, 0x08, 0x7F}, {0x00, 0x41, 0x7F, 0x41, 0x00},
+    {0x20, 0x40, 0x41, 0x3F, 0x01}, {0x7F, 0x08, 0x14, 0x22, 0x41}, {0x7F, 0x40, 0x40, 0x40, 0x40},
+    {0x7F, 0x02, 0x1C, 0x02, 0x7F}, {0x7F, 0x04, 0x08, 0x10, 0x7F}, {0x3E, 0x41, 0x41, 0x41, 0x3E},
+    {0x7F, 0x09, 0x09, 0x09, 0x06}, {0x3E, 0x41, 0x51, 0x21, 0x5E}, {0x7F, 0x09, 0x19, 0x29, 0x46},
+    {0x26, 0x49, 0x49, 0x49, 0x32}, {0x03, 0x01, 0x7F, 0x01, 0x03}, {0x3F, 0x40, 0x40, 0x40, 0x3F},
+    {0x1F, 0x20, 0x40, 0x20, 0x1F}, {0x3F, 0x40, 0x38, 0x40, 0x3F}, {0x63, 0x14, 0x08, 0x14, 0x63},
+    {0x03, 0x04, 0x78, 0x04, 0x03}, {0x61, 0x59, 0x49, 0x4D, 0x43}, {0x00, 0x7F, 0x41, 0x41, 0x41},
+    {0x02, 0x04, 0x08, 0x10, 0x20}, {0x00, 0x41, 0x41, 0x41, 0x7F}, {0x04, 0x02, 0x01, 0x02, 0x04},
+    {0x40, 0x40, 0x40, 0x40, 0x40}, {0x00, 0x03, 0x07, 0x08, 0x00}, {0x20, 0x54, 0x54, 0x78, 0x40},
+    {0x7F, 0x28, 0x44, 0x44, 0x38}, {0x38, 0x44, 0x44, 0x44, 0x28}, {0x38, 0x44, 0x44, 0x28, 0x7F},
+    {0x38, 0x54, 0x54, 0x54, 0x18}, {0x00, 0x08, 0x7E, 0x09, 0x02}, {0x18, 0xA4, 0xA4, 0x9C, 0x78},
+    {0x7F, 0x08, 0x04, 0x04, 0x78}, {0x00, 0x44, 0x7D, 0x40, 0x00}, {0x20, 0x40, 0x40, 0x3D, 0x00},
+    {0x7F, 0x10, 0x28, 0x44, 0x00}, {0x00, 0x41, 0x7F, 0x40, 0x00}, {0x7C, 0x04, 0x78, 0x04, 0x78},
+    {0x7C, 0x08, 0x04, 0x04, 0x78}, {0x38, 0x44, 0x44, 0x44, 0x38}, {0xFC, 0x18, 0x24, 0x24, 0x18},
+    {0x18, 0x24, 0x24, 0x18, 0xFC}, {0x7C, 0x08, 0x04, 0x04, 0x08}, {0x48, 0x54, 0x54, 0x54, 0x24},
+    {0x04, 0x04, 0x3F, 0x44, 0x24}, {0x3C, 0x40, 0x40, 0x20, 0x7C}, {0x1C, 0x20, 0x40, 0x20, 0x1C},
+    {0x3C, 0x40, 0x30, 0x40, 0x3C}, {0x44, 0x28, 0x10, 0x28, 0x44}, {0x4C, 0x90, 0x90, 0x90, 0x7C},
+    {0x44, 0x64, 0x54, 0x4C, 0x44}, {0x00, 0x08, 0x36, 0x41, 0x00}, {0x00, 0x00, 0x77, 0x00, 0x00},
+    {0x00, 0x41, 0x36, 0x08, 0x00}, {0x02, 0x01, 0x02, 0x04, 0x02}};
+
+constexpr int kCellW = 6; // 5 colunas + 1 de espaco
+constexpr int kCellH = 8;
+
+const sf::Texture& fontTexture()
+{
+    static const std::unique_ptr<sf::Texture> texture = [] {
+        sf::Image image(sf::Vector2u{95u * kCellW, kCellH}, sf::Color::Transparent);
+        for (unsigned g = 0; g < 95; ++g)
+            for (unsigned col = 0; col < 5; ++col)
+                for (unsigned row = 0; row < 8; ++row)
+                    if (kFont[g][col] & (1u << row))
+                        image.setPixel({g * kCellW + col, row}, sf::Color::White);
+        auto t = std::make_unique<sf::Texture>();
+        if (!t->loadFromImage(image))
+            return std::unique_ptr<sf::Texture>();
+        return t;
+    }();
+    static const sf::Texture empty;
+    return texture ? *texture : empty;
+}
+
+// Troca letras acentuadas pela letra simples (a fonte so tem ASCII).
+std::string foldAccents(const std::string& text)
+{
+    std::string out;
+    for (std::size_t i = 0; i < text.size();)
+    {
+        const auto c = static_cast<unsigned char>(text[i]);
+        if (c < 0x80)
+        {
+            out += static_cast<char>(c);
+            ++i;
+            continue;
+        }
+        unsigned cp = 0;
+        int      len = 1;
+        if ((c & 0xE0) == 0xC0 && i + 1 < text.size())
+        {
+            cp = ((c & 0x1Fu) << 6) | (static_cast<unsigned char>(text[i + 1]) & 0x3Fu);
+            len = 2;
+        }
+        else if ((c & 0xF0) == 0xE0)
+            len = 3;
+        else if ((c & 0xF8) == 0xF0)
+            len = 4;
+        i += static_cast<std::size_t>(len);
+        char base = '?';
+        if (cp >= 0xC0 && cp <= 0xC5) base = 'A';
+        else if (cp == 0xC7) base = 'C';
+        else if (cp >= 0xC8 && cp <= 0xCB) base = 'E';
+        else if (cp >= 0xCC && cp <= 0xCF) base = 'I';
+        else if (cp == 0xD1) base = 'N';
+        else if ((cp >= 0xD2 && cp <= 0xD6)) base = 'O';
+        else if (cp >= 0xD9 && cp <= 0xDC) base = 'U';
+        else if (cp >= 0xE0 && cp <= 0xE5) base = 'a';
+        else if (cp == 0xE7) base = 'c';
+        else if (cp >= 0xE8 && cp <= 0xEB) base = 'e';
+        else if (cp >= 0xEC && cp <= 0xEF) base = 'i';
+        else if (cp == 0xF1) base = 'n';
+        else if (cp >= 0xF2 && cp <= 0xF6) base = 'o';
+        else if (cp >= 0xF9 && cp <= 0xFC) base = 'u';
+        out += base;
+    }
+    return out;
+}
+
+float textWidth(const std::string& text, float scale)
+{
+    return static_cast<float>(foldAccents(text).size() * kCellW) * scale;
+}
+
+void drawText(sf::RenderTarget& target, const std::string& text, sf::Vector2f position, float scale, sf::Color color)
+{
+    const sf::Texture& texture = fontTexture();
+    if (texture.getSize().x == 0)
+        return;
+    sf::VertexArray quads(sf::PrimitiveType::Triangles);
+    float           x = position.x;
+    for (const char ch : foldAccents(text))
+    {
+        const int glyph = (ch >= 32 && ch <= 126) ? ch - 32 : '?' - 32;
+        const float u = static_cast<float>(glyph * kCellW);
+        const sf::Vector2f p0{x, position.y}, p1{x + kCellW * scale, position.y},
+            p2{x + kCellW * scale, position.y + kCellH * scale}, p3{x, position.y + kCellH * scale};
+        const sf::Vector2f t0{u, 0.f}, t1{u + kCellW, 0.f}, t2{u + kCellW, kCellH}, t3{u, kCellH};
+        quads.append({p0, color, t0});
+        quads.append({p1, color, t1});
+        quads.append({p2, color, t2});
+        quads.append({p0, color, t0});
+        quads.append({p2, color, t2});
+        quads.append({p3, color, t3});
+        x += kCellW * scale;
+    }
+    sf::RenderStates states;
+    states.texture = &texture;
+    target.draw(quads, states);
+}
+
+void drawBox(sf::RenderTarget& target, sf::Vector2f position, sf::Vector2f size)
+{
+    sf::RectangleShape box(size);
+    box.setPosition(position);
+    box.setFillColor(sf::Color(15, 15, 30, 225));
+    box.setOutlineColor(sf::Color(230, 230, 255));
+    box.setOutlineThickness(2.f);
+    target.draw(box);
+}
+} // namespace
+
+void drawHud(sf::RenderTarget& target, Vec2 logical, const Inventory& inventory, const std::string& message,
+             const std::pair<std::string, std::string>* dialogue, ResourceManager& resources)
+{
+    const float scale = std::max(1.f, std::floor(logical.y / 320.f)); // texto cresce com a tela
+    const float lineH = 12.f * scale;
+
+    if (inventory.isOpen())
+    {
+        const auto& items = inventory.items();
+        const float width = std::min(logical.x - 20.f, 220.f * scale);
+        const float height = lineH * static_cast<float>(std::max<std::size_t>(items.size(), 1) + 2) + 8.f * scale;
+        const sf::Vector2f origin{(logical.x - width) / 2.f, (logical.y - height) / 2.f};
+        drawBox(target, origin, {width, height});
+        drawText(target, "MOCHILA (I fecha)", {origin.x + 8.f * scale, origin.y + 6.f * scale},
+                 scale, sf::Color(255, 220, 90));
+        float y = origin.y + 6.f * scale + lineH * 1.5f;
+        if (items.empty())
+            drawText(target, "(vazia)", {origin.x + 8.f * scale, y}, scale, sf::Color(170, 170, 190));
+        for (const InventoryItem& item : items)
+        {
+            float x = origin.x + 8.f * scale;
+            if (!item.icon.empty())
+                if (const sf::Texture* icon = ResourceAccess::texture(resources, item.icon))
+                {
+                    sf::Sprite sprite(*icon);
+                    const auto size = icon->getSize();
+                    const float fit = (lineH - 2.f) / static_cast<float>(std::max({size.x, size.y, 1u}));
+                    sprite.setScale({fit, fit});
+                    sprite.setPosition({x, y - 1.f});
+                    target.draw(sprite);
+                    x += lineH + 4.f * scale;
+                }
+            drawText(target, item.name, {x, y}, scale, sf::Color::White);
+            const std::string amount = "x" + std::to_string(item.count);
+            drawText(target, amount, {origin.x + width - 8.f * scale - textWidth(amount, scale), y}, scale,
+                     sf::Color(150, 255, 150));
+            y += lineH;
+        }
+    }
+
+    if (dialogue)
+    {
+        const float width = logical.x - 24.f * scale;
+        const auto  perLine = static_cast<std::size_t>(std::max(8.f, (width - 20.f * scale) / (kCellW * scale)));
+        // quebra o texto em linhas sem cortar palavras
+        std::vector<std::string> lines;
+        std::string              line, word;
+        const std::string        text = foldAccents(dialogue->second) + " ";
+        for (const char ch : text)
+        {
+            if (ch != ' ' && ch != '\n')
+            {
+                word += ch;
+                continue;
+            }
+            if (!line.empty() && line.size() + 1 + word.size() > perLine)
+                lines.push_back(std::exchange(line, ""));
+            line += (line.empty() ? "" : " ") + word;
+            word.clear();
+            if (ch == '\n')
+                lines.push_back(std::exchange(line, ""));
+        }
+        if (!line.empty())
+            lines.push_back(line);
+        const float rows = static_cast<float>(lines.size() + (dialogue->first.empty() ? 0 : 1));
+        const float height = lineH * (rows + 1.f) + 10.f * scale;
+        const sf::Vector2f origin{12.f * scale, logical.y - height - 10.f * scale};
+        drawBox(target, origin, {width, height});
+        float y = origin.y + 6.f * scale;
+        if (!dialogue->first.empty())
+        {
+            drawText(target, dialogue->first, {origin.x + 10.f * scale, y}, scale, sf::Color(255, 220, 90));
+            y += lineH;
+        }
+        for (const auto& l : lines)
+        {
+            drawText(target, l, {origin.x + 10.f * scale, y}, scale, sf::Color::White);
+            y += lineH;
+        }
+        drawText(target, "[Enter]", {origin.x + width - 10.f * scale - textWidth("[Enter]", scale), origin.y + height - lineH},
+                 scale, sf::Color(150, 255, 150));
+    }
+    else if (!message.empty())
+    {
+        const float width = std::min(logical.x - 20.f, textWidth(message, scale) + 20.f * scale);
+        const float height = lineH + 10.f * scale;
+        const sf::Vector2f origin{(logical.x - width) / 2.f, logical.y - height - 12.f * scale};
+        drawBox(target, origin, {width, height});
+        drawText(target, message, {origin.x + 10.f * scale, origin.y + 5.f * scale}, scale, sf::Color::White);
+    }
+}
+
+void drawUi(sf::RenderTarget& target, Vec2 logical, const std::map<std::string, HudText>& texts,
+            const std::map<std::string, HudBar>& bars, const Choice& choice)
+{
+    const float scale = std::max(1.f, std::floor(logical.y / 320.f));
+    const float lineH = 12.f * scale;
+
+    for (const auto& [key, bar] : bars)
+    {
+        const sf::Vector2f size{bar.width, 5.f * scale};
+        sf::RectangleShape back(size);
+        back.setPosition({bar.x, bar.y});
+        back.setFillColor(sf::Color(20, 20, 30, 220));
+        back.setOutlineColor(sf::Color(230, 230, 255));
+        back.setOutlineThickness(1.f);
+        target.draw(back);
+        sf::RectangleShape fill({size.x * bar.fraction, size.y});
+        fill.setPosition({bar.x, bar.y});
+        fill.setFillColor(sf::Color(bar.color.r, bar.color.g, bar.color.b, bar.color.a));
+        target.draw(fill);
+    }
+    for (const auto& [key, t] : texts)
+        drawText(target, t.text, {t.x, t.y}, scale, sf::Color(t.color.r, t.color.g, t.color.b, t.color.a));
+
+    if (!choice.open)
+        return;
+    float widest = textWidth(choice.prompt, scale);
+    for (const auto& option : choice.options)
+        widest = std::max(widest, textWidth("> " + option, scale));
+    const float width = widest + 24.f * scale;
+    const float rows = static_cast<float>(choice.options.size() + (choice.prompt.empty() ? 0 : 1));
+    const float height = lineH * rows + 12.f * scale;
+    const sf::Vector2f origin{logical.x - width - 12.f * scale, logical.y - height - 10.f * scale};
+    drawBox(target, origin, {width, height});
+    float y = origin.y + 6.f * scale;
+    if (!choice.prompt.empty())
+    {
+        drawText(target, choice.prompt, {origin.x + 12.f * scale, y}, scale, sf::Color(255, 220, 90));
+        y += lineH;
+    }
+    for (std::size_t i = 0; i < choice.options.size(); ++i)
+    {
+        const bool on = static_cast<int>(i) == choice.cursor;
+        drawText(target, (on ? "> " : "  ") + choice.options[i], {origin.x + 12.f * scale, y}, scale,
+                 on ? sf::Color(150, 255, 150) : sf::Color::White);
+        y += lineH;
+    }
+}
+
+void drawCanvas(sf::RenderTarget& target, const Canvas& canvas, ResourceManager& resources)
+{
+    for (const CanvasCmd& c : canvas.commands())
+    {
+        const sf::Color fill(c.fill.r, c.fill.g, c.fill.b, c.fill.a);
+        switch (c.type)
+        {
+        case CanvasCmd::Type::Rect:
+        {
+            sf::RectangleShape box({c.w, c.h});
+            box.setPosition({c.x, c.y});
+            box.setFillColor(fill);
+            if (c.thickness > 0.f)
+            {
+                box.setOutlineColor(sf::Color(c.outline.r, c.outline.g, c.outline.b, c.outline.a));
+                box.setOutlineThickness(c.thickness);
+            }
+            target.draw(box);
+            break;
+        }
+        case CanvasCmd::Type::Text:
+            drawText(target, c.text, {c.x, c.y}, c.scale, fill);
+            break;
+        case CanvasCmd::Type::Image:
+            if (const sf::Texture* texture = ResourceAccess::texture(resources, c.text))
+            {
+                sf::Sprite sprite(*texture);
+                const auto size = texture->getSize();
+                if (c.w > 0.f && c.h > 0.f && size.x > 0 && size.y > 0)
+                    sprite.setScale({c.w / static_cast<float>(size.x), c.h / static_cast<float>(size.y)});
+                sprite.setPosition({c.x, c.y});
+                sprite.setColor(fill);
+                target.draw(sprite);
+            }
+            break;
+        }
+    }
+}
+} // namespace easyrpg::detail
