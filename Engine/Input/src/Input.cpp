@@ -22,9 +22,16 @@ bool read(const Array& a, Enum value)
 }
 } // namespace
 
-bool Input::isKeyDown(Key key) const { return read(m_keys.down, key); }
-bool Input::wasKeyPressed(Key key) const { return read(m_keys.pressed, key); }
-bool Input::wasKeyReleased(Key key) const { return read(m_keys.released, key); }
+bool Input::isKeyDown(Key key) const { return read(m_keys.down, phys(key)); }
+bool Input::wasKeyPressed(Key key) const { return read(m_keys.pressed, phys(key)); }
+bool Input::wasKeyReleased(Key key) const { return read(m_keys.released, phys(key)); }
+std::optional<Key> Input::firstRawPressed() const
+{
+    for (std::size_t i = 0; i < m_keys.pressed.size(); ++i)
+        if (m_keys.pressed[i])
+            return static_cast<Key>(i);
+    return std::nullopt;
+}
 bool Input::isMouseDown(MouseButton b) const { return read(m_buttons.down, b); }
 bool Input::wasMousePressed(MouseButton b) const { return read(m_buttons.pressed, b); }
 bool Input::wasMouseReleased(MouseButton b) const { return read(m_buttons.released, b); }

@@ -181,6 +181,23 @@ class Examinar : public easyrpg::Script
         if (c == "arvore") return {
             "Mira: Uma arvore seca. Um corvo nos observa dos galhos.^Aren: Ele me julgou. Senti o olhar.^Mira: Voce se julga sozinho, nao precisa de corvo.",
             "Mira: Marcas de corda no galho mais forte.^Aren: ...Vamos pra outro lugar. Qualquer outro."};
+        if (c == "cama") return {
+            "Mira: Lencois frios, esticados. Ninguem dorme aqui ha muito tempo.^Aren: Ou dormiu e nao acordou.^Mira: Ren.^Aren: Eu sei, eu sei."};
+        if (c == "bau") return {
+            "Aren: Trancado. Nem a ferrugem cedeu.^Mira: Se fosse para abrir, a chave estaria por perto.^Aren: Anotado: procurar chave."};
+        if (c == "vaso") return {
+            "Mira: Um vaso rachado, cheio de poeira cinza.^Aren: Antes tinha flor. Da pra ver o anel da agua.",
+            "Aren: Nao tem nada dentro. Eu olhei. Duas vezes.^Mira: E um vaso, Ren."};
+        if (c == "planta") return {
+            "Mira: Uma planta viva. Aqui, no meio disso tudo.^Aren: Entao alguem ainda rega. Ou ela e teimosa.^Mira: Gosto dela."};
+        if (c == "tocha") return {
+            "Aren: A chama nao falha. Nem oleo tem.^Mira: Nao encosta nela.^Aren: Estou a um metro, Mi."};
+        if (c == "estandarte") return {
+            "Mira: Um estandarte desbotado, com um simbolo que nao conheco.^Aren: Parece o brasao de uma familia que nao existe mais."};
+        if (c == "vela") return {
+            "Mira: A cera derreteu em camadas, uma noite por camada.^Aren: Alguem velou aqui por muito tempo."};
+        if (c == "boneca") return {
+            "Mira: Um pergaminho enrolado, preso por um fio.^Aren: Nao abre. Meu instinto diz que nao abre.^Mira: O seu instinto so serve pra correr."};
         { auto t = textosCap2(c); if (!t.empty()) return t; }
         return {"..."};
     }

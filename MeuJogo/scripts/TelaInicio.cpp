@@ -18,7 +18,7 @@ class TelaInicio : public easyrpg::Script
     static constexpr const char* kSubtitulo = "NINGUEM FICA SOZINHO";
     static constexpr const char* kRodape = "(c) Brothers Bros Studio. Todos os direitos reservados.";
     static constexpr const char* kVersao = "Capitulo 1  -  v0.5";
-    static constexpr const char* kMusica = "inicio.mp3";
+    static constexpr const char* kMusica = "titulo.wav";
     static constexpr float kDurEstudio = 4.2f; // segundos de cada etapa da abertura
     static constexpr float kDurAviso = 6.0f;
     static constexpr float kDurCarga = 5.0f;

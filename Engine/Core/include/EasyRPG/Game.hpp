@@ -54,6 +54,7 @@ public:
     SceneManager&    scenes() { return m_scenes; }
     ResourceManager& resources() { return m_resources; }
     const Input&     input() const { return m_input; }
+    Input&           inputMutable() { return m_input; }
     Camera&          camera() { return m_camera; }
     /// Mochila do jogo (vale para todas as cenas).
     Inventory&       inventory() { return m_inventory; }

@@ -9,90 +9,94 @@
     255
   ],
   "camera": {
-    "zoom": 3,
+    "zoom": 3.0,
     "follow": "player",
-    "smooth": 0,
+    "smooth": 6.0,
     "clampToMap": true
   },
   "tilemaps": [
     {
       "name": "chao",
-      "tileset": "casa_assombrada.png",
+      "tileset": "mansao.png",
       "tileSize": 16,
       "position": [
-        0,
-        0
+        0.0,
+        0.0
       ],
       "layer": -10,
       "visible": true,
       "solid": [
-        5,
-        6,
         7,
         8,
         9,
         10,
         11,
-        13,
-        15,
+        12,
+        17,
         18,
         19,
         20,
         21,
+        22,
         23,
         24,
-        25,
+        26,
+        27,
+        28,
+        29,
+        30,
         31,
-        32,
         33,
-        38,
-        39
+        34,
+        35,
+        36,
+        37,
+        40,
+        59,
+        62,
+        64
       ],
       "tiles": [
         [
-          0,
-          1,
-          3,
-          0,
-          0,
-          0,
-          3,
-          0,
-          0,
-          0,
-          0,
-          3,
-          0,
-          1,
-          0,
-          3
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
         ],
         [
-          1,
-          0,
-          0,
-          0,
-          3,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          3,
-          0,
-          1,
-          0,
-          3
+          7,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          7
         ],
         [
+          7,
           0,
-          0,
-          0,
-          3,
-          0,
-          0,
-          0,
+          1,
           0,
           0,
           0,
@@ -100,246 +104,258 @@
           0,
           0,
           0,
+          1,
           0,
-          0
+          1,
+          0,
+          0,
+          7
         ],
         [
-          3,
+          7,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
           0,
           1,
           0,
-          3,
           0,
-          0,
-          3,
           1,
-          0,
-          0,
-          0,
-          0
+          7
         ],
         [
+          7,
+          0,
+          1,
+          1,
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
           0,
           0,
           0,
           1,
-          0,
-          0,
-          0,
-          3,
-          0,
-          1,
-          3,
-          0,
-          0,
-          3,
-          0,
-          0
+          7
         ],
         [
-          1,
+          7,
           0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          1,
-          1,
-          3,
           1,
           0,
           0,
           3,
-          0
+          3,
+          3,
+          3,
+          3,
+          3,
+          1,
+          0,
+          1,
+          0,
+          7
         ],
         [
+          7,
+          1,
+          0,
+          0,
+          1,
+          3,
+          3,
+          3,
+          3,
+          3,
           3,
           1,
           0,
           0,
-          1,
           0,
-          0,
-          0,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          3,
-          3
+          7
         ],
         [
-          1,
-          0,
-          3,
-          0,
-          0,
-          1,
-          0,
-          0,
+          7,
           0,
           1,
           0,
           0,
           3,
+          3,
+          3,
+          3,
+          3,
+          3,
           0,
           0,
-          0
+          0,
+          0,
+          7
         ],
         [
+          7,
           0,
           1,
-          0,
+          1,
+          1,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
           1,
           1,
           0,
           0,
-          0,
-          0,
-          3,
-          0,
-          0,
-          0,
-          3,
-          3,
-          1
+          7
         ],
         [
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
+          7,
           1,
-          4,
-          4,
-          4,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1
-        ],
-        [
-          0,
-          0,
-          0,
+          1,
+          1,
           0,
           0,
           0,
           0,
           4,
-          4,
-          4,
-          3,
           0,
+          0,
+          1,
           1,
           0,
           0,
-          0
+          7
         ],
         [
+          7,
           0,
-          0,
-          0,
-          1,
-          1,
-          3,
           0,
           1,
           0,
           0,
+          1,
+          0,
+          4,
           0,
           0,
-          3,
+          0,
+          1,
           0,
           0,
-          3
+          7
+        ],
+        [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          4,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
         ]
       ]
     },
     {
       "name": "objetos",
-      "tileset": "casa_assombrada.png",
+      "tileset": "mansao.png",
       "tileSize": 16,
       "position": [
-        0,
-        0
+        0.0,
+        0.0
       ],
       "layer": -5,
       "visible": true,
       "solid": [
-        5,
-        6,
         7,
         8,
         9,
         10,
         11,
-        13,
-        15,
+        12,
+        17,
         18,
         19,
         20,
         21,
+        22,
         23,
         24,
-        25,
+        26,
+        27,
+        28,
+        29,
+        30,
         31,
-        32,
         33,
-        38,
-        39
+        34,
+        35,
+        36,
+        37,
+        40,
+        59,
+        62,
+        64
       ],
       "tiles": [
         [
-          7,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          6,
-          7
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
         ],
         [
-          7,
-          7,
-          7,
-          7,
+          -1,
+          -1,
+          -1,
+          -1,
           11,
-          7,
-          7,
-          7,
-          18,
-          7,
-          7,
+          -1,
+          12,
+          -1,
+          34,
+          -1,
+          -1,
           10,
-          7,
-          7,
-          7,
-          7
+          -1,
+          -1,
+          -1,
+          -1
         ],
         [
-          7,
-          16,
+          -1,
+          43,
           -1,
           -1,
           -1,
@@ -352,86 +368,28 @@
           -1,
           -1,
           -1,
-          17,
-          7
+          44,
+          -1
         ],
         [
-          7,
-          -1,
-          31,
           -1,
           -1,
+          35,
           -1,
           -1,
           -1,
           -1,
           -1,
           -1,
-          -1,
-          -1,
-          20,
-          -1,
-          7
-        ],
-        [
-          7,
-          -1,
-          -1,
-          -1,
-          -1,
-          -1,
-          -1,
-          -1,
-          -1,
-          33,
-          -1,
-          -1,
-          -1,
-          -1,
-          -1,
-          7
-        ],
-        [
-          7,
-          -1,
-          -1,
-          -1,
-          -1,
-          -1,
-          -1,
-          -1,
-          -1,
-          -1,
-          -1,
-          -1,
-          -1,
-          -1,
-          -1,
-          7
-        ],
-        [
-          7,
           -1,
           -1,
           -1,
           -1,
           23,
           -1,
-          -1,
-          -1,
-          -1,
-          -1,
-          -1,
-          -1,
-          -1,
-          -1,
-          7
+          -1
         ],
         [
-          7,
-          -1,
-          -1,
-          34,
           -1,
           -1,
           -1,
@@ -441,12 +399,15 @@
           -1,
           -1,
           -1,
+          36,
           -1,
           -1,
-          7
+          -1,
+          -1,
+          -1,
+          -1
         ],
         [
-          7,
           -1,
           -1,
           -1,
@@ -458,13 +419,19 @@
           -1,
           -1,
           -1,
-          25,
           -1,
           -1,
-          7
+          -1,
+          -1,
+          -1
         ],
         [
-          7,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          24,
           -1,
           -1,
           -1,
@@ -474,15 +441,9 @@
           -1,
           -1,
           -1,
-          -1,
-          -1,
-          -1,
-          -1,
-          -1,
-          7
+          -1
         ],
         [
-          7,
           -1,
           -1,
           -1,
@@ -497,60 +458,123 @@
           -1,
           -1,
           -1,
-          7
+          -1,
+          -1
         ],
         [
-          7,
-          7,
-          7,
-          7,
-          7,
-          7,
-          7,
-          7,
-          12,
-          7,
-          7,
-          7,
-          7,
-          7,
-          7,
-          7
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          31,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          37,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          37,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
         ]
       ]
     },
     {
       "name": "topo",
-      "tileset": "casa_assombrada.png",
+      "tileset": "mansao.png",
       "tileSize": 16,
       "position": [
-        0,
-        0
+        0.0,
+        0.0
       ],
       "layer": 10000,
       "visible": true,
       "solid": [
-        5,
-        6,
         7,
         8,
         9,
         10,
         11,
-        13,
-        15,
+        12,
+        17,
         18,
         19,
         20,
         21,
+        22,
         23,
         24,
-        25,
+        26,
+        27,
+        28,
+        29,
+        30,
         31,
-        32,
         33,
-        38,
-        39
+        34,
+        35,
+        36,
+        37,
+        40,
+        59,
+        62,
+        64
       ],
       "tiles": [
         [
@@ -778,113 +802,112 @@
       "name": "entrada_casa",
       "texture": "",
       "position": [
-        128,
-        144
+        128.0,
+        144.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 0,
       "visible": true,
       "collider": {
         "enabled": false,
         "solid": false,
         "offset": [
-          0,
-          0
+          0.0,
+          0.0
         ],
         "size": [
-          16,
-          16
+          16.0,
+          16.0
         ]
-      },
-      "script": ""
+      }
     },
     {
       "id": 2,
       "name": "player",
       "texture": "hero.png",
+      "script": "Jogador",
       "position": [
-        128,
-        144
+        128.0,
+        144.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 30,
       "visible": true,
       "collider": {
         "enabled": true,
         "solid": true,
         "offset": [
-          3,
-          13
+          3.0,
+          13.0
         ],
         "size": [
-          10,
-          7
+          10.0,
+          7.0
         ]
-      },
-      "script": "Jogador"
+      }
     },
     {
       "id": 3,
       "name": "sair_praca2",
       "texture": "",
+      "script": "PortaTabela",
       "position": [
-        128,
-        178
+        128.0,
+        178.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 0,
       "visible": true,
       "collider": {
         "enabled": true,
         "solid": false,
         "offset": [
-          0,
-          0
+          0.0,
+          0.0
         ],
         "size": [
-          16,
-          12
+          16.0,
+          12.0
         ]
-      },
-      "script": "PortaTabela"
+      }
     },
     {
       "id": 6,
       "name": "wall_top",
       "texture": "",
       "position": [
-        0,
-        -16
+        0.0,
+        -16.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 0,
       "visible": true,
       "collider": {
         "enabled": true,
         "solid": true,
         "offset": [
-          0,
-          0
+          0.0,
+          0.0
         ],
         "size": [
-          256,
-          16
+          256.0,
+          16.0
         ]
       }
     },
@@ -893,26 +916,26 @@
       "name": "wall_bottom",
       "texture": "",
       "position": [
-        0,
-        192
+        0.0,
+        192.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 0,
       "visible": true,
       "collider": {
         "enabled": true,
         "solid": true,
         "offset": [
-          0,
-          0
+          0.0,
+          0.0
         ],
         "size": [
-          256,
-          16
+          256.0,
+          16.0
         ]
       }
     },
@@ -921,26 +944,26 @@
       "name": "wall_left",
       "texture": "",
       "position": [
-        -16,
-        0
+        -16.0,
+        0.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 0,
       "visible": true,
       "collider": {
         "enabled": true,
         "solid": true,
         "offset": [
-          0,
-          0
+          0.0,
+          0.0
         ],
         "size": [
-          16,
-          192
+          16.0,
+          192.0
         ]
       }
     },
@@ -949,26 +972,26 @@
       "name": "wall_right",
       "texture": "",
       "position": [
-        256,
-        0
+        256.0,
+        0.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 0,
       "visible": true,
       "collider": {
         "enabled": true,
         "solid": true,
         "offset": [
-          0,
-          0
+          0.0,
+          0.0
         ],
         "size": [
-          16,
-          192
+          16.0,
+          192.0
         ]
       }
     },
@@ -976,436 +999,635 @@
       "id": 10,
       "name": "janela_1",
       "texture": "",
+      "script": "Examinar",
       "position": [
-        64,
-        16
+        64.0,
+        16.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 20,
       "visible": true,
       "collider": {
         "enabled": false,
         "solid": false,
         "offset": [
-          0,
-          0
+          0.0,
+          0.0
         ],
         "size": [
-          16,
-          16
+          16.0,
+          16.0
         ]
-      },
-      "script": "Examinar"
+      }
     },
     {
       "id": 11,
       "name": "retrato_1",
       "texture": "",
+      "script": "Examinar",
       "position": [
-        128,
-        16
+        128.0,
+        16.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 20,
       "visible": true,
       "collider": {
         "enabled": false,
         "solid": false,
         "offset": [
-          0,
-          0
+          0.0,
+          0.0
         ],
         "size": [
-          16,
-          16
+          16.0,
+          16.0
         ]
-      },
-      "script": "Examinar"
+      }
     },
     {
       "id": 12,
       "name": "grade_1",
       "texture": "",
+      "script": "Examinar",
       "position": [
-        176,
-        16
+        176.0,
+        16.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 20,
       "visible": true,
       "collider": {
         "enabled": false,
         "solid": false,
         "offset": [
-          0,
-          0
+          0.0,
+          0.0
         ],
         "size": [
-          16,
-          16
+          16.0,
+          16.0
         ]
-      },
-      "script": "Examinar"
+      }
     },
     {
       "id": 13,
       "name": "teia_1",
       "texture": "",
+      "script": "Examinar",
       "position": [
-        16,
-        32
+        16.0,
+        32.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 20,
       "visible": true,
       "collider": {
         "enabled": false,
         "solid": false,
         "offset": [
-          0,
-          0
+          0.0,
+          0.0
         ],
         "size": [
-          16,
-          16
+          16.0,
+          16.0
         ]
-      },
-      "script": "Examinar"
+      }
     },
     {
       "id": 14,
       "name": "ossos_1",
       "texture": "",
+      "script": "Examinar",
       "position": [
-        224,
-        32
+        224.0,
+        32.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 20,
       "visible": true,
       "collider": {
         "enabled": false,
         "solid": false,
         "offset": [
-          0,
-          0
+          0.0,
+          0.0
         ],
         "size": [
-          16,
-          16
+          16.0,
+          16.0
         ]
-      },
-      "script": "Examinar"
+      }
     },
     {
       "id": 15,
       "name": "lareira_1",
       "texture": "",
+      "script": "Examinar",
       "position": [
-        32,
-        48
+        32.0,
+        48.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 20,
       "visible": true,
       "collider": {
         "enabled": false,
         "solid": false,
         "offset": [
-          0,
-          0
+          0.0,
+          0.0
         ],
         "size": [
-          16,
-          16
+          16.0,
+          16.0
         ]
-      },
-      "script": "Examinar"
+      }
     },
     {
       "id": 16,
       "name": "estante_1",
       "texture": "",
+      "script": "Examinar",
       "position": [
-        208,
-        48
+        208.0,
+        48.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 20,
       "visible": true,
       "collider": {
         "enabled": false,
         "solid": false,
         "offset": [
-          0,
-          0
+          0.0,
+          0.0
         ],
         "size": [
-          16,
-          16
+          16.0,
+          16.0
         ]
-      },
-      "script": "Examinar"
+      }
     },
     {
       "id": 17,
       "name": "Bau_Moeda_1",
       "texture": "",
+      "script": "Bau",
       "position": [
-        144,
-        64
+        144.0,
+        64.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 20,
       "visible": true,
       "collider": {
         "enabled": true,
         "solid": false,
         "offset": [
-          0,
-          0
+          0.0,
+          0.0
         ],
         "size": [
-          16,
-          16
+          16.0,
+          16.0
         ]
-      },
-      "script": "Bau"
+      }
     },
     {
       "id": 18,
       "name": "mesa_1",
       "texture": "",
+      "script": "Examinar",
       "position": [
-        80,
-        96
+        80.0,
+        96.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 20,
       "visible": true,
       "collider": {
         "enabled": false,
         "solid": false,
         "offset": [
-          0,
-          0
+          0.0,
+          0.0
         ],
         "size": [
-          16,
-          16
+          16.0,
+          16.0
         ]
-      },
-      "script": "Examinar"
+      }
     },
     {
       "id": 19,
       "name": "retrato_2",
       "texture": "",
+      "script": "Examinar",
       "position": [
-        48,
-        112
+        48.0,
+        112.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 20,
       "visible": true,
       "collider": {
         "enabled": false,
         "solid": false,
         "offset": [
-          0,
-          0
+          0.0,
+          0.0
         ],
         "size": [
-          16,
-          16
+          16.0,
+          16.0
         ]
-      },
-      "script": "Examinar"
+      }
     },
     {
       "id": 20,
       "name": "lampada_1",
       "texture": "",
+      "script": "Examinar",
       "position": [
-        192,
-        128
+        192.0,
+        128.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 20,
       "visible": true,
       "collider": {
         "enabled": false,
         "solid": false,
         "offset": [
-          0,
-          0
+          0.0,
+          0.0
         ],
         "size": [
-          16,
-          16
+          16.0,
+          16.0
         ]
-      },
-      "script": "Examinar"
+      }
     },
     {
       "id": 21,
       "name": "Papel_11",
       "texture": "papel.png",
+      "script": "Papel",
       "position": [
-        176,
-        64
+        176.0,
+        64.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 20,
       "visible": true,
       "collider": {
         "enabled": true,
         "solid": false,
         "offset": [
-          0,
-          0
+          0.0,
+          0.0
         ],
         "size": [
-          16,
-          16
+          16.0,
+          16.0
         ]
-      },
-      "script": "Papel"
+      }
     },
     {
       "id": 22,
       "name": "Eremita",
       "texture": "cultista.png",
+      "script": "Aldeao",
       "position": [
-        48,
-        72
+        48.0,
+        72.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 30,
       "visible": true,
       "collider": {
         "enabled": true,
         "solid": true,
         "offset": [
-          2,
-          10
+          2.0,
+          10.0
         ],
         "size": [
-          12,
-          10
+          12.0,
+          10.0
         ]
-      },
-      "script": "Aldeao"
+      }
     },
     {
       "id": 23,
       "name": "menu_pausa",
       "texture": "",
+      "script": "MenuPausa",
       "position": [
-        0,
-        0
+        0.0,
+        0.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 20,
       "visible": true,
       "collider": {
         "enabled": false,
         "solid": false,
         "offset": [
-          0,
-          0
+          0.0,
+          0.0
         ],
         "size": [
-          16,
-          16
+          16.0,
+          16.0
         ]
-      },
-      "script": "MenuPausa"
+      }
     },
     {
       "id": 24,
       "name": "momentos",
       "texture": "",
+      "script": "Momentos",
       "position": [
-        0,
-        0
+        0.0,
+        0.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 20,
       "visible": true,
       "collider": {
         "enabled": false,
         "solid": false,
         "offset": [
-          0,
-          0
+          0.0,
+          0.0
         ],
         "size": [
-          16,
-          16
+          16.0,
+          16.0
         ]
-      },
-      "script": "Momentos"
+      }
+    },
+    {
+      "id": 25,
+      "name": "escuro",
+      "texture": "ambiente_escuro_casa.png",
+      "position": [
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 5000,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "name": "luz_0",
+      "texture": "brilho_quente.png",
+      "position": [
+        8.0,
+        24.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 5001,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "name": "luz_j4",
+      "texture": "brilho_janela.png",
+      "position": [
+        52.0,
+        14.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 5001,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "name": "luz_j11",
+      "texture": "brilho_janela.png",
+      "position": [
+        164.0,
+        14.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 5001,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "name": "estandarte_29",
+      "texture": "",
+      "script": "Examinar",
+      "position": [
+        96.0,
+        16.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 20,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "name": "planta_30",
+      "texture": "",
+      "script": "Examinar",
+      "position": [
+        16.0,
+        160.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 20,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "name": "planta_31",
+      "texture": "",
+      "script": "Examinar",
+      "position": [
+        224.0,
+        160.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 20,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
     }
   ]
 }

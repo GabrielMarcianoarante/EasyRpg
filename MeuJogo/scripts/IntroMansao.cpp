@@ -1,10 +1,11 @@
 // Comeco do jogo: cartao "Capitulo 1 - O inicio", depois voce acorda no quarto e o irmao chama.
-#include <EasyRPG.hpp>
+#include "Controles.hpp"
 
-class IntroMansao : public easyrpg::Script
+class IntroMansao : public ControlesBase
 {
     static constexpr float kCartao = 4.5f;
     float t = -1.f; // <0: nao mostrando
+    bool  tutorial = false; // tela de "como jogar" (so na 1a vez; Esc pula)
 
     void falas()
     {
@@ -16,6 +17,7 @@ class IntroMansao : public easyrpg::Script
 
     void onStart() override
     {
+        carregarControles();
         if (inventory().has("Bencao"))
             return;
         if (value("cap1_visto") == 0)
@@ -30,6 +32,11 @@ class IntroMansao : public easyrpg::Script
 
     void onUI(float dt) override
     {
+        if (tutorial)
+        {
+            if (telaControles(true)) { tutorial = false; pauseGame(false); falas(); }
+            return;
+        }
         if (t < 0.f)
             return;
         t += dt;
@@ -42,6 +49,7 @@ class IntroMansao : public easyrpg::Script
         if (t >= kCartao || keyPressed(Key::Enter) || keyPressed(Key::Space))
         {
             t = -1.f;
+            if (!tutorialVisto()) { tutorial = true; return; } // continua pausado ate fechar o tutorial
             pauseGame(false);
             falas();
         }

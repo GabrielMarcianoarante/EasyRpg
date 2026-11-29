@@ -9,9 +9,9 @@
     255
   ],
   "camera": {
-    "zoom": 3,
+    "zoom": 3.0,
     "follow": "player",
-    "smooth": 6,
+    "smooth": 6.0,
     "clampToMap": true
   },
   "tilemaps": [
@@ -20,8 +20,8 @@
       "tileset": "mansao.png",
       "tileSize": 16,
       "position": [
-        0,
-        0
+        0.0,
+        0.0
       ],
       "layer": -10,
       "visible": true,
@@ -936,8 +936,8 @@
       "tileset": "mansao.png",
       "tileSize": 16,
       "position": [
-        0,
-        0
+        0.0,
+        0.0
       ],
       "layer": -5,
       "visible": true,
@@ -1852,8 +1852,8 @@
       "tileset": "mansao.png",
       "tileSize": 16,
       "position": [
-        0,
-        0
+        0.0,
+        0.0
       ],
       "layer": 10000,
       "visible": true,
@@ -2769,114 +2769,114 @@
       "id": 1,
       "name": "player",
       "texture": "hero.png",
+      "script": "Jogador",
       "position": [
-        64,
-        270
+        64.0,
+        270.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 1,
       "visible": true,
       "collider": {
         "enabled": true,
         "solid": true,
         "offset": [
-          3,
-          13
+          3.0,
+          13.0
         ],
         "size": [
-          10,
-          7
+          10.0,
+          7.0
         ]
-      },
-      "script": "Jogador"
+      }
     },
     {
       "id": 2,
       "name": "padre",
       "texture": "padre.png",
+      "script": "Padre",
       "position": [
-        256,
-        62
+        256.0,
+        62.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 10,
       "visible": true,
       "collider": {
         "enabled": true,
         "solid": true,
         "offset": [
-          2,
-          10
+          2.0,
+          10.0
         ],
         "size": [
-          12,
-          10
+          12.0,
+          10.0
         ]
-      },
-      "script": "Padre"
+      }
     },
     {
       "id": 3,
       "name": "irmao",
       "texture": "irmao.png",
+      "script": "Irmao",
       "position": [
-        128,
-        270
+        128.0,
+        248.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 10,
       "visible": true,
       "collider": {
         "enabled": true,
         "solid": true,
         "offset": [
-          2,
-          10
+          2.0,
+          10.0
         ],
         "size": [
-          12,
-          10
+          12.0,
+          10.0
         ]
-      },
-      "script": "Irmao"
+      }
     },
     {
       "id": 4,
       "name": "entrada_igreja",
       "texture": "",
       "position": [
-        256,
-        336
+        256.0,
+        336.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 0,
       "visible": true,
       "collider": {
         "enabled": false,
         "solid": true,
         "offset": [
-          0,
-          0
+          0.0,
+          0.0
         ],
         "size": [
-          16,
-          16
+          16.0,
+          16.0
         ]
       }
     },
@@ -2884,117 +2884,117 @@
       "id": 5,
       "name": "porta",
       "texture": "",
+      "script": "mansao/PortaVila",
       "position": [
-        240,
-        352
+        240.0,
+        352.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 0,
       "visible": true,
       "collider": {
         "enabled": true,
         "solid": false,
         "offset": [
-          0,
-          0
+          0.0,
+          0.0
         ],
         "size": [
-          48,
-          12
+          48.0,
+          12.0
         ]
-      },
-      "script": "mansao/PortaVila"
+      }
     },
     {
       "id": 6,
       "name": "intro",
       "texture": "",
+      "script": "IntroMansao",
       "position": [
-        0,
-        0
+        0.0,
+        0.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 0,
       "visible": true,
       "collider": {
         "enabled": false,
         "solid": true,
         "offset": [
-          0,
-          0
+          0.0,
+          0.0
         ],
         "size": [
-          1,
-          1
+          1.0,
+          1.0
         ]
-      },
-      "script": "IntroMansao"
+      }
     },
     {
       "id": 7,
       "name": "menu_pausa",
       "texture": "",
+      "script": "MenuPausa",
       "position": [
-        0,
-        0
+        0.0,
+        0.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 20,
       "visible": true,
       "collider": {
         "enabled": false,
         "solid": false,
         "offset": [
-          0,
-          0
+          0.0,
+          0.0
         ],
         "size": [
-          16,
-          16
+          16.0,
+          16.0
         ]
-      },
-      "script": "MenuPausa"
+      }
     },
     {
       "id": 8,
       "name": "momentos",
       "texture": "",
+      "script": "Momentos",
       "position": [
-        0,
-        0
+        0.0,
+        0.0
       ],
       "scale": [
-        1,
-        1
+        1.0,
+        1.0
       ],
-      "rotation": 0,
+      "rotation": 0.0,
       "layer": 20,
       "visible": true,
       "collider": {
         "enabled": false,
         "solid": false,
         "offset": [
-          0,
-          0
+          0.0,
+          0.0
         ],
         "size": [
-          16,
-          16
+          16.0,
+          16.0
         ]
-      },
-      "script": "Momentos"
+      }
     }
   ]
 }

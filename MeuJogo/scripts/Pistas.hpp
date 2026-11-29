@@ -42,7 +42,10 @@ inline const std::vector<std::string>& papeis()
         "O ajudante do padre mora no fim desta estrada. Sorri o tempo todo. Quem entra na casa dele nao conta o que viu.",
         "Se descer a gruta, leve luz. E nao acredite em quem lhe prometer a saida.",
         "Instrucao da estrada: se ouvir passos atras de voce, nao corra. Corra so se eles correrem tambem.",
-        "Alguem de capuz seguiu Eliseu ate a boca da mina na ultima noite. Ele voltou sem a voz. No dia seguinte, nao voltou. Uma mulher que visitava o tumulo do marido viu tudo de longe. Depois disso, ninguem mais a viu."};
+        "Alguem de capuz seguiu Eliseu ate a boca da mina na ultima noite. Ele voltou sem a voz. No dia seguinte, nao voltou. Uma mulher que visitava o tumulo do marido viu tudo de longe. Depois disso, ninguem mais a viu.",
+        "O ajudante recebeu uma ordem do novo padre: quem chegar a esta casa nao pode sair. Ele sorriu. Ele sempre sorri.",
+        "Nao acendam as velas do salao. Elas chamam quem esta morrendo. E quem esta morrendo nao chama sozinho.",
+        "Anotacao do ajudante: o padre antigo foi o primeiro. Depois do ritual, a casa passou a ter um hospede que ninguem convidou."};
     return t;
 }
 

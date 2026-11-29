@@ -1,3 +1,5 @@
+#include <unordered_map>
+#include <cctype>
 #include "Graphics/src/Hud.hpp"
 #include "Resources/src/ResourceAccess.hpp"
 
@@ -228,7 +230,22 @@ void drawHud(sf::RenderTarget& target, Vec2 logical, const Inventory& inventory,
     if (dialogue)
     {
         const float width = logical.x - 24.f * scale;
-        const auto  perLine = static_cast<std::size_t>(std::max(8.f, (width - 20.f * scale) / (kCellW * scale)));
+        // retrato pixel art de quem fala: assets/retrato_<nome>.png (16x16); sem arquivo, sem retrato
+        const sf::Texture* retrato = nullptr;
+        if (!dialogue->first.empty())
+        {
+            static std::unordered_map<std::string, const sf::Texture*> cache;
+            std::string chave = foldAccents(dialogue->first);
+            for (char& ch : chave)
+                ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+            auto it = cache.find(chave);
+            if (it == cache.end())
+                it = cache.emplace(chave, ResourceAccess::texture(resources, "retrato_" + chave + ".png")).first;
+            retrato = it->second;
+        }
+        const float portraitSize = 48.f * scale;
+        const float indent = retrato ? portraitSize + 8.f * scale : 0.f;
+        const auto  perLine = static_cast<std::size_t>(std::max(8.f, (width - 20.f * scale - indent) / (kCellW * scale)));
         // quebra o texto em linhas sem cortar palavras
         std::vector<std::string> lines;
         std::string              line, word;
@@ -250,18 +267,36 @@ void drawHud(sf::RenderTarget& target, Vec2 logical, const Inventory& inventory,
         if (!line.empty())
             lines.push_back(line);
         const float rows = static_cast<float>(lines.size() + (dialogue->first.empty() ? 0 : 1));
-        const float height = lineH * (rows + 1.f) + 10.f * scale;
+        float height = lineH * (rows + 1.f) + 10.f * scale;
+        if (retrato)
+            height = std::max(height, portraitSize + 16.f * scale);
         const sf::Vector2f origin{12.f * scale, logical.y - height - 10.f * scale};
         drawBox(target, origin, {width, height});
+        const float tx = origin.x + 10.f * scale + indent;
+        if (retrato)
+        {
+            const sf::Vector2f pos{origin.x + 8.f * scale, origin.y + 8.f * scale};
+            sf::RectangleShape moldura({portraitSize + 4.f * scale, portraitSize + 4.f * scale});
+            moldura.setPosition({pos.x - 2.f * scale, pos.y - 2.f * scale});
+            moldura.setFillColor(sf::Color(10, 10, 20));
+            moldura.setOutlineColor(sf::Color(255, 220, 90));
+            moldura.setOutlineThickness(scale);
+            target.draw(moldura);
+            sf::Sprite foto(*retrato);
+            const auto tam = retrato->getSize();
+            foto.setScale({portraitSize / static_cast<float>(std::max(1u, tam.x)), portraitSize / static_cast<float>(std::max(1u, tam.y))});
+            foto.setPosition(pos);
+            target.draw(foto);
+        }
         float y = origin.y + 6.f * scale;
         if (!dialogue->first.empty())
         {
-            drawText(target, dialogue->first, {origin.x + 10.f * scale, y}, scale, sf::Color(255, 220, 90));
+            drawText(target, dialogue->first, {tx, y}, scale, sf::Color(255, 220, 90));
             y += lineH;
         }
         for (const auto& l : lines)
         {
-            drawText(target, l, {origin.x + 10.f * scale, y}, scale, sf::Color::White);
+            drawText(target, l, {tx, y}, scale, sf::Color::White);
             y += lineH;
         }
         drawText(target, "[Enter]", {origin.x + width - 10.f * scale - textWidth("[Enter]", scale), origin.y + height - lineH},

@@ -3,14 +3,22 @@
 // As estatisticas usam numeros compartilhados (value): stat_npcs, stat_exame, stat_baus, stat_itens, lugar_<cena>.
 #include <EasyRPG.hpp>
 #include "Pistas.hpp"
+#include "Controles.hpp"
 
-class MenuPausa : public easyrpg::Script
+class MenuPausa : public ControlesBase
 {
     // Totais do capitulo 1 (atualize ao adicionar coisas novas).
-    static constexpr int kNpcs = 13, kPapeis = 20, kExame = 110, kBaus = 4;
+    static constexpr int kNpcs = 13, kPapeis = 23, kExame = 177, kBaus = 4;
 
     easyrpg::Menu menu;
     int           painel = 0; // 0 nenhum, 1 estatisticas, 2 pistas, 3 papeis
+
+    int papeisLidos()
+    {
+        int t = 0;
+        for (int i = 1; i <= kPapeis; ++i) t += value("papel_" + std::to_string(i)) ? 1 : 0;
+        return t;
+    }
 
     int lugares()
     {
@@ -24,8 +32,9 @@ class MenuPausa : public easyrpg::Script
     void onStart() override
     {
         self.setSolid(false);
+        carregarControles();
         hideText("dica");
-        menu.title("PAUSA").items({"Voltar ao jogo", "Pistas", "Papeis lidos", "Estatisticas", "Sair do jogo"});
+        menu.title("PAUSA").items({"Voltar ao jogo", "Pistas", "Papeis lidos", "Estatisticas", "Controles", "Sair do jogo"});
         int& v = value("lugar_" + game().scene().name()); // marca a cena como visitada
         v = 1;
     }
@@ -103,6 +112,12 @@ class MenuPausa : public easyrpg::Script
             return;
         }
 
+        if (painel == 4)
+        {
+            if (telaControles(false)) painel = 0;
+            return;
+        }
+
         if (painel == 2 || painel == 3)
         {
             std::vector<std::pair<std::string, std::string>> itens;
@@ -129,7 +144,7 @@ class MenuPausa : public easyrpg::Script
             const std::string tempo = std::to_string(seg / 60) + "min " + std::to_string(seg % 60) + "s";
             const std::vector<std::pair<std::string, std::string>> linhas = {
                 {"NPCs com quem falou", frac(std::min(value("stat_npcs"), kNpcs), kNpcs)},
-                {"Papeis encontrados", frac(std::min(inventory().count("Papel"), kPapeis), kPapeis)},
+                {"Papeis encontrados", frac(std::min(papeisLidos(), kPapeis), kPapeis)},
                 {"Objetos examinados", frac(std::min(value("stat_exame"), kExame), kExame)},
                 {"Baus abertos", frac(std::min(value("stat_baus"), kBaus), kBaus)},
                 {"Lugares visitados", frac(lugares(), 12)},
@@ -163,7 +178,8 @@ class MenuPausa : public easyrpg::Script
         case 1: painel = 2; break;
         case 2: painel = 3; break;
         case 3: painel = 1; break;
-        case 4: quitGame(); break;
+        case 4: painel = 4; ctlSel = 0; ctlEsperando = false; break;
+        case 5: quitGame(); break;
         default: break;
         }
         if (keyPressed(Key::Tab) && menu.open())

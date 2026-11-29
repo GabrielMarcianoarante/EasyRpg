@@ -4,6 +4,7 @@
 
 #include <array>
 #include <cstddef>
+#include <optional>
 
 namespace easyrpg
 {
@@ -30,6 +31,12 @@ public:
     bool wasKeyPressed(Key key) const;
     /// Verdadeiro apenas no quadro em que foi solta.
     bool wasKeyReleased(Key key) const;
+
+    /// Remapeamento: o jogo consulta a tecla "logica" (ex.: E) e o jogador escolhe a tecla fisica.
+    void setBinding(Key logical, Key physical) { m_remap[static_cast<std::size_t>(logical)] = static_cast<int>(physical); }
+    void clearBindings() { m_remap.fill(-1); }
+    /// Primeira tecla fisica apertada neste quadro (sem remapeamento); usada na tela de controles.
+    std::optional<Key> firstRawPressed() const;
 
     bool isMouseDown(MouseButton button) const;
     bool wasMousePressed(MouseButton button) const;
@@ -59,6 +66,8 @@ private:
 
     States<static_cast<std::size_t>(Key::Count)>         m_keys;
     States<static_cast<std::size_t>(MouseButton::Count)> m_buttons;
+    std::array<int, static_cast<std::size_t>(Key::Count)> m_remap = [] { std::array<int, static_cast<std::size_t>(Key::Count)> a{}; a.fill(-1); return a; }();
+    std::size_t phys(Key k) const { const int r = m_remap[static_cast<std::size_t>(k)]; return r < 0 ? static_cast<std::size_t>(k) : static_cast<std::size_t>(r); }
     Vec2 m_mouseScreen;
     Vec2 m_mouseWorld;
 };
