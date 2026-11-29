@@ -105,6 +105,7 @@ protected:
     bool gamePaused() const { return game().isPaused(); }
 
     /// Textos/barras fixos na tela. 'key' e um nome seu para atualizar ou apagar depois.
+    void setPromptScale(float scale) { game().setPromptScale(scale); }
     void showText(const std::string& key, const std::string& text, float x, float y, UiColor color = {})
     {
         game().showText(key, text, x, y, color);

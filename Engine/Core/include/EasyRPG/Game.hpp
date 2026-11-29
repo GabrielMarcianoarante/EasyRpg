@@ -73,6 +73,8 @@ public:
     int  takeAnswer() { const int a = m_answer; m_answer = -1; return a; }
 
     /// Textos e barras fixos na tela (chave = nome para trocar/apagar depois).
+    /// Acessibilidade: tamanho do aviso "[E] ..." (1 = base).
+    void setPromptScale(float scale);
     void showText(const std::string& key, const std::string& text, float x, float y, UiColor color = {});
     void hideText(const std::string& key) { m_texts.erase(key); }
     void showBar(const std::string& key, float x, float y, float width, float fraction, UiColor color = {80, 200, 80, 255});

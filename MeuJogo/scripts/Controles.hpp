@@ -4,7 +4,9 @@
 // tecla escolhida (Input::setBinding), entao nenhum outro script precisa mudar.
 #pragma once
 #include <EasyRPG.hpp>
+#include <algorithm>
 #include <cstdio>
+#include <cstdlib>
 #include <fstream>
 #include <sstream>
 
@@ -26,6 +28,9 @@ protected:
         return l;
     }
     static bool& tutorialVisto() { static bool v = false; return v; }
+    static int& avisoIdx() { static int v = 1; return v; } // tamanho do aviso de interacao (acessibilidade)
+    static float avisoEscala() { static const float e[4] = {0.9f, 1.15f, 1.5f, 2.f}; return e[std::clamp(avisoIdx(), 0, 3)]; }
+    static const char* avisoNome() { static const char* n[4] = {"Pequeno", "Normal", "Grande", "Enorme"}; return n[std::clamp(avisoIdx(), 0, 3)]; }
     static bool& carregado() { static bool v = false; return v; }
 
     static std::string nomeTecla(Key k)
@@ -58,6 +63,7 @@ protected:
     {
         std::ofstream f("keys.cfg");
         f << "tutorial=" << (tutorialVisto() ? 1 : 0) << "\n";
+        f << "aviso=" << avisoIdx() << "\n";
         for (size_t i = 0; i < acoes().size(); ++i)
             f << "bind=" << static_cast<int>(acoes()[i].padrao) << ":" << static_cast<int>(ligacoes()[i]) << "\n";
     }
@@ -71,7 +77,8 @@ protected:
         std::string linha;
         while (std::getline(f, linha))
         {
-            if (linha.rfind("tutorial=", 0) == 0) tutorialVisto() = linha.size() > 9 && linha[9] == '1';
+            if (linha.rfind("aviso=", 0) == 0) avisoIdx() = std::clamp(std::atoi(linha.c_str() + 6), 0, 3);
+            else if (linha.rfind("tutorial=", 0) == 0) tutorialVisto() = linha.size() > 9 && linha[9] == '1';
             else if (linha.rfind("bind=", 0) == 0)
             {
                 int pad = -1, fis = -1;
@@ -81,6 +88,7 @@ protected:
             }
         }
         aplicarControles();
+        setPromptScale(avisoEscala());
     }
 
     void atribuir(size_t i, Key fisica)
@@ -110,10 +118,16 @@ protected:
         }
         else
         {
-            if (keyPressed(Key::Up)) ctlSel = (ctlSel + A.size() - 1) % A.size();
-            if (keyPressed(Key::Down)) ctlSel = (ctlSel + 1) % A.size();
-            if (keyPressed(Key::Enter)) { ctlEsperando = true; return false; }
-            if (keyPressed(Key::R)) { for (size_t i = 0; i < A.size(); ++i) ligacoes()[i] = A[i].padrao; aplicarControles(); }
+            const size_t N = A.size() + 1; // + a linha de acessibilidade (tamanho do aviso)
+            if (keyPressed(Key::Up)) ctlSel = (ctlSel + N - 1) % N;
+            if (keyPressed(Key::Down)) ctlSel = (ctlSel + 1) % N;
+            if (ctlSel == A.size())
+            {
+                const int d = keyPressed(Key::Right) || keyPressed(Key::Enter) ? 1 : keyPressed(Key::Left) ? -1 : 0;
+                if (d) { avisoIdx() = (avisoIdx() + d + 4) % 4; setPromptScale(avisoEscala()); }
+            }
+            else if (keyPressed(Key::Enter)) { ctlEsperando = true; return false; }
+            if (keyPressed(Key::R)) { for (size_t i = 0; i < A.size(); ++i) ligacoes()[i] = A[i].padrao; avisoIdx() = 1; aplicarControles(); setPromptScale(avisoEscala()); }
             if (keyPressed(Key::Escape))
             {
                 tutorialVisto() = true;
@@ -122,25 +136,28 @@ protected:
             }
         }
         drawRect(0, 0, s.x, s.y, {8, 8, 16, 250});
+        // Layout proporcional a tela: nada sai da area visivel, em qualquer tamanho de janela.
+        const float rowH = std::min(24.f * e, s.y * 0.56f / static_cast<float>(A.size() + 1));
+        const float re = std::max(1.f, std::floor(std::min(e, rowH / 16.f) * 2.f) / 2.f); // escala do texto das linhas
         auto centro = [&](const std::string& t, float y, float esc, easyrpg::UiColor c) {
-            drawText(t, (s.x - canvas().textWidth(t, esc)) / 2.f, y, c, esc);
+            const float w1 = canvas().textWidth(t, 1.f);
+            esc = std::min(esc, s.x * 0.92f / std::max(1.f, w1)); // encolhe se nao couber
+            drawText(t, (s.x - w1 * esc) / 2.f, y, c, esc);
         };
         centro(tutorial ? "COMO JOGAR" : "CONTROLES", s.y * 0.05f, e * 2.f, {255, 220, 90, 255});
-        centro("Voce pode trocar qualquer tecla. Setas escolhem, Enter muda.", s.y * 0.05f + e * 26.f, e, {170, 170, 190, 255});
-        const float x = s.x * 0.2f, w = s.x * 0.6f, y0 = s.y * 0.24f, h = 24.f * e;
-        for (size_t i = 0; i < A.size(); ++i)
+        centro("Voce pode trocar qualquer tecla. Setas escolhem, Enter muda.", s.y * 0.05f + e * 22.f, std::max(1.f, e * 0.9f), {170, 170, 190, 255});
+        const float w = std::min(s.x * 0.84f, 460.f * e), x = (s.x - w) / 2.f, y0 = s.y * 0.22f;
+        for (size_t i = 0; i <= A.size(); ++i)
         {
-            const float y = y0 + h * static_cast<float>(i);
-            const bool  sel = i == ctlSel;
-            if (sel) drawRect(x - 8.f, y - 4.f, w + 16.f, h - 2.f, {50, 50, 90, 220}, {255, 220, 90, 255}, 1.f);
-            drawText(A[i].nome, x, y, sel ? easyrpg::UiColor{255, 255, 255, 255} : easyrpg::UiColor{200, 200, 215, 255});
-            const std::string v = (sel && ctlEsperando) ? "aperte uma tecla..." : "[" + nomeTecla(ligacoes()[i]) + "]";
-            drawText(v, x + w - canvas().textWidth(v), y, (sel && ctlEsperando) ? easyrpg::UiColor{255, 220, 90, 255} : easyrpg::UiColor{160, 255, 160, 255});
+            const float y = y0 + rowH * static_cast<float>(i), ty = y + (rowH - 8.f * re) / 2.f - 1.f;
+            const bool  sel = i == ctlSel, acess = i == A.size();
+            if (sel) drawRect(x - 8.f, y, w + 16.f, rowH - 2.f, {50, 50, 90, 230}, {255, 220, 90, 255}, 1.f);
+            drawText(acess ? "Tamanho do aviso (acessibilidade)" : A[i].nome, x, ty, sel ? easyrpg::UiColor{255, 255, 255, 255} : easyrpg::UiColor{200, 200, 215, 255}, re);
+            const std::string v = acess ? std::string("< ") + avisoNome() + " >" : (sel && ctlEsperando) ? "aperte uma tecla..." : "[" + nomeTecla(ligacoes()[i]) + "]";
+            drawText(v, x + w - canvas().textWidth(v, re), ty, (sel && ctlEsperando) ? easyrpg::UiColor{255, 220, 90, 255} : easyrpg::UiColor{160, 255, 160, 255}, re);
         }
-        const float yi = y0 + h * static_cast<float>(A.size()) + 10.f * e;
-        centro("Enter: avancar as falas   |   as setas tambem movem o personagem", yi, e, {170, 170, 190, 255});
-        centro("R: voltar ao padrao", yi + 18.f * e, e, {170, 170, 190, 255});
-        centro(tutorial ? "ESC: pular o tutorial e comecar" : "ESC: voltar", s.y * 0.92f, e, {200, 200, 205, 255});
+        centro("Setas e Enter escolhem   |   R: voltar ao padrao", s.y * 0.82f, std::max(1.f, e * 0.9f), {170, 170, 190, 255});
+        centro(tutorial ? "ESC: pular o tutorial e comecar" : "ESC: voltar", s.y * 0.91f, e * 1.2f, {255, 255, 255, 255});
         return false;
     }
 };

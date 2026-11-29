@@ -440,7 +440,7 @@ class Momentos : public easyrpg::Script
         const float largura = std::min(s.x - 24.f * e, 300.f * e);
         const auto  linhas = quebrar(atual.texto, static_cast<std::size_t>(std::max(8.f, (largura - 20.f * e) / (6.f * e))));
         const float altura = linhaH * static_cast<float>(linhas.size() + 1) + 10.f * e;
-        const float x = (s.x - largura) / 2.f, y = std::max(48.f, 28.f * e); // no alto: nao cobre o jogador nem as caixas de baixo
+        const float x = (s.x - largura) / 2.f, y = std::max(48.f, 58.f * e); // no alto, abaixo do cartao de objetivo (nao se sobrepoem) e longe do jogador
         drawRect(x, y, largura, altura, {15, 15, 30, 225}, {230, 230, 255, 255}, 2.f);
         const easyrpg::UiColor cor = atual.quem == dupla::kJ2 ? easyrpg::UiColor{140, 200, 255, 255} : easyrpg::UiColor{255, 170, 80, 255};
         float ty = y + 6.f * e;

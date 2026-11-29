@@ -3,13 +3,18 @@
 #include "Graphics/src/Hud.hpp"
 #include "Resources/src/ResourceAccess.hpp"
 
+#include <SFML/Graphics/ConvexShape.hpp>
 #include <SFML/Graphics/Image.hpp>
 #include <SFML/Graphics/RectangleShape.hpp>
 #include <SFML/Graphics/Sprite.hpp>
 #include <SFML/Graphics/Texture.hpp>
 #include <SFML/Graphics/VertexArray.hpp>
 
+#include <SFML/System/Clock.hpp>
+#include <SFML/System/Time.hpp>
+
 #include <algorithm>
+#include <cmath>
 #include <cstdint>
 #include <memory>
 #include <utility>
@@ -157,8 +162,8 @@ void drawBox(sf::RenderTarget& target, sf::Vector2f position, sf::Vector2f size)
 {
     sf::RectangleShape box(size);
     box.setPosition(position);
-    box.setFillColor(sf::Color(15, 15, 30, 225));
-    box.setOutlineColor(sf::Color(230, 230, 255));
+    box.setFillColor(sf::Color(12, 12, 26, 235));
+    box.setOutlineColor(sf::Color(255, 220, 90, 210));
     box.setOutlineThickness(2.f);
     target.draw(box);
 }
@@ -174,6 +179,13 @@ std::vector<std::string> wrapText(const std::string& raw, std::size_t perLine)
             word += ch;
             continue;
         }
+        while (word.size() > perLine) // palavra maior que a linha: quebra no meio, nunca sai da caixa
+        {
+            if (!line.empty())
+                lines.push_back(std::exchange(line, ""));
+            lines.push_back(word.substr(0, perLine));
+            word.erase(0, perLine);
+        }
         if (!line.empty() && line.size() + 1 + word.size() > perLine)
             lines.push_back(std::exchange(line, ""));
         line += (line.empty() ? "" : " ") + word;
@@ -184,6 +196,89 @@ std::vector<std::string> wrapText(const std::string& raw, std::size_t perLine)
     if (!line.empty())
         lines.push_back(line);
     return lines;
+}
+
+void drawRect(sf::RenderTarget& target, float x, float y, float w, float h, sf::Color c)
+{
+    sf::RectangleShape r({w, h});
+    r.setPosition({x, y});
+    r.setFillColor(c);
+    target.draw(r);
+}
+
+// Tempo e estado de animacao da interface (independe de dt: a Hud so desenha).
+float uiNow()
+{
+    static const sf::Clock clock;
+    return clock.getElapsedTime().asSeconds();
+}
+float g_promptScale = 1.15f; // acessibilidade: tamanho do aviso de interacao (menu de controles)
+float g_objShow = -100.f;    // quando o cartao de objetivo foi revelado pela ultima vez
+float easeBack(float x) { x = std::clamp(x, 0.f, 1.f); const float c = 1.7f; return 1.f + (c + 1.f) * std::pow(x - 1.f, 3.f) + c * std::pow(x - 1.f, 2.f); }
+float easeOut(float x) { x = std::clamp(x, 0.f, 1.f); return 1.f - std::pow(1.f - x, 3.f); }
+
+// Aviso de interacao ("[E] Examinar"): balao sobre o jogador, entra com um "pulo" e flutua de leve.
+void drawPrompt(sf::RenderTarget& target, Vec2 logical, float scale, const std::string& raw, int slot, const Vec2* anchor)
+{
+    std::string key, label = raw;
+    if (raw.size() > 3 && raw[0] == '[')
+        if (const auto close = raw.find(']'); close != std::string::npos)
+        {
+            key = raw.substr(1, close - 1);
+            label = raw.substr(close + 1);
+            label.erase(0, label.find_first_not_of(' '));
+        }
+    const float t = uiNow();
+    static float      inicio[2] = {-100.f, -100.f}, visto[2] = {-100.f, -100.f};
+    static std::string ultimo[2];
+    if (t - visto[slot] > 0.15f || ultimo[slot] != raw) // acabou de aparecer (ou mudou): reinicia a animacao
+        inicio[slot] = t;
+    visto[slot] = t;
+    ultimo[slot] = raw;
+    const float age = t - inicio[slot], pop = easeBack(age / 0.28f), al = std::clamp(age / 0.15f, 0.f, 1.f);
+    auto        cor = [&](int r, int g, int b, int a) { return sf::Color(static_cast<std::uint8_t>(r), static_cast<std::uint8_t>(g), static_cast<std::uint8_t>(b), static_cast<std::uint8_t>(static_cast<float>(a) * al)); };
+
+    float ps = scale * g_promptScale;
+    auto  measure = [&](float f) { return textWidth(label, f) + (key.empty() ? 0.f : textWidth(key, f) + 6.f * f + 5.f * f) + 14.f * f; };
+    while (ps > 1.f && measure(ps) > logical.x - 16.f * scale)
+        ps -= 0.25f;
+    ps *= 0.75f + 0.25f * pop; // nasce menor e cresce ate o tamanho final
+    const float h = 14.f * ps, w = measure(ps), tail = 4.f * ps;
+    const float rise = (1.f - easeOut(age / 0.28f)) * 8.f * scale; // sobe ao aparecer
+    sf::Vector2f o{(logical.x - w) / 2.f, logical.y - 40.f * scale - h - static_cast<float>(slot) * (h + 6.f * scale)};
+    if (anchor) // em cima da cabeca do jogador, nunca sai da tela
+    {
+        o = {std::clamp(anchor->x - w / 2.f, 6.f * scale, std::max(6.f * scale, logical.x - w - 6.f * scale)),
+             std::max(6.f * scale, anchor->y - 6.f * scale - tail - h - static_cast<float>(slot) * (h + 4.f * scale) + rise + std::sin(t * 4.f) * scale)};
+        if (slot == 0)
+        {
+            sf::ConvexShape seta(3);
+            const float     ax = std::clamp(anchor->x, o.x + 8.f * ps, o.x + w - 8.f * ps), ay = o.y + h;
+            seta.setPoint(0, {ax - 3.f * ps, ay - 1.f});
+            seta.setPoint(1, {ax + 3.f * ps, ay - 1.f});
+            seta.setPoint(2, {ax, ay + tail});
+            seta.setFillColor(cor(255, 220, 90, 255));
+            target.draw(seta);
+        }
+    }
+    sf::RectangleShape box({w, h});
+    box.setPosition(o);
+    box.setFillColor(cor(10, 10, 22, 235));
+    box.setOutlineColor(cor(255, 220, 90, 190 + static_cast<int>(65.f * std::sin(t * 5.f))));
+    box.setOutlineThickness(std::max(1.f, scale));
+    target.draw(box);
+    float x = o.x + 7.f * ps;
+    if (!key.empty())
+    {
+        const float kw = textWidth(key, ps) + 6.f * ps;
+        sf::RectangleShape cap({kw, h - 4.f * ps});
+        cap.setPosition({x, o.y + 2.f * ps});
+        cap.setFillColor(cor(255, 220, 90, 255));
+        target.draw(cap);
+        drawText(target, key, {x + 3.f * ps, o.y + (h - 8.f * ps) / 2.f}, ps, cor(20, 20, 30, 255));
+        x += kw + 5.f * ps;
+    }
+    drawText(target, label, {x, o.y + (h - 8.f * ps) / 2.f}, ps, cor(255, 255, 255, 255));
 }
 } // namespace
 
@@ -246,26 +341,7 @@ void drawHud(sf::RenderTarget& target, Vec2 logical, const Inventory& inventory,
         const float portraitSize = 48.f * scale;
         const float indent = retrato ? portraitSize + 8.f * scale : 0.f;
         const auto  perLine = static_cast<std::size_t>(std::max(8.f, (width - 20.f * scale - indent) / (kCellW * scale)));
-        // quebra o texto em linhas sem cortar palavras
-        std::vector<std::string> lines;
-        std::string              line, word;
-        const std::string        text = foldAccents(dialogue->second) + " ";
-        for (const char ch : text)
-        {
-            if (ch != ' ' && ch != '\n')
-            {
-                word += ch;
-                continue;
-            }
-            if (!line.empty() && line.size() + 1 + word.size() > perLine)
-                lines.push_back(std::exchange(line, ""));
-            line += (line.empty() ? "" : " ") + word;
-            word.clear();
-            if (ch == '\n')
-                lines.push_back(std::exchange(line, ""));
-        }
-        if (!line.empty())
-            lines.push_back(line);
+        const auto lines = wrapText(dialogue->second, perLine);
         const float rows = static_cast<float>(lines.size() + (dialogue->first.empty() ? 0 : 1));
         float height = lineH * (rows + 1.f) + 10.f * scale;
         if (retrato)
@@ -319,7 +395,7 @@ void drawHud(sf::RenderTarget& target, Vec2 logical, const Inventory& inventory,
 }
 
 void drawUi(sf::RenderTarget& target, Vec2 logical, const std::map<std::string, HudText>& texts,
-            const std::map<std::string, HudBar>& bars, const Choice& choice)
+            const std::map<std::string, HudBar>& bars, const Choice& choice, const Vec2* anchor)
 {
     const float scale = std::max(1.f, std::floor(logical.y / 320.f));
     const float lineH = 12.f * scale;
@@ -340,8 +416,62 @@ void drawUi(sf::RenderTarget& target, Vec2 logical, const std::map<std::string, 
     }
     for (const auto& [key, t] : texts)
     {
+        if (key == "dica" || key == "combinar")
+        {
+            drawPrompt(target, logical, scale, t.text, key == "dica" ? 0 : 1, anchor);
+            continue;
+        }
+        if (key == "objetivo") // cartao que entra deslizando, fica uns segundos e sai; Tab (ou novo objetivo) chama de volta
+        {
+            std::string body = t.text;
+            if (body.rfind("Objetivo:", 0) == 0)
+                body.erase(0, body.find_first_not_of(' ', 9));
+            static std::string anterior;
+            if (body != anterior) { anterior = body; g_objShow = uiNow(); }
+            const float age = uiNow() - g_objShow;
+            const float p = easeOut(age / 0.4f) * (1.f - easeOut((age - 6.f) / 0.4f)); // 1 = totalmente na tela
+            const auto  ol = wrapText(body, static_cast<std::size_t>(std::max(10.f, logical.x * 0.45f / (kCellW * scale))));
+            float       ow = textWidth("OBJETIVO", scale);
+            for (const auto& l : ol)
+                ow = std::max(ow, textWidth(l, scale));
+            const float cw = ow + 18.f * scale, oh = lineH * static_cast<float>(ol.size() + 1) + 8.f * scale;
+            const float ox = 8.f * scale - (1.f - p) * (cw + 12.f * scale);
+            auto        a8 = [&](int v) { return static_cast<std::uint8_t>(static_cast<float>(v) * std::clamp(p * 1.5f, 0.f, 1.f)); };
+            if (p > 0.01f)
+            {
+                sf::RectangleShape card({cw, oh});
+                card.setPosition({ox, 8.f * scale});
+                card.setFillColor(sf::Color(10, 10, 22, a8(220)));
+                target.draw(card);
+                sf::RectangleShape bar({3.f * scale, oh});
+                bar.setPosition({ox, 8.f * scale});
+                bar.setFillColor(sf::Color(255, 220, 90, a8(255)));
+                target.draw(bar);
+                drawText(target, "OBJETIVO", {ox + 9.f * scale, 12.f * scale}, scale, sf::Color(255, 220, 90, a8(255)));
+                for (std::size_t i = 0; i < ol.size(); ++i)
+                    drawText(target, ol[i], {ox + 9.f * scale, 12.f * scale + lineH * static_cast<float>(i + 1)}, scale, sf::Color(255, 255, 255, a8(255)));
+            }
+            if (p < 0.99f) // recolhido: so uma abinha discreta lembrando onde achar
+            {
+                const float ta = (1.f - p) * 150.f;
+                const std::string dica = "[Tab] Objetivo";
+                drawRect(target, 8.f * scale, 8.f * scale, textWidth(dica, scale) + 8.f * scale, 12.f * scale, sf::Color(10, 10, 22, static_cast<std::uint8_t>(ta * 0.8f)));
+                drawText(target, dica, {12.f * scale, 10.f * scale}, scale, sf::Color(255, 220, 90, static_cast<std::uint8_t>(ta)));
+            }
+            continue;
+        }
         const auto perLine = static_cast<std::size_t>(std::max(8.f, (logical.x - t.x - 8.f * scale) / (kCellW * scale)));
         const auto lines = wrapText(t.text, perLine);
+        float      widest = 0.f;
+        for (const auto& l : lines)
+            widest = std::max(widest, textWidth(l, scale));
+        if (!lines.empty()) // fundo escuro: o texto le bem sobre qualquer mapa
+        {
+            sf::RectangleShape bg({widest + 8.f * scale, lineH * static_cast<float>(lines.size()) + 2.f * scale});
+            bg.setPosition({t.x - 4.f * scale, t.y - 2.f * scale});
+            bg.setFillColor(sf::Color(8, 8, 18, 170));
+            target.draw(bg);
+        }
         for (std::size_t i = 0; i < lines.size(); ++i)
             drawText(target, lines[i], {t.x, t.y + lineH * static_cast<float>(i)}, scale, sf::Color(t.color.r, t.color.g, t.color.b, t.color.a));
     }
@@ -413,4 +543,6 @@ void drawCanvas(sf::RenderTarget& target, const Canvas& canvas, ResourceManager&
         }
     }
 }
+void revealObjective() { g_objShow = uiNow(); }
+void setPromptScale(float s) { g_promptScale = std::clamp(s, 0.5f, 3.f); }
 } // namespace easyrpg::detail

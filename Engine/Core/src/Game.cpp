@@ -158,6 +158,8 @@ void Game::ask(const std::string& prompt, const std::vector<std::string>& option
     m_answer = -1;
 }
 
+void Game::setPromptScale(float scale) { detail::setPromptScale(scale); }
+
 void Game::showText(const std::string& key, const std::string& text, float x, float y, UiColor color)
 {
     m_texts[key] = {text, x, y, color};
@@ -295,6 +297,18 @@ void Game::render()
     m_window->handle.draw(background);
 
     detail::drawWorld(m_window->handle, world(), m_resources);
+    if (m_input.wasKeyPressed(Key::Tab))
+        detail::revealObjective();
+    // Cabeca do jogador em coordenadas de tela: o aviso "[E] ..." fica colado nele, onde o olho ja esta.
+    Vec2 anchor{};
+    bool hasAnchor = false;
+    if (const Entity* player = world().findByName("player"))
+    {
+        const sf::Vector2f vs = view.getSize(), vc = view.getCenter();
+        anchor = {(player->position().x + 8.f - (vc.x - vs.x / 2.f)) * m_window->logicalSize.x / vs.x,
+                  (player->position().y - (vc.y - vs.y / 2.f)) * m_window->logicalSize.y / vs.y};
+        hasAnchor = true;
+    }
 
     // Mochila e mensagens: ficam fixas na tela, sem seguir a camera.
     sf::View hud = m_window->handle.getView();
@@ -304,7 +318,7 @@ void Game::render()
     detail::drawHud(m_window->handle, m_window->logicalSize, m_inventory, m_messageTime > 0.f ? m_message : std::string(),
                     m_dialogue.empty() ? nullptr : &m_dialogue.front(), m_resources);
     // O menu so aparece depois que as falas (say) acabam, para nao ficar em cima delas.
-    detail::drawUi(m_window->handle, m_window->logicalSize, m_texts, m_bars, m_dialogue.empty() ? m_choice : Choice{});
+    detail::drawUi(m_window->handle, m_window->logicalSize, m_texts, m_bars, m_dialogue.empty() ? m_choice : Choice{}, hasAnchor ? &anchor : nullptr);
     detail::drawCanvas(m_window->handle, m_canvas, m_resources);
     m_window->handle.display();
 }

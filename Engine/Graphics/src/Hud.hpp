@@ -19,7 +19,11 @@ void drawHud(sf::RenderTarget& target, Vec2 logical, const Inventory& inventory,
              const std::pair<std::string, std::string>* dialogue, ResourceManager& resources);
 /// Textos, barras e menu de escolha (ask).
 void drawUi(sf::RenderTarget& target, Vec2 logical, const std::map<std::string, HudText>& texts,
-            const std::map<std::string, HudBar>& bars, const Choice& choice);
+            const std::map<std::string, HudBar>& bars, const Choice& choice, const Vec2* anchor = nullptr);
+/// 'anchor' (opcional): posicao na tela da cabeca do jogador; o aviso de interacao ("[E] ...") aparece em cima dela.
+/// Faz o cartao de objetivo reaparecer (Tab). Tamanho do aviso de interacao: 1 = base (acessibilidade).
+void revealObjective();
+void setPromptScale(float s);
 /// Desenha os comandos do Canvas (menus e interfaces dos scripts), por cima de tudo.
 void drawCanvas(sf::RenderTarget& target, const Canvas& canvas, ResourceManager& resources);
 } // namespace easyrpg::detail

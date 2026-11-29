@@ -44,8 +44,9 @@ class IntroMansao : public ControlesBase
         const float f = t < 0.8f ? t / 0.8f : (t > kCartao - 0.8f ? (kCartao - t) / 0.8f : 1.f);
         const auto  a = static_cast<std::uint8_t>(std::clamp(f, 0.f, 1.f) * 255);
         drawRect(0, 0, s.x, s.y, {0, 0, 0, 255});
-        drawText("CAPITULO 1", s.x / 2.f - 130.f, s.y / 2.f - 50.f, {200, 60, 60, a}, 3.f);
-        drawText("O INICIO", s.x / 2.f - 80.f, s.y / 2.f + 10.f, {230, 230, 230, a}, 2.f);
+        const float e = canvas().textScale(); // centralizado de verdade, em qualquer tela
+        drawText("CAPITULO 1", (s.x - canvas().textWidth("CAPITULO 1", e * 3.f)) / 2.f, s.y / 2.f - 16.f * e * 3.f, {200, 60, 60, a}, e * 3.f);
+        drawText("O INICIO", (s.x - canvas().textWidth("O INICIO", e * 2.f)) / 2.f, s.y / 2.f + 4.f * e, {230, 230, 230, a}, e * 2.f);
         if (t >= kCartao || keyPressed(Key::Enter) || keyPressed(Key::Space))
         {
             t = -1.f;
