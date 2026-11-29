@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/ogg-subbuild/CMakeFiles/ogg-populate"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/ogg-subbuild/CMakeFiles/195adcc34e207c60f57267c88ed19809/ogg-populate.rule"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/ogg-subbuild/CMakeFiles/2f9f6647f68071b35cee104d7bb9f890/ogg-populate-complete.rule"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/ogg-subbuild/CMakeFiles/44e05bef7b1f6d80a79919fcd68b3267/ogg-populate-build.rule"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/ogg-subbuild/CMakeFiles/44e05bef7b1f6d80a79919fcd68b3267/ogg-populate-configure.rule"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/ogg-subbuild/CMakeFiles/44e05bef7b1f6d80a79919fcd68b3267/ogg-populate-download.rule"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/ogg-subbuild/CMakeFiles/44e05bef7b1f6d80a79919fcd68b3267/ogg-populate-install.rule"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/ogg-subbuild/CMakeFiles/44e05bef7b1f6d80a79919fcd68b3267/ogg-populate-mkdir.rule"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/ogg-subbuild/CMakeFiles/44e05bef7b1f6d80a79919fcd68b3267/ogg-populate-patch.rule"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/ogg-subbuild/CMakeFiles/44e05bef7b1f6d80a79919fcd68b3267/ogg-populate-test.rule"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/ogg-subbuild/CMakeFiles/44e05bef7b1f6d80a79919fcd68b3267/ogg-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"ogg-populate"
+		],
+		"name" : "ogg-populate"
+	}
+}

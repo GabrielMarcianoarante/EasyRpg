@@ -52,6 +52,13 @@ class Bau : public easyrpg::Script
         inventory().add(item, 1, icone(item));
         playSound("blip.wav");
         say("Voce abriu o bau e encontrou: " + item + ".");
+        if (item == "Alianca")
+        {
+            // Historia: a mae do Thomas escondeu a alianca do Eliseu aqui antes de ser levada.
+            value("achou_bilhete_mae") = 1;
+            say("Narrador", "Embaixo da alianca, um bilhete dobrado, escrito com pressa e com a mao tremendo.");
+            say("Narrador", "\"Thomas, se voce estiver lendo isto, nao fale com ninguem e nao saia de casa. Eu vi levarem o Eliseu para a gruta. Fui atras. Vi quem fez, e eles me viram. Guarde esta alianca para a viuva. Mamae te ama.\"");
+        }
     }
 };
 

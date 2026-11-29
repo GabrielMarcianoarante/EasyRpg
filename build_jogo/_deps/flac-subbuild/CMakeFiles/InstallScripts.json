@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/EasyRPG/build_jogo/_deps/flac-subbuild/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

@@ -1148,7 +1148,7 @@
     },
     {
       "id": 16,
-      "name": "relogio_1",
+      "name": "relogio_oeste",
       "texture": "",
       "position": [
         192,
@@ -1173,7 +1173,7 @@
           16
         ]
       },
-      "script": "Examinar"
+      "script": "Relogio"
     },
     {
       "id": 17,
@@ -1377,6 +1377,64 @@
         ]
       },
       "script": "MenuPausa"
+    },
+    {
+      "id": 24,
+      "name": "Fosforos",
+      "texture": "fosforos.png",
+      "position": [
+        32,
+        112
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "rotation": 0,
+      "layer": 0,
+      "visible": true,
+      "collider": {
+        "enabled": true,
+        "solid": false,
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          16,
+          16
+        ]
+      },
+      "script": "Item"
+    },
+    {
+      "id": 25,
+      "name": "momentos",
+      "texture": "",
+      "position": [
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "rotation": 0,
+      "layer": 20,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          16,
+          16
+        ]
+      },
+      "script": "Momentos"
     }
   ]
 }

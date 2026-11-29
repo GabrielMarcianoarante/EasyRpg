@@ -2966,6 +2966,35 @@
         ]
       },
       "script": "MenuPausa"
+    },
+    {
+      "id": 8,
+      "name": "momentos",
+      "texture": "",
+      "position": [
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "rotation": 0,
+      "layer": 20,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          16,
+          16
+        ]
+      },
+      "script": "Momentos"
     }
   ]
 }

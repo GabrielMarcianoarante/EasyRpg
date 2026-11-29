@@ -17,7 +17,8 @@ EASYRPG_MAIN
 {
     try
     {
-        Game game(960, 640, "Meu Jogo - EasyRPG");
+        Game game(960, 640, "O Sino Calado");
+        game.fillDesktop(); // janela grande, sem barras pretas
         if (argc > 1)
             game.setProjectRoot(std::filesystem::path(argv[1]).u8string());
         else if (!std::filesystem::is_directory(std::filesystem::u8path(game.projectRoot()) / "scenes"))

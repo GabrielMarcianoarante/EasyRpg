@@ -1377,6 +1377,64 @@
         ]
       },
       "script": "MenuPausa"
+    },
+    {
+      "id": 24,
+      "name": "Pista_tumbas",
+      "texture": "bilhete.png",
+      "position": [
+        192,
+        96
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "rotation": 0,
+      "layer": 0,
+      "visible": true,
+      "collider": {
+        "enabled": true,
+        "solid": false,
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          16,
+          16
+        ]
+      },
+      "script": "Pista"
+    },
+    {
+      "id": 25,
+      "name": "momentos",
+      "texture": "",
+      "position": [
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "rotation": 0,
+      "layer": 20,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          16,
+          16
+        ]
+      },
+      "script": "Momentos"
     }
   ]
 }

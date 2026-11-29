@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/freetype-subbuild/CMakeFiles/freetype-populate"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/freetype-subbuild/CMakeFiles/d59bc3b9d747c745a4652ed18fc0fcf7/freetype-populate.rule"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/freetype-subbuild/CMakeFiles/c60ec773bb3cbd86e228fbac0f5ccee4/freetype-populate-complete.rule"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/freetype-subbuild/CMakeFiles/a5113acfe248422b16297ebe34331175/freetype-populate-build.rule"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/freetype-subbuild/CMakeFiles/a5113acfe248422b16297ebe34331175/freetype-populate-configure.rule"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/freetype-subbuild/CMakeFiles/a5113acfe248422b16297ebe34331175/freetype-populate-download.rule"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/freetype-subbuild/CMakeFiles/a5113acfe248422b16297ebe34331175/freetype-populate-install.rule"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/freetype-subbuild/CMakeFiles/a5113acfe248422b16297ebe34331175/freetype-populate-mkdir.rule"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/freetype-subbuild/CMakeFiles/a5113acfe248422b16297ebe34331175/freetype-populate-patch.rule"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/freetype-subbuild/CMakeFiles/a5113acfe248422b16297ebe34331175/freetype-populate-test.rule"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/freetype-subbuild/CMakeFiles/a5113acfe248422b16297ebe34331175/freetype-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"freetype-populate"
+		],
+		"name" : "freetype-populate"
+	}
+}

@@ -33,8 +33,14 @@ class PortaTabela : public easyrpg::Script
             if (self.entity().name() != r.nome)
                 continue;
             const std::string item = r.item;
-            if (item.empty() || inventory().has(item))
+            const std::string passou = "porta_" + game().scene().name() + "_" + r.nome;
+            if (item.empty() || value(passou) || inventory().has(item))
             {
+                if (!item.empty() && !value(passou))
+                {
+                    value(passou) = 1; // item gasto na primeira vez; depois a porta fica destrancada
+                    inventory().remove(item);
+                }
                 changeScene(r.cena, r.entrada);
             }
             else if (espera <= 0.f)

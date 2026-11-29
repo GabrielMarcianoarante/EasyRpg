@@ -1,0 +1,11 @@
+# CMake generation dependency list for this directory.
+C:/EasyRPG/build_jogo/CMakeFiles/cmake.verify_globs
+C:/EasyRPG/build_jogo/_deps/nlohmann_json-src/CMakeLists.txt
+C:/EasyRPG/build_jogo/_deps/nlohmann_json-src/cmake/config.cmake.in
+C:/EasyRPG/build_jogo/_deps/nlohmann_json-src/cmake/nlohmann_jsonConfigVersion.cmake.in
+C:/EasyRPG/build_jogo/_deps/nlohmann_json-src/cmake/pkg-config.pc.in
+C:/Program Files/CMake/share/cmake-4.4/Modules/CMakePackageConfigHelpers.cmake
+C:/Program Files/CMake/share/cmake-4.4/Modules/ExternalProject.cmake
+C:/Program Files/CMake/share/cmake-4.4/Modules/ExternalProject/shared_internal_commands.cmake
+C:/Program Files/CMake/share/cmake-4.4/Modules/GNUInstallDirs.cmake
+C:/Program Files/CMake/share/cmake-4.4/Modules/WriteBasicConfigVersionFile.cmake

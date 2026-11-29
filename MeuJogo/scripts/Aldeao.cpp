@@ -2,6 +2,7 @@
 // Estranho, Menino, Fantasma, Esqueleto, Eremita). Encoste para conversar. Sem acentos (a fonte nao tem).
 // Conta nas estatisticas (Tab) so na primeira conversa com cada NPC.
 #include <EasyRPG.hpp>
+#include "Dupla.hpp"
 
 class Aldeao : public easyrpg::Script
 {
@@ -24,8 +25,9 @@ class Aldeao : public easyrpg::Script
 
     void onStart() override
     {
-        self.setSolid(true);
         quem = self.entity().name();
+        self.setSolid(true);
+        if (quem == "ViuvaMina" && !value("viuva_mina")) { self.setVisible(false); self.setSolid(false); }
         const auto t = quem.find_last_of('_');
         if (t != std::string::npos) quem.erase(t);
     }
@@ -55,6 +57,12 @@ class Aldeao : public easyrpg::Script
                 d(std::string("Otima escolha, ") + nomes[a] + ". Aqui esta o seu equipamento: " + itens[a] + ".");
                 d("O tempo esta acabando. Logo tudo estara terminado, de um jeito ou de outro.");
                 d("Separem-se. Assim cobrem mais terreno: um pela esquerda, outro pela direita.");
+                // Despedida da dupla (vale para qualquer classe escolhida)
+                say(dupla::kJ2, "Nao gosto de nos separar.");
+                say(dupla::kJ1, "Nem eu. Mas a vila e pequena. Se gritar, eu ouco.");
+                say(dupla::kJ2, "Entao nao faca besteira enquanto eu nao estiver olhando.");
+                say(dupla::kJ1, "Prometo. ...Se cuida, Mi.");
+                say(dupla::kJ2, "Voce tambem, Ren.");
             }
         }
         if (temPremio && !dialogueOpen())
@@ -75,6 +83,8 @@ class Aldeao : public easyrpg::Script
     {
         if (outro.entity().name() != "player" || dialogueOpen() || espera > 0.f)
             return;
+        if (quem == "ViuvaMina" && !value("viuva_mina"))
+            return;
         espera = 1.5f;
         int& visitas = value("npc_" + quem);
         const bool primeira = (visitas == 0);
@@ -83,11 +93,39 @@ class Aldeao : public easyrpg::Script
         falar(primeira, visitas);
     }
 
-    void d(const std::string& t) { say(quem, t); }
+    void d(const std::string& t) { say(quem == "Menino" ? "Thomas" : (quem == "ViuvaMina" ? "Viuva" : quem), t); }
     void dar(const std::string& tira, int nTira, const std::string& da, int nDa, const std::string& msg)
     {
         premio = {tira, nTira, da, nDa, msg};
         temPremio = true;
+    }
+
+    std::string dica()
+    {
+        auto& inv = inventory();
+        if (value("portao_aberto")) return "O portao esta aberto. Que a luz o guie.";
+        if (!inv.has("MedalhaoDireito"))
+        {
+            if (value("porta_vila_direita_porta_casa1")) return "O medalhao esta na casa leste do fundo, a que voce abriu com a chave ferrugem.";
+            if (inv.has("ChaveFerrugem")) return "A chave ferrugem abre a casa leste do fundo da vila direita.";
+            if (value("p_relogios")) return "Algo se soltou na casa leste mais proxima. Examine o quadro de la.";
+            if (value("pista_hora")) return "Tres relogios parados: casa oeste, casa da praca e casa leste. Todos em 3:07 (use E perto deles).";
+            return "Na vila leste, a casa sem tranca guarda um quadro estranho. Procure um bilhete la.";
+        }
+        if (!inv.has("MedalhaoEsquerdo"))
+        {
+            if (value("porta_vila_esquerda_porta_casa2")) return "O cofre da casa oeste do meio guarda o medalhao. A senha esta num bilhete da casa da vela.";
+            if (inv.has("Vela") && inv.has("Fosforos")) return "Vela e fosforos juntos: aperte C para acende-la.";
+            if (inv.has("VelaAcesa")) return "A casa oeste do meio tem um cofre. A senha esta em um bilhete da casa oeste do fundo.";
+            if (inv.has("Vela")) return "A vela esta apagada. Procure fosforos na casa oeste sem tranca.";
+            return "Na vila oeste, uma chave rugosa esta jogada ao ar livre. Ela abre uma casa com uma vela.";
+        }
+        if (!value("p_grade"))
+        {
+            if (value("pista_tumbas")) return "Pise nas lajes azuis da praca na ordem do bilhete. Errou, recomece.";
+            return "A grade do portao se move pelas lajes azuis da praca. O ritual esta num bilhete: a chave negra abre a casa leste do fundo.";
+        }
+        return "Voce ja tem tudo. O portao esta esperando.";
     }
 
     void falar(bool primeira, int visitas)
@@ -103,6 +141,7 @@ class Aldeao : public easyrpg::Script
                 d("Dizem que o cemiterio guarda aquilo que a vila quer esquecer.");
                 d("O portao so abre com dois medalhoes: um azul e um vermelho. Um em cada ponta da vila.");
             }
+            else if (!(e && di && value("p_grade"))) d(dica());
             else if (e && di) d("Voce tem os dois medalhoes. O portao esta esperando. Que a luz o guie.");
             else if (e || di) d("Um medalhao ja esta com voce. Falta o da outra ponta da vila.");
             else d("Os medalhoes foram trancados em casas, uma a oeste e outra a leste. Procure as chaves.");
@@ -129,11 +168,20 @@ class Aldeao : public easyrpg::Script
         }
         else if (quem == "Viuva")
         {
-            if (feito) d("Obrigada de novo. Fique longe da cripta, filho.");
+            if (feito) d(value("viuva_mina") ? "Nos nos vemos na mina. Va com cuidado, filho." : "Obrigada de novo. Fique longe da cripta, filho.");
             else if (inventory().has("Alianca"))
             {
                 d("Minha alianca! Voce a encontrou!");
-                d("Ele sempre disse que ela nos protegeria. Tome estas moedas, e tudo o que tenho.");
+                if (value("achou_bilhete_mae"))
+                {
+                    d("Onde voce achou isto?");
+                    say(dupla::kJ1, "No bau do menino Thomas. Estava junto com um bilhete da mae dele.");
+                    d("...A mae dele. Entao ela tambem viu. Ela viu o que fizeram com o meu Eliseu.");
+                    d("Eu nao posso mais ficar parada. Vou descer a mina, onde tudo comecou. Nao diga nada ao menino.");
+                    value("viuva_mina") = 1;
+                }
+                else d("Ele sempre disse que ela nos protegeria.");
+                d("Tome estas moedas, e tudo o que tenho.");
                 feito = 1;
                 dar("Alianca", 1, "Moeda", 2, "Recebeu 2 moedas. A viuva sorri pela primeira vez.");
             }
@@ -144,6 +192,20 @@ class Aldeao : public easyrpg::Script
                 d("Se voce a achar, eu lhe sou grata.");
             }
             else d("Casa de telhado escuro, a oeste. Por favor.");
+        }
+        else if (quem == "ViuvaMina")
+        {
+            if (value("resto_total"))
+            {
+                d("Voce achou ela, nao foi? ...Nao me diga onde. Eu ja sei pelo seu rosto.");
+                d("Nao conte ao Thomas. Ele e so uma crianca. Eu mesma cuido de dar a noticia, quando for a hora.");
+            }
+            else if (primeira)
+            {
+                d("Eu precisava ver com meus olhos. O Eliseu desceu aqui e nunca voltou.");
+                d("A mae do Thomas tambem veio. Nao a vi mais. Se achar algo dela pela estrada, nao deixe o menino saber.");
+            }
+            else d("Procure pela estrada. Se algo aconteceu com ela, foi por la.");
         }
         else if (quem == "Coveiro")
         {
@@ -158,6 +220,7 @@ class Aldeao : public easyrpg::Script
             else if (primeira)
             {
                 d("Cavo covas ha trinta anos e nunca vi tantas pedras sem nome.");
+                d("Enterrei o padre velho no inverno. O caixao pesava como uma pena. E o padre novo ja estava na igreja antes da terra assentar.");
                 d("Perdi minha pa. Sem ela nao trabalho. Deve estar na casa trancada, la no lado leste.");
                 d("A chave negra esta na minha casa, aqui na praca. Procure o bau.");
             }
@@ -190,6 +253,7 @@ class Aldeao : public easyrpg::Script
                 d("Nesta vila nada e o que parece. Nem o silencio, nem o sino.");
                 d("Junte os papeis. Eles dizem mais do que as bocas.");
             }
+            else if (visitas >= 3) d("Eles me trouxeram sem saber o que traziam. Quem esta de partida me ve primeiro.");
             else d("Ainda aqui? Va. Junte os papeis.");
         }
         else if (quem == "Menino")
@@ -198,6 +262,11 @@ class Aldeao : public easyrpg::Script
             {
                 d("Shh! Minha mae disse para nao sair de casa.");
                 d("Tem luzes no cemiterio toda noite. Mamae diz que e a lua.");
+            }
+            else if (visitas == 2)
+            {
+                d("Mamae foi ver o tumulo do papai e disse que voltava antes do amanhecer. Ja faz tres dias.");
+                d("Ela estava com o lenco azul que o papai deu. Voce viu ela? Ela nunca sai sem o lenco.");
             }
             else d("Ontem alguem chamou meu nome la fora. Era a voz do meu pai. Ele morreu ano passado.");
         }

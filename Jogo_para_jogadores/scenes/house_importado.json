@@ -1,0 +1,331 @@
+{
+  "format": "easyrpg.scene",
+  "version": 1,
+  "name": "house_importado",
+  "background": [
+    18,
+    14,
+    20,
+    255
+  ],
+  "camera": {
+    "zoom": 3.0,
+    "follow": "player",
+    "smooth": 0.0,
+    "clampToMap": false
+  },
+  "tilemaps": [],
+  "entities": [
+    {
+      "id": 1,
+      "name": "floor",
+      "texture": "floor.png",
+      "position": [
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": -10,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": true,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          240.0,
+          160.0
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "name": "back_wall",
+      "texture": "",
+      "position": [
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 0,
+      "visible": true,
+      "collider": {
+        "enabled": true,
+        "solid": true,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          240.0,
+          32.0
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "name": "table",
+      "texture": "table.png",
+      "position": [
+        40.0,
+        60.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 0,
+      "visible": true,
+      "collider": {
+        "enabled": true,
+        "solid": true,
+        "offset": [
+          0.0,
+          4.0
+        ],
+        "size": [
+          40.0,
+          24.0
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "name": "relic",
+      "texture": "relic.png",
+      "script": "Item",
+      "position": [
+        186.0,
+        56.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 1,
+      "visible": true,
+      "collider": {
+        "enabled": true,
+        "solid": false,
+        "offset": [
+          2.0,
+          2.0
+        ],
+        "size": [
+          12.0,
+          12.0
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "name": "porta",
+      "texture": "",
+      "script": "PortaSaida",
+      "position": [
+        104.0,
+        154.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 0,
+      "visible": true,
+      "collider": {
+        "enabled": true,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          32.0,
+          6.0
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "name": "entrada_casa",
+      "texture": "",
+      "position": [
+        112.0,
+        120.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 0,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": true,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          32.0,
+          32.0
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "name": "player",
+      "texture": "hero.png",
+      "script": "Jogador",
+      "position": [
+        112.0,
+        120.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 5,
+      "visible": true,
+      "collider": {
+        "enabled": true,
+        "solid": true,
+        "offset": [
+          3.0,
+          13.0
+        ],
+        "size": [
+          10.0,
+          7.0
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "name": "wall_top",
+      "texture": "",
+      "position": [
+        0.0,
+        -16.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 0,
+      "visible": true,
+      "collider": {
+        "enabled": true,
+        "solid": true,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          240.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "name": "wall_bottom",
+      "texture": "",
+      "position": [
+        0.0,
+        160.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 0,
+      "visible": true,
+      "collider": {
+        "enabled": true,
+        "solid": true,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          240.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "name": "wall_left",
+      "texture": "",
+      "position": [
+        -16.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 0,
+      "visible": true,
+      "collider": {
+        "enabled": true,
+        "solid": true,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          160.0
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "name": "wall_right",
+      "texture": "",
+      "position": [
+        240.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 0,
+      "visible": true,
+      "collider": {
+        "enabled": true,
+        "solid": true,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          160.0
+        ]
+      }
+    }
+  ]
+}

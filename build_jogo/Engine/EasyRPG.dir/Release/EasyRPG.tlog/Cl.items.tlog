@@ -1,0 +1,17 @@
+C:\EasyRPG\Engine\Core\src\Game.cpp;C:\EasyRPG\build_jogo\Engine\EasyRPG.dir\Release\Game.obj
+C:\EasyRPG\Engine\Core\src\Audio.cpp;C:\EasyRPG\build_jogo\Engine\EasyRPG.dir\Release\Audio.obj
+C:\EasyRPG\Engine\Core\src\Paths.cpp;C:\EasyRPG\build_jogo\Engine\EasyRPG.dir\Release\Paths.obj
+C:\EasyRPG\Engine\Graphics\src\WorldRenderer.cpp;C:\EasyRPG\build_jogo\Engine\EasyRPG.dir\Release\WorldRenderer.obj
+C:\EasyRPG\Engine\Graphics\src\Hud.cpp;C:\EasyRPG\build_jogo\Engine\EasyRPG.dir\Release\Hud.obj
+C:\EasyRPG\Engine\Input\src\Input.cpp;C:\EasyRPG\build_jogo\Engine\EasyRPG.dir\Release\Input.obj
+C:\EasyRPG\Engine\Input\src\SfmlKeyMap.cpp;C:\EasyRPG\build_jogo\Engine\EasyRPG.dir\Release\SfmlKeyMap.obj
+C:\EasyRPG\Engine\World\src\Entity.cpp;C:\EasyRPG\build_jogo\Engine\EasyRPG.dir\Release\Entity.obj
+C:\EasyRPG\Engine\World\src\World.cpp;C:\EasyRPG\build_jogo\Engine\EasyRPG.dir\Release\World.obj
+C:\EasyRPG\Engine\World\src\Sprite.cpp;C:\EasyRPG\build_jogo\Engine\EasyRPG.dir\Release\Sprite.obj
+C:\EasyRPG\Engine\World\src\Tilemap.cpp;C:\EasyRPG\build_jogo\Engine\EasyRPG.dir\Release\Tilemap.obj
+C:\EasyRPG\Engine\Resources\src\ResourceManager.cpp;C:\EasyRPG\build_jogo\Engine\EasyRPG.dir\Release\ResourceManager.obj
+C:\EasyRPG\Engine\Scenes\src\Scene.cpp;C:\EasyRPG\build_jogo\Engine\EasyRPG.dir\Release\Scene.obj
+C:\EasyRPG\Engine\Scenes\src\SceneManager.cpp;C:\EasyRPG\build_jogo\Engine\EasyRPG.dir\Release\SceneManager.obj
+C:\EasyRPG\Engine\Scenes\src\SceneSerializer.cpp;C:\EasyRPG\build_jogo\Engine\EasyRPG.dir\Release\SceneSerializer.obj
+C:\EasyRPG\Engine\Scenes\src\MapPackage.cpp;C:\EasyRPG\build_jogo\Engine\EasyRPG.dir\Release\MapPackage.obj
+C:\EasyRPG\Engine\Scripting\src\ScriptRunner.cpp;C:\EasyRPG\build_jogo\Engine\EasyRPG.dir\Release\ScriptRunner.obj

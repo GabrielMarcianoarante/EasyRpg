@@ -411,7 +411,7 @@
         ],
         [
           7,
-          -1,
+          32,
           -1,
           -1,
           -1,
@@ -1406,6 +1406,64 @@
         ]
       },
       "script": "MenuPausa"
+    },
+    {
+      "id": 25,
+      "name": "relogio_praca",
+      "texture": "",
+      "position": [
+        16,
+        96
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "rotation": 0,
+      "layer": 0,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          16,
+          16
+        ]
+      },
+      "script": "Relogio"
+    },
+    {
+      "id": 26,
+      "name": "momentos",
+      "texture": "",
+      "position": [
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "rotation": 0,
+      "layer": 20,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          16,
+          16
+        ]
+      },
+      "script": "Momentos"
     }
   ]
 }

@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\EasyRPG\build_jogo\_deps\nlohmann_json-subbuild\CMakeFiles\4a4e0f4510b2d680dc0b5d52852469de\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{1A2BE5EF-A742-337F-8C89-991DCBDB026B}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

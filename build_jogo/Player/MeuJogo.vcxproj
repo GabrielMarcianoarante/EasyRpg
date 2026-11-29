@@ -1,0 +1,521 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|x64">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{706A643C-409B-3FB4-B8CD-25DD16FBCF8A}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <Platform>x64</Platform>
+    <ProjectName>MeuJogo</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\EasyRPG\build_jogo\bin\editor\Debug\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">MeuJogo.dir\Debug\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">MeuJogo</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\EasyRPG\build_jogo\bin\editor\Release\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">MeuJogo.dir\Release\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">MeuJogo</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\EasyRPG\build_jogo\bin\editor\MinSizeRel\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">MeuJogo.dir\MinSizeRel\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">MeuJogo</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\EasyRPG\build_jogo\bin\editor\RelWithDebInfo\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">MeuJogo.dir\RelWithDebInfo\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">MeuJogo</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</GenerateManifest>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\EasyRPG\Engine\Core\include;C:\EasyRPG\Engine\Graphics\include;C:\EasyRPG\Engine\Input\include;C:\EasyRPG\Engine\World\include;C:\EasyRPG\Engine\Resources\include;C:\EasyRPG\Engine\Scenes\include;C:\EasyRPG\Engine\Scripting\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /utf-8</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <BufferSecurityCheck></BufferSecurityCheck>
+      <CallingConvention></CallingConvention>
+      <ConformanceMode>true</ConformanceMode>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <FloatingPointModel></FloatingPointModel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;EASYRPG_PROJECT_DIR="C:/EasyRPG/MeuJogo";CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;EASYRPG_PROJECT_DIR=\"C:/EasyRPG/MeuJogo\";CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\EasyRPG\Engine\Core\include;C:\EasyRPG\Engine\Graphics\include;C:\EasyRPG\Engine\Input\include;C:\EasyRPG\Engine\World\include;C:\EasyRPG\Engine\Resources\include;C:\EasyRPG\Engine\Scenes\include;C:\EasyRPG\Engine\Scripting\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>C:\EasyRPG\Engine\Core\include;C:\EasyRPG\Engine\Graphics\include;C:\EasyRPG\Engine\Input\include;C:\EasyRPG\Engine\World\include;C:\EasyRPG\Engine\Resources\include;C:\EasyRPG\Engine\Scenes\include;C:\EasyRPG\Engine\Scripting\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>..\Engine\Debug\EasyRPG.lib;..\_deps\sfml-build\lib\Debug\sfml-graphics-s-d.lib;..\_deps\sfml-build\lib\Debug\sfml-window-s-d.lib;opengl32.lib;gdi32.lib;..\_deps\sfml-build\lib\Debug\freetyped.lib;..\_deps\sfml-build\lib\Debug\sfml-audio-s-d.lib;..\_deps\sfml-build\lib\Debug\sfml-system-s-d.lib;winmm.lib;..\_deps\sfml-build\lib\Debug\vorbisfiled.lib;..\_deps\sfml-build\lib\Debug\vorbisencd.lib;..\_deps\sfml-build\lib\Debug\vorbisd.lib;..\_deps\sfml-build\lib\Debug\FLACd.lib;..\_deps\sfml-build\lib\Debug\oggd.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <DataExecutionPrevention></DataExecutionPrevention>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers></ImageHasSafeExceptionHandlers>
+      <ImportLibrary>C:/EasyRPG/build_jogo/Player/Debug/MeuJogo.lib</ImportLibrary>
+      <LinkErrorReporting></LinkErrorReporting>
+      <ProgramDataBaseFile>C:/EasyRPG/build_jogo/bin/editor/Debug/MeuJogo.pdb</ProgramDataBaseFile>
+      <RandomizedBaseAddress></RandomizedBaseAddress>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\EasyRPG\Engine\Core\include;C:\EasyRPG\Engine\Graphics\include;C:\EasyRPG\Engine\Input\include;C:\EasyRPG\Engine\World\include;C:\EasyRPG\Engine\Resources\include;C:\EasyRPG\Engine\Scenes\include;C:\EasyRPG\Engine\Scripting\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /utf-8</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck></BufferSecurityCheck>
+      <CallingConvention></CallingConvention>
+      <ConformanceMode>true</ConformanceMode>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <FloatingPointModel></FloatingPointModel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;EASYRPG_PROJECT_DIR="C:/EasyRPG/MeuJogo";CMAKE_INTDIR="Release"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;EASYRPG_PROJECT_DIR=\"C:/EasyRPG/MeuJogo\";CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\EasyRPG\Engine\Core\include;C:\EasyRPG\Engine\Graphics\include;C:\EasyRPG\Engine\Input\include;C:\EasyRPG\Engine\World\include;C:\EasyRPG\Engine\Resources\include;C:\EasyRPG\Engine\Scenes\include;C:\EasyRPG\Engine\Scripting\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>C:\EasyRPG\Engine\Core\include;C:\EasyRPG\Engine\Graphics\include;C:\EasyRPG\Engine\Input\include;C:\EasyRPG\Engine\World\include;C:\EasyRPG\Engine\Resources\include;C:\EasyRPG\Engine\Scenes\include;C:\EasyRPG\Engine\Scripting\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>..\Engine\Release\EasyRPG.lib;..\_deps\sfml-build\lib\Release\sfml-graphics-s.lib;..\_deps\sfml-build\lib\Release\sfml-window-s.lib;opengl32.lib;gdi32.lib;..\_deps\sfml-build\lib\Release\freetype.lib;..\_deps\sfml-build\lib\Release\sfml-audio-s.lib;..\_deps\sfml-build\lib\Release\sfml-system-s.lib;winmm.lib;..\_deps\sfml-build\lib\Release\vorbisfile.lib;..\_deps\sfml-build\lib\Release\vorbisenc.lib;..\_deps\sfml-build\lib\Release\vorbis.lib;..\_deps\sfml-build\lib\Release\FLAC.lib;..\_deps\sfml-build\lib\Release\ogg.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <DataExecutionPrevention></DataExecutionPrevention>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers></ImageHasSafeExceptionHandlers>
+      <ImportLibrary>C:/EasyRPG/build_jogo/Player/Release/MeuJogo.lib</ImportLibrary>
+      <LinkErrorReporting></LinkErrorReporting>
+      <ProgramDataBaseFile>C:/EasyRPG/build_jogo/bin/editor/Release/MeuJogo.pdb</ProgramDataBaseFile>
+      <RandomizedBaseAddress></RandomizedBaseAddress>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\EasyRPG\Engine\Core\include;C:\EasyRPG\Engine\Graphics\include;C:\EasyRPG\Engine\Input\include;C:\EasyRPG\Engine\World\include;C:\EasyRPG\Engine\Resources\include;C:\EasyRPG\Engine\Scenes\include;C:\EasyRPG\Engine\Scripting\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /utf-8</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck></BufferSecurityCheck>
+      <CallingConvention></CallingConvention>
+      <ConformanceMode>true</ConformanceMode>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <FloatingPointModel></FloatingPointModel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MinSpace</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;EASYRPG_PROJECT_DIR="C:/EasyRPG/MeuJogo";CMAKE_INTDIR="MinSizeRel"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;EASYRPG_PROJECT_DIR=\"C:/EasyRPG/MeuJogo\";CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\EasyRPG\Engine\Core\include;C:\EasyRPG\Engine\Graphics\include;C:\EasyRPG\Engine\Input\include;C:\EasyRPG\Engine\World\include;C:\EasyRPG\Engine\Resources\include;C:\EasyRPG\Engine\Scenes\include;C:\EasyRPG\Engine\Scripting\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>C:\EasyRPG\Engine\Core\include;C:\EasyRPG\Engine\Graphics\include;C:\EasyRPG\Engine\Input\include;C:\EasyRPG\Engine\World\include;C:\EasyRPG\Engine\Resources\include;C:\EasyRPG\Engine\Scenes\include;C:\EasyRPG\Engine\Scripting\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>..\Engine\MinSizeRel\EasyRPG.lib;..\_deps\sfml-build\lib\MinSizeRel\sfml-graphics-s.lib;..\_deps\sfml-build\lib\MinSizeRel\sfml-window-s.lib;opengl32.lib;gdi32.lib;..\_deps\sfml-build\lib\MinSizeRel\freetype.lib;..\_deps\sfml-build\lib\MinSizeRel\sfml-audio-s.lib;..\_deps\sfml-build\lib\MinSizeRel\sfml-system-s.lib;winmm.lib;..\_deps\sfml-build\lib\MinSizeRel\vorbisfile.lib;..\_deps\sfml-build\lib\MinSizeRel\vorbisenc.lib;..\_deps\sfml-build\lib\MinSizeRel\vorbis.lib;..\_deps\sfml-build\lib\MinSizeRel\FLAC.lib;..\_deps\sfml-build\lib\MinSizeRel\ogg.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <DataExecutionPrevention></DataExecutionPrevention>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers></ImageHasSafeExceptionHandlers>
+      <ImportLibrary>C:/EasyRPG/build_jogo/Player/MinSizeRel/MeuJogo.lib</ImportLibrary>
+      <LinkErrorReporting></LinkErrorReporting>
+      <ProgramDataBaseFile>C:/EasyRPG/build_jogo/bin/editor/MinSizeRel/MeuJogo.pdb</ProgramDataBaseFile>
+      <RandomizedBaseAddress></RandomizedBaseAddress>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\EasyRPG\Engine\Core\include;C:\EasyRPG\Engine\Graphics\include;C:\EasyRPG\Engine\Input\include;C:\EasyRPG\Engine\World\include;C:\EasyRPG\Engine\Resources\include;C:\EasyRPG\Engine\Scenes\include;C:\EasyRPG\Engine\Scripting\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /utf-8</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck></BufferSecurityCheck>
+      <CallingConvention></CallingConvention>
+      <ConformanceMode>true</ConformanceMode>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <FloatingPointModel></FloatingPointModel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;EASYRPG_PROJECT_DIR="C:/EasyRPG/MeuJogo";CMAKE_INTDIR="RelWithDebInfo"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;EASYRPG_PROJECT_DIR=\"C:/EasyRPG/MeuJogo\";CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\EasyRPG\Engine\Core\include;C:\EasyRPG\Engine\Graphics\include;C:\EasyRPG\Engine\Input\include;C:\EasyRPG\Engine\World\include;C:\EasyRPG\Engine\Resources\include;C:\EasyRPG\Engine\Scenes\include;C:\EasyRPG\Engine\Scripting\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>C:\EasyRPG\Engine\Core\include;C:\EasyRPG\Engine\Graphics\include;C:\EasyRPG\Engine\Input\include;C:\EasyRPG\Engine\World\include;C:\EasyRPG\Engine\Resources\include;C:\EasyRPG\Engine\Scenes\include;C:\EasyRPG\Engine\Scripting\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>..\Engine\RelWithDebInfo\EasyRPG.lib;..\_deps\sfml-build\lib\RelWithDebInfo\sfml-graphics-s.lib;..\_deps\sfml-build\lib\RelWithDebInfo\sfml-window-s.lib;opengl32.lib;gdi32.lib;..\_deps\sfml-build\lib\RelWithDebInfo\freetype.lib;..\_deps\sfml-build\lib\RelWithDebInfo\sfml-audio-s.lib;..\_deps\sfml-build\lib\RelWithDebInfo\sfml-system-s.lib;winmm.lib;..\_deps\sfml-build\lib\RelWithDebInfo\vorbisfile.lib;..\_deps\sfml-build\lib\RelWithDebInfo\vorbisenc.lib;..\_deps\sfml-build\lib\RelWithDebInfo\vorbis.lib;..\_deps\sfml-build\lib\RelWithDebInfo\FLAC.lib;..\_deps\sfml-build\lib\RelWithDebInfo\ogg.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <DataExecutionPrevention></DataExecutionPrevention>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers></ImageHasSafeExceptionHandlers>
+      <ImportLibrary>C:/EasyRPG/build_jogo/Player/RelWithDebInfo/MeuJogo.lib</ImportLibrary>
+      <LinkErrorReporting></LinkErrorReporting>
+      <ProgramDataBaseFile>C:/EasyRPG/build_jogo/bin/editor/RelWithDebInfo/MeuJogo.pdb</ProgramDataBaseFile>
+      <RandomizedBaseAddress></RandomizedBaseAddress>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\EasyRPG\Player\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule C:/EasyRPG/Player/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/EasyRPG -BC:/EasyRPG/build_jogo --check-stamp-file C:/EasyRPG/build_jogo/Player/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\EasyRPG\build_jogo\CMakeFiles\cmake.verify_globs;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\EasyRPG\build_jogo\Player\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule C:/EasyRPG/Player/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/EasyRPG -BC:/EasyRPG/build_jogo --check-stamp-file C:/EasyRPG/build_jogo/Player/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\EasyRPG\build_jogo\CMakeFiles\cmake.verify_globs;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\EasyRPG\build_jogo\Player\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule C:/EasyRPG/Player/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/EasyRPG -BC:/EasyRPG/build_jogo --check-stamp-file C:/EasyRPG/build_jogo/Player/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\EasyRPG\build_jogo\CMakeFiles\cmake.verify_globs;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\EasyRPG\build_jogo\Player\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule C:/EasyRPG/Player/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/EasyRPG -BC:/EasyRPG/build_jogo --check-stamp-file C:/EasyRPG/build_jogo/Player/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\EasyRPG\build_jogo\CMakeFiles\cmake.verify_globs;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\EasyRPG\build_jogo\Player\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="C:\EasyRPG\Player\main.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Aldeao.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Ambiente.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Batalha.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Bau.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\CameraNoInimigo.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Esconderijo.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Estranho.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Examinar.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Falar.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Intro.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\IntroMansao.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\IrPara.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Irmao.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Item.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Jogador.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\MansaoBD.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\MansaoBDInterior.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\MenuPausa.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Momentos.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Narrar.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Nevoa.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\NpcSombrio.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\ObjetivoVila.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Ocultista.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Padre.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Papel.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Pista.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\PortaCasa.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\PortaCemiterio.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\PortaComChave.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\PortaCripta.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\PortaIgreja.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\PortaSaida.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\PortaTabela.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Relogio.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\TelaInicio.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\casa_dir_1\Sair.cpp">
+      <ObjectFileName>$(IntDir)__/MeuJogo/scripts/casa_dir_1/Sair.cpp.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\casa_dir_2\Quadro.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\casa_dir_2\Sair.cpp">
+      <ObjectFileName>$(IntDir)__/MeuJogo/scripts/casa_dir_2/Sair.cpp.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\casa_esq_1\Sair.cpp">
+      <ObjectFileName>$(IntDir)__/MeuJogo/scripts/casa_esq_1/Sair.cpp.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\casa_esq_2\Cofre.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\casa_esq_2\Sair.cpp">
+      <ObjectFileName>$(IntDir)__/MeuJogo/scripts/casa_esq_2/Sair.cpp.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\cemiterio\NpcCemiterio.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\cemiterio\PortaRitual.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\final\CenaFinal.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\mansao\PortaVila.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\mina\Gema.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila2\EstranhoVila.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila2\IntroVila2.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila2\Morador.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila2\PortaPropriedade.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila2\PortaTrancada.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila_direita\PortaCasa1.cpp">
+      <ObjectFileName>$(IntDir)__/MeuJogo/scripts/vila_direita/PortaCasa1.cpp.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila_direita\PortaCasa2.cpp">
+      <ObjectFileName>$(IntDir)__/MeuJogo/scripts/vila_direita/PortaCasa2.cpp.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila_direita\Voltar.cpp">
+      <ObjectFileName>$(IntDir)__/MeuJogo/scripts/vila_direita/Voltar.cpp.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila_esquerda\CasaVazia.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila_esquerda\PortaCasa1.cpp">
+      <ObjectFileName>$(IntDir)__/MeuJogo/scripts/vila_esquerda/PortaCasa1.cpp.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila_esquerda\PortaCasa2.cpp">
+      <ObjectFileName>$(IntDir)__/MeuJogo/scripts/vila_esquerda/PortaCasa2.cpp.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila_esquerda\Voltar.cpp">
+      <ObjectFileName>$(IntDir)__/MeuJogo/scripts/vila_esquerda/Voltar.cpp.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila_praca\PortaMansao.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila_praca\PortaoNorte.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila_praca\SaidaDireita.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila_praca\SaidaEsquerda.cpp" />
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila_praca\Tumbas.cpp" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="C:\EasyRPG\build_jogo\ZERO_CHECK.vcxproj">
+      <Project>{D9693533-D480-3C01-958F-919070F0B786}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+    <ProjectReference Include="C:\EasyRPG\build_jogo\Engine\EasyRPG.vcxproj">
+      <Project>{DBD2EDCF-A452-3D41-AB69-72B25470FFC6}</Project>
+      <Name>EasyRPG</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\EasyRPG\build_jogo\_deps\flac-build\src\libFLAC\FLAC.vcxproj">
+      <Project>{CD32FC7B-8A2F-3F04-B586-9FB7128DDF48}</Project>
+      <Name>FLAC</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\EasyRPG\build_jogo\_deps\freetype-build\freetype.vcxproj">
+      <Project>{C7166231-EA9E-3DBA-B0D5-191E3C9D793C}</Project>
+      <Name>freetype</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\EasyRPG\build_jogo\_deps\ogg-build\ogg.vcxproj">
+      <Project>{86F719FE-616C-30B7-9731-AB1C1306FCB7}</Project>
+      <Name>ogg</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\EasyRPG\build_jogo\_deps\sfml-build\src\SFML\Audio\sfml-audio.vcxproj">
+      <Project>{F3D5CE4F-A29F-30A7-A137-DECE82DCCAD3}</Project>
+      <Name>sfml-audio</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\EasyRPG\build_jogo\_deps\sfml-build\src\SFML\Graphics\sfml-graphics.vcxproj">
+      <Project>{1795235E-707B-3AAB-AC91-EE1652DE37BB}</Project>
+      <Name>sfml-graphics</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\EasyRPG\build_jogo\_deps\sfml-build\src\SFML\System\sfml-system.vcxproj">
+      <Project>{8541D18C-73D6-376C-8934-B8EEBF62D788}</Project>
+      <Name>sfml-system</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\EasyRPG\build_jogo\_deps\sfml-build\src\SFML\Window\sfml-window.vcxproj">
+      <Project>{F077B806-D27C-3239-9AC4-62109358DF57}</Project>
+      <Name>sfml-window</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\EasyRPG\build_jogo\_deps\vorbis-build\lib\vorbis.vcxproj">
+      <Project>{6AF1732F-8F43-335A-B453-B6C531B5F665}</Project>
+      <Name>vorbis</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\EasyRPG\build_jogo\_deps\vorbis-build\lib\vorbisenc.vcxproj">
+      <Project>{16EF1746-9A96-374B-94DC-1241F56C9EFC}</Project>
+      <Name>vorbisenc</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\EasyRPG\build_jogo\_deps\vorbis-build\lib\vorbisfile.vcxproj">
+      <Project>{0AE9C1C8-B873-35AF-BB9A-102B38D6BDFF}</Project>
+      <Name>vorbisfile</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

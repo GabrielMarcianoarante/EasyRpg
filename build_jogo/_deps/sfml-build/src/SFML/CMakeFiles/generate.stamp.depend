@@ -1,0 +1,6 @@
+# CMake generation dependency list for this directory.
+C:/EasyRPG/build_jogo/CMakeFiles/cmake.verify_globs
+C:/EasyRPG/build_jogo/_deps/sfml-src/cmake/CompilerWarnings.cmake
+C:/EasyRPG/build_jogo/_deps/sfml-src/cmake/Macros.cmake
+C:/EasyRPG/build_jogo/_deps/sfml-src/src/SFML/CMakeLists.txt
+C:/Program Files/CMake/share/cmake-4.4/Modules/CMakeParseArguments.cmake

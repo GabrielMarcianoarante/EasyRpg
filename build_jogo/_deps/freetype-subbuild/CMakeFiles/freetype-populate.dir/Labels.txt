@@ -1,0 +1,14 @@
+# Target labels
+ freetype-populate
+# Source files and their labels
+C:/EasyRPG/build_jogo/_deps/freetype-subbuild/CMakeFiles/freetype-populate
+C:/EasyRPG/build_jogo/_deps/freetype-subbuild/CMakeFiles/d59bc3b9d747c745a4652ed18fc0fcf7/freetype-populate.rule
+C:/EasyRPG/build_jogo/_deps/freetype-subbuild/CMakeFiles/c60ec773bb3cbd86e228fbac0f5ccee4/freetype-populate-complete.rule
+C:/EasyRPG/build_jogo/_deps/freetype-subbuild/CMakeFiles/a5113acfe248422b16297ebe34331175/freetype-populate-build.rule
+C:/EasyRPG/build_jogo/_deps/freetype-subbuild/CMakeFiles/a5113acfe248422b16297ebe34331175/freetype-populate-configure.rule
+C:/EasyRPG/build_jogo/_deps/freetype-subbuild/CMakeFiles/a5113acfe248422b16297ebe34331175/freetype-populate-download.rule
+C:/EasyRPG/build_jogo/_deps/freetype-subbuild/CMakeFiles/a5113acfe248422b16297ebe34331175/freetype-populate-install.rule
+C:/EasyRPG/build_jogo/_deps/freetype-subbuild/CMakeFiles/a5113acfe248422b16297ebe34331175/freetype-populate-mkdir.rule
+C:/EasyRPG/build_jogo/_deps/freetype-subbuild/CMakeFiles/a5113acfe248422b16297ebe34331175/freetype-populate-patch.rule
+C:/EasyRPG/build_jogo/_deps/freetype-subbuild/CMakeFiles/a5113acfe248422b16297ebe34331175/freetype-populate-test.rule
+C:/EasyRPG/build_jogo/_deps/freetype-subbuild/CMakeFiles/a5113acfe248422b16297ebe34331175/freetype-populate-update.rule

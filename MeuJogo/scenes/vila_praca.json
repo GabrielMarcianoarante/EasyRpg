@@ -1741,8 +1741,8 @@
           -1,
           -1,
           -1,
-          20,
-          20,
+          26,
+          26,
           -1,
           -1,
           -1,
@@ -1783,8 +1783,8 @@
           -1,
           -1,
           -1,
-          20,
-          20,
+          26,
+          26,
           -1,
           -1,
           -1,
@@ -5513,6 +5513,180 @@
         ]
       },
       "script": "MenuPausa"
+    },
+    {
+      "id": 58,
+      "name": "gema_0",
+      "texture": "gema_vermelha.png",
+      "position": [
+        368,
+        144
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "rotation": 0,
+      "layer": 0,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          16,
+          16
+        ]
+      },
+      "script": ""
+    },
+    {
+      "id": 59,
+      "name": "gema_1",
+      "texture": "gema_amarela.png",
+      "position": [
+        384,
+        144
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "rotation": 0,
+      "layer": 0,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          16,
+          16
+        ]
+      },
+      "script": ""
+    },
+    {
+      "id": 60,
+      "name": "gema_2",
+      "texture": "gema_verde.png",
+      "position": [
+        368,
+        160
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "rotation": 0,
+      "layer": 0,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          16,
+          16
+        ]
+      },
+      "script": ""
+    },
+    {
+      "id": 61,
+      "name": "gema_3",
+      "texture": "gema_roxa.png",
+      "position": [
+        384,
+        160
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "rotation": 0,
+      "layer": 0,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          16,
+          16
+        ]
+      },
+      "script": ""
+    },
+    {
+      "id": 62,
+      "name": "tumbas",
+      "texture": "",
+      "position": [
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "rotation": 0,
+      "layer": 0,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          16,
+          16
+        ]
+      },
+      "script": "vila_praca/Tumbas"
+    },
+    {
+      "id": 63,
+      "name": "momentos",
+      "texture": "",
+      "position": [
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "rotation": 0,
+      "layer": 20,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          16,
+          16
+        ]
+      },
+      "script": "Momentos"
     }
   ]
 }

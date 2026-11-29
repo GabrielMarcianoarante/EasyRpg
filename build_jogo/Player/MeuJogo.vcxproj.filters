@@ -1,0 +1,250 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\EasyRPG\Player\main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Aldeao.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Ambiente.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Batalha.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Bau.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\CameraNoInimigo.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Esconderijo.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Estranho.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Examinar.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Falar.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Intro.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\IntroMansao.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\IrPara.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Irmao.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Item.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Jogador.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\MansaoBD.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\MansaoBDInterior.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\MenuPausa.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Momentos.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Narrar.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Nevoa.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\NpcSombrio.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\ObjetivoVila.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Ocultista.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Padre.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Papel.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Pista.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\PortaCasa.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\PortaCemiterio.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\PortaComChave.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\PortaCripta.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\PortaIgreja.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\PortaSaida.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\PortaTabela.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\Relogio.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\TelaInicio.cpp">
+      <Filter>MeuJogo\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\casa_dir_1\Sair.cpp">
+      <Filter>MeuJogo\scripts\casa_dir_1</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\casa_dir_2\Quadro.cpp">
+      <Filter>MeuJogo\scripts\casa_dir_2</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\casa_dir_2\Sair.cpp">
+      <Filter>MeuJogo\scripts\casa_dir_2</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\casa_esq_1\Sair.cpp">
+      <Filter>MeuJogo\scripts\casa_esq_1</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\casa_esq_2\Cofre.cpp">
+      <Filter>MeuJogo\scripts\casa_esq_2</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\casa_esq_2\Sair.cpp">
+      <Filter>MeuJogo\scripts\casa_esq_2</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\cemiterio\NpcCemiterio.cpp">
+      <Filter>MeuJogo\scripts\cemiterio</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\cemiterio\PortaRitual.cpp">
+      <Filter>MeuJogo\scripts\cemiterio</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\final\CenaFinal.cpp">
+      <Filter>MeuJogo\scripts\final</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\mansao\PortaVila.cpp">
+      <Filter>MeuJogo\scripts\mansao</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\mina\Gema.cpp">
+      <Filter>MeuJogo\scripts\mina</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila2\EstranhoVila.cpp">
+      <Filter>MeuJogo\scripts\vila2</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila2\IntroVila2.cpp">
+      <Filter>MeuJogo\scripts\vila2</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila2\Morador.cpp">
+      <Filter>MeuJogo\scripts\vila2</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila2\PortaPropriedade.cpp">
+      <Filter>MeuJogo\scripts\vila2</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila2\PortaTrancada.cpp">
+      <Filter>MeuJogo\scripts\vila2</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila_direita\PortaCasa1.cpp">
+      <Filter>MeuJogo\scripts\vila_direita</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila_direita\PortaCasa2.cpp">
+      <Filter>MeuJogo\scripts\vila_direita</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila_direita\Voltar.cpp">
+      <Filter>MeuJogo\scripts\vila_direita</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila_esquerda\CasaVazia.cpp">
+      <Filter>MeuJogo\scripts\vila_esquerda</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila_esquerda\PortaCasa1.cpp">
+      <Filter>MeuJogo\scripts\vila_esquerda</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila_esquerda\PortaCasa2.cpp">
+      <Filter>MeuJogo\scripts\vila_esquerda</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila_esquerda\Voltar.cpp">
+      <Filter>MeuJogo\scripts\vila_esquerda</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila_praca\PortaMansao.cpp">
+      <Filter>MeuJogo\scripts\vila_praca</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila_praca\PortaoNorte.cpp">
+      <Filter>MeuJogo\scripts\vila_praca</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila_praca\SaidaDireita.cpp">
+      <Filter>MeuJogo\scripts\vila_praca</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila_praca\SaidaEsquerda.cpp">
+      <Filter>MeuJogo\scripts\vila_praca</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\EasyRPG\MeuJogo\scripts\vila_praca\Tumbas.cpp">
+      <Filter>MeuJogo\scripts\vila_praca</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\EasyRPG\Player\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="MeuJogo">
+      <UniqueIdentifier>{58B83E3C-18B3-3B6E-A6FB-CBFDFD75FF27}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="MeuJogo\scripts">
+      <UniqueIdentifier>{0F467A80-4666-3305-A675-EB1E055995B5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="MeuJogo\scripts\casa_dir_1">
+      <UniqueIdentifier>{C69176DF-C024-3FEE-B3D6-13CF817E2DEE}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="MeuJogo\scripts\casa_dir_2">
+      <UniqueIdentifier>{16344140-8B9A-3901-8E77-3E4194B698E3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="MeuJogo\scripts\casa_esq_1">
+      <UniqueIdentifier>{6E4CCE6A-3A28-3B08-88F4-6E2BC6099F08}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="MeuJogo\scripts\casa_esq_2">
+      <UniqueIdentifier>{BF2F2BD2-ECF0-37D8-87C7-5D94E382EFCE}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="MeuJogo\scripts\cemiterio">
+      <UniqueIdentifier>{05CD93F2-02CA-3E23-BCD7-0BD8FA997714}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="MeuJogo\scripts\final">
+      <UniqueIdentifier>{A43182D4-B436-37AA-BA9E-A025BE9B0BC3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="MeuJogo\scripts\mansao">
+      <UniqueIdentifier>{7BC8CE42-D279-398A-AED0-6EEF230698F0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="MeuJogo\scripts\mina">
+      <UniqueIdentifier>{A00B7AD0-EDA6-3887-91A5-17DB82E02B8B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="MeuJogo\scripts\vila2">
+      <UniqueIdentifier>{F5E7E591-5E7C-3C70-AC18-054898A3DE7B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="MeuJogo\scripts\vila_direita">
+      <UniqueIdentifier>{7BF372F3-BC61-3BA0-9D93-536D621B1BF5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="MeuJogo\scripts\vila_esquerda">
+      <UniqueIdentifier>{89F39864-1AD0-3FA3-9665-5910167B7F27}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="MeuJogo\scripts\vila_praca">
+      <UniqueIdentifier>{1480C098-CBDC-3C8A-8789-383FE6BAEDED}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{BD4F9688-C197-385A-A00A-458961239EE1}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

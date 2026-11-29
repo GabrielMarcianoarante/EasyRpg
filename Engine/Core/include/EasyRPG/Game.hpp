@@ -94,6 +94,10 @@ public:
     /// 0 remove o limite. Padrao: 60.
     void setFramerateLimit(unsigned fps);
 
+    /// Janela grande (quase a area util da tela, sem ser tela cheia) e sem barras pretas: a largura
+    /// logica acompanha a proporcao da janela (a altura continua a mesma). Textos quebram linha sozinhos.
+    void fillDesktop();
+
     /// Executa ate a janela ser fechada ou quit() ser chamado. So pode ser usado uma vez.
     void run();
     void quit() { m_quitRequested = true; }

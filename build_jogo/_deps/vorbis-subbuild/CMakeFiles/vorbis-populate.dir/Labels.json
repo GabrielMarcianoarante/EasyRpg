@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/CMakeFiles/vorbis-populate"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/CMakeFiles/1ca862a8fd5abea44581ac277ba63c80/vorbis-populate.rule"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/CMakeFiles/770de181714948109777ec6ba16fda4a/vorbis-populate-complete.rule"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/CMakeFiles/930b47e10e9a175a08c30a95c85c7ced/vorbis-populate-build.rule"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/CMakeFiles/930b47e10e9a175a08c30a95c85c7ced/vorbis-populate-configure.rule"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/CMakeFiles/930b47e10e9a175a08c30a95c85c7ced/vorbis-populate-download.rule"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/CMakeFiles/930b47e10e9a175a08c30a95c85c7ced/vorbis-populate-install.rule"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/CMakeFiles/930b47e10e9a175a08c30a95c85c7ced/vorbis-populate-mkdir.rule"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/CMakeFiles/930b47e10e9a175a08c30a95c85c7ced/vorbis-populate-patch.rule"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/CMakeFiles/930b47e10e9a175a08c30a95c85c7ced/vorbis-populate-test.rule"
+		},
+		{
+			"file" : "C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/CMakeFiles/930b47e10e9a175a08c30a95c85c7ced/vorbis-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"vorbis-populate"
+		],
+		"name" : "vorbis-populate"
+	}
+}

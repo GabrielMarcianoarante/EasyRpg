@@ -1,0 +1,14 @@
+# Target labels
+ sfml-populate
+# Source files and their labels
+C:/EasyRPG/build_jogo/_deps/sfml-subbuild/CMakeFiles/sfml-populate
+C:/EasyRPG/build_jogo/_deps/sfml-subbuild/CMakeFiles/d02d8e82f126e634bb2cbe889274253b/sfml-populate.rule
+C:/EasyRPG/build_jogo/_deps/sfml-subbuild/CMakeFiles/b492d2fe9eb18b8a6f148b32ff466536/sfml-populate-complete.rule
+C:/EasyRPG/build_jogo/_deps/sfml-subbuild/CMakeFiles/f2e47ddeeceac8a4f3bbdb70d9b87147/sfml-populate-build.rule
+C:/EasyRPG/build_jogo/_deps/sfml-subbuild/CMakeFiles/f2e47ddeeceac8a4f3bbdb70d9b87147/sfml-populate-configure.rule
+C:/EasyRPG/build_jogo/_deps/sfml-subbuild/CMakeFiles/f2e47ddeeceac8a4f3bbdb70d9b87147/sfml-populate-download.rule
+C:/EasyRPG/build_jogo/_deps/sfml-subbuild/CMakeFiles/f2e47ddeeceac8a4f3bbdb70d9b87147/sfml-populate-install.rule
+C:/EasyRPG/build_jogo/_deps/sfml-subbuild/CMakeFiles/f2e47ddeeceac8a4f3bbdb70d9b87147/sfml-populate-mkdir.rule
+C:/EasyRPG/build_jogo/_deps/sfml-subbuild/CMakeFiles/f2e47ddeeceac8a4f3bbdb70d9b87147/sfml-populate-patch.rule
+C:/EasyRPG/build_jogo/_deps/sfml-subbuild/CMakeFiles/f2e47ddeeceac8a4f3bbdb70d9b87147/sfml-populate-test.rule
+C:/EasyRPG/build_jogo/_deps/sfml-subbuild/CMakeFiles/f2e47ddeeceac8a4f3bbdb70d9b87147/sfml-populate-update.rule

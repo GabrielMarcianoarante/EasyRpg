@@ -160,6 +160,29 @@ void drawBox(sf::RenderTarget& target, sf::Vector2f position, sf::Vector2f size)
     box.setOutlineThickness(2.f);
     target.draw(box);
 }
+std::vector<std::string> wrapText(const std::string& raw, std::size_t perLine)
+{
+    std::vector<std::string> lines;
+    std::string              line, word;
+    const std::string        text = foldAccents(raw) + " ";
+    for (const char ch : text)
+    {
+        if (ch != ' ' && ch != '\n')
+        {
+            word += ch;
+            continue;
+        }
+        if (!line.empty() && line.size() + 1 + word.size() > perLine)
+            lines.push_back(std::exchange(line, ""));
+        line += (line.empty() ? "" : " ") + word;
+        word.clear();
+        if (ch == '\n')
+            lines.push_back(std::exchange(line, ""));
+    }
+    if (!line.empty())
+        lines.push_back(line);
+    return lines;
+}
 } // namespace
 
 void drawHud(sf::RenderTarget& target, Vec2 logical, const Inventory& inventory, const std::string& message,
@@ -246,11 +269,17 @@ void drawHud(sf::RenderTarget& target, Vec2 logical, const Inventory& inventory,
     }
     else if (!message.empty())
     {
-        const float width = std::min(logical.x - 20.f, textWidth(message, scale) + 20.f * scale);
-        const float height = lineH + 10.f * scale;
+        const auto  perLine = static_cast<std::size_t>(std::max(8.f, (logical.x - 44.f * scale) / (kCellW * scale)));
+        const auto  lines = wrapText(message, perLine);
+        float       widest = 0.f;
+        for (const auto& l : lines)
+            widest = std::max(widest, textWidth(l, scale));
+        const float width = std::min(logical.x - 20.f, widest + 20.f * scale);
+        const float height = lineH * static_cast<float>(std::max<std::size_t>(1, lines.size())) + 10.f * scale;
         const sf::Vector2f origin{(logical.x - width) / 2.f, logical.y - height - 12.f * scale};
         drawBox(target, origin, {width, height});
-        drawText(target, message, {origin.x + 10.f * scale, origin.y + 5.f * scale}, scale, sf::Color::White);
+        for (std::size_t i = 0; i < lines.size(); ++i)
+            drawText(target, lines[i], {origin.x + 10.f * scale, origin.y + 5.f * scale + lineH * static_cast<float>(i)}, scale, sf::Color::White);
     }
 }
 
@@ -275,22 +304,31 @@ void drawUi(sf::RenderTarget& target, Vec2 logical, const std::map<std::string, 
         target.draw(fill);
     }
     for (const auto& [key, t] : texts)
-        drawText(target, t.text, {t.x, t.y}, scale, sf::Color(t.color.r, t.color.g, t.color.b, t.color.a));
+    {
+        const auto perLine = static_cast<std::size_t>(std::max(8.f, (logical.x - t.x - 8.f * scale) / (kCellW * scale)));
+        const auto lines = wrapText(t.text, perLine);
+        for (std::size_t i = 0; i < lines.size(); ++i)
+            drawText(target, lines[i], {t.x, t.y + lineH * static_cast<float>(i)}, scale, sf::Color(t.color.r, t.color.g, t.color.b, t.color.a));
+    }
 
     if (!choice.open)
         return;
-    float widest = textWidth(choice.prompt, scale);
+    const auto  perLine = static_cast<std::size_t>(std::max(8.f, (logical.x * 0.9f - 24.f * scale) / (kCellW * scale)));
+    const auto  promptLines = wrapText(choice.prompt, perLine);
+    float widest = 0.f;
+    for (const auto& l : promptLines)
+        widest = std::max(widest, textWidth(l, scale));
     for (const auto& option : choice.options)
         widest = std::max(widest, textWidth("> " + option, scale));
-    const float width = widest + 24.f * scale;
-    const float rows = static_cast<float>(choice.options.size() + (choice.prompt.empty() ? 0 : 1));
+    const float width = std::min(widest + 24.f * scale, logical.x - 12.f * scale);
+    const float rows = static_cast<float>(choice.options.size() + promptLines.size());
     const float height = lineH * rows + 12.f * scale;
     const sf::Vector2f origin{logical.x - width - 12.f * scale, logical.y - height - 10.f * scale};
     drawBox(target, origin, {width, height});
     float y = origin.y + 6.f * scale;
-    if (!choice.prompt.empty())
+    for (const auto& l : promptLines)
     {
-        drawText(target, choice.prompt, {origin.x + 12.f * scale, y}, scale, sf::Color(255, 220, 90));
+        drawText(target, l, {origin.x + 12.f * scale, y}, scale, sf::Color(255, 220, 90));
         y += lineH;
     }
     for (std::size_t i = 0; i < choice.options.size(); ++i)

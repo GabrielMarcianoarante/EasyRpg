@@ -1,0 +1,6 @@
+# CMake generation dependency list for this directory.
+C:/EasyRPG/build_jogo/CMakeFiles/cmake.verify_globs
+C:/EasyRPG/build_jogo/_deps/flac-src/cmake/CheckA64NEON.cmake
+C:/EasyRPG/build_jogo/_deps/flac-src/cmake/CheckCPUArch.cmake
+C:/EasyRPG/build_jogo/_deps/flac-src/src/libFLAC/CMakeLists.txt
+C:/Program Files/CMake/share/cmake-4.4/Modules/CheckCSourceCompiles.cmake

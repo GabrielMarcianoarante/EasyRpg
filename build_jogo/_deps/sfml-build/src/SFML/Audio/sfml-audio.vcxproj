@@ -1,0 +1,418 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|x64">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{F3D5CE4F-A29F-30A7-A137-DECE82DCCAD3}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <Platform>x64</Platform>
+    <ProjectName>sfml-audio</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\EasyRPG\build_jogo\_deps\sfml-build\lib\Debug\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">sfml-audio.dir\Debug\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">sfml-audio-s-d</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">.lib</TargetExt>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\EasyRPG\build_jogo\_deps\sfml-build\lib\Release\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">sfml-audio.dir\Release\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">sfml-audio-s</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|x64'">.lib</TargetExt>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\EasyRPG\build_jogo\_deps\sfml-build\lib\MinSizeRel\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">sfml-audio.dir\MinSizeRel\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">sfml-audio-s</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">.lib</TargetExt>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\EasyRPG\build_jogo\_deps\sfml-build\lib\RelWithDebInfo\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">sfml-audio.dir\RelWithDebInfo\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">sfml-audio-s</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">.lib</TargetExt>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\EasyRPG\build_jogo\_deps\sfml-src\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /external:I "C:/EasyRPG/build_jogo/_deps/sfml-src/include" /external:I "C:/EasyRPG/build_jogo/_deps/sfml-src/extlibs/headers/miniaudio" /external:I "C:/EasyRPG/build_jogo/_deps/sfml-src/extlibs/headers/minimp3" /external:I "C:/EasyRPG/build_jogo/_deps/vorbis-src/include" /external:I "C:/EasyRPG/build_jogo/_deps/ogg-src/include" /external:I "C:/EasyRPG/build_jogo/_deps/ogg-build/include" /external:I "C:/EasyRPG/build_jogo/_deps/flac-src/include" /w14242 /w14254 /w14263 /w14265 /w14287 /w14296 /w14311 /w14545 /w14546 /w14547 /w14549 /w14555 /w14619 /w14640 /w14826 /w14905 /w14906 /w14928</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <BufferSecurityCheck></BufferSecurityCheck>
+      <CallingConvention></CallingConvention>
+      <ConformanceMode>true</ConformanceMode>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <DisableSpecificWarnings>4068;4505;4800;4275</DisableSpecificWarnings>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <FloatingPointModel></FloatingPointModel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatSpecificWarningsAsErrors>4289</TreatSpecificWarningsAsErrors>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;SFML_STATIC;OV_EXCLUDE_STATIC_CALLBACKS;FLAC__NO_DLL;MA_NO_MP3;MA_NO_FLAC;MA_NO_ENCODING;MA_NO_RESOURCE_MANAGER;MA_NO_GENERATION;MA_USE_STDINT;SFML_IS_BIG_ENDIAN=0;CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ProgramDataBaseFileName>C:\EasyRPG\build_jogo\_deps\sfml-build\lib\Debug\sfml-audio-s.pdb</ProgramDataBaseFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;SFML_STATIC;OV_EXCLUDE_STATIC_CALLBACKS;FLAC__NO_DLL;MA_NO_MP3;MA_NO_FLAC;MA_NO_ENCODING;MA_NO_RESOURCE_MANAGER;MA_NO_GENERATION;MA_USE_STDINT;SFML_IS_BIG_ENDIAN=0;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\EasyRPG\build_jogo\_deps\sfml-src\src;C:\EasyRPG\build_jogo\_deps\sfml-src\include;C:\EasyRPG\build_jogo\_deps\sfml-src\extlibs\headers\miniaudio;C:\EasyRPG\build_jogo\_deps\sfml-src\extlibs\headers\minimp3;C:\EasyRPG\build_jogo\_deps\vorbis-src\include;C:\EasyRPG\build_jogo\_deps\ogg-src\include;C:\EasyRPG\build_jogo\_deps\ogg-build\include;C:\EasyRPG\build_jogo\_deps\flac-src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>C:\EasyRPG\build_jogo\_deps\sfml-src\src;C:\EasyRPG\build_jogo\_deps\sfml-src\include;C:\EasyRPG\build_jogo\_deps\sfml-src\extlibs\headers\miniaudio;C:\EasyRPG\build_jogo\_deps\sfml-src\extlibs\headers\minimp3;C:\EasyRPG\build_jogo\_deps\vorbis-src\include;C:\EasyRPG\build_jogo\_deps\ogg-src\include;C:\EasyRPG\build_jogo\_deps\ogg-build\include;C:\EasyRPG\build_jogo\_deps\flac-src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\EasyRPG\build_jogo\_deps\sfml-src\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /external:I "C:/EasyRPG/build_jogo/_deps/sfml-src/include" /external:I "C:/EasyRPG/build_jogo/_deps/sfml-src/extlibs/headers/miniaudio" /external:I "C:/EasyRPG/build_jogo/_deps/sfml-src/extlibs/headers/minimp3" /external:I "C:/EasyRPG/build_jogo/_deps/vorbis-src/include" /external:I "C:/EasyRPG/build_jogo/_deps/ogg-src/include" /external:I "C:/EasyRPG/build_jogo/_deps/ogg-build/include" /external:I "C:/EasyRPG/build_jogo/_deps/flac-src/include" /w14242 /w14254 /w14263 /w14265 /w14287 /w14296 /w14311 /w14545 /w14546 /w14547 /w14549 /w14555 /w14619 /w14640 /w14826 /w14905 /w14906 /w14928</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck></BufferSecurityCheck>
+      <CallingConvention></CallingConvention>
+      <ConformanceMode>true</ConformanceMode>
+      <DisableSpecificWarnings>4068;4505;4800;4275</DisableSpecificWarnings>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <FloatingPointModel></FloatingPointModel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatSpecificWarningsAsErrors>4289</TreatSpecificWarningsAsErrors>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;SFML_STATIC;OV_EXCLUDE_STATIC_CALLBACKS;FLAC__NO_DLL;MA_NO_MP3;MA_NO_FLAC;MA_NO_ENCODING;MA_NO_RESOURCE_MANAGER;MA_NO_GENERATION;MA_USE_STDINT;SFML_IS_BIG_ENDIAN=0;CMAKE_INTDIR="Release"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ProgramDataBaseFileName>C:\EasyRPG\build_jogo\_deps\sfml-build\lib\Release\sfml-audio-s.pdb</ProgramDataBaseFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;SFML_STATIC;OV_EXCLUDE_STATIC_CALLBACKS;FLAC__NO_DLL;MA_NO_MP3;MA_NO_FLAC;MA_NO_ENCODING;MA_NO_RESOURCE_MANAGER;MA_NO_GENERATION;MA_USE_STDINT;SFML_IS_BIG_ENDIAN=0;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\EasyRPG\build_jogo\_deps\sfml-src\src;C:\EasyRPG\build_jogo\_deps\sfml-src\include;C:\EasyRPG\build_jogo\_deps\sfml-src\extlibs\headers\miniaudio;C:\EasyRPG\build_jogo\_deps\sfml-src\extlibs\headers\minimp3;C:\EasyRPG\build_jogo\_deps\vorbis-src\include;C:\EasyRPG\build_jogo\_deps\ogg-src\include;C:\EasyRPG\build_jogo\_deps\ogg-build\include;C:\EasyRPG\build_jogo\_deps\flac-src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>C:\EasyRPG\build_jogo\_deps\sfml-src\src;C:\EasyRPG\build_jogo\_deps\sfml-src\include;C:\EasyRPG\build_jogo\_deps\sfml-src\extlibs\headers\miniaudio;C:\EasyRPG\build_jogo\_deps\sfml-src\extlibs\headers\minimp3;C:\EasyRPG\build_jogo\_deps\vorbis-src\include;C:\EasyRPG\build_jogo\_deps\ogg-src\include;C:\EasyRPG\build_jogo\_deps\ogg-build\include;C:\EasyRPG\build_jogo\_deps\flac-src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\EasyRPG\build_jogo\_deps\sfml-src\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /external:I "C:/EasyRPG/build_jogo/_deps/sfml-src/include" /external:I "C:/EasyRPG/build_jogo/_deps/sfml-src/extlibs/headers/miniaudio" /external:I "C:/EasyRPG/build_jogo/_deps/sfml-src/extlibs/headers/minimp3" /external:I "C:/EasyRPG/build_jogo/_deps/vorbis-src/include" /external:I "C:/EasyRPG/build_jogo/_deps/ogg-src/include" /external:I "C:/EasyRPG/build_jogo/_deps/ogg-build/include" /external:I "C:/EasyRPG/build_jogo/_deps/flac-src/include" /w14242 /w14254 /w14263 /w14265 /w14287 /w14296 /w14311 /w14545 /w14546 /w14547 /w14549 /w14555 /w14619 /w14640 /w14826 /w14905 /w14906 /w14928</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck></BufferSecurityCheck>
+      <CallingConvention></CallingConvention>
+      <ConformanceMode>true</ConformanceMode>
+      <DisableSpecificWarnings>4068;4505;4800;4275</DisableSpecificWarnings>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <FloatingPointModel></FloatingPointModel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MinSpace</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatSpecificWarningsAsErrors>4289</TreatSpecificWarningsAsErrors>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;SFML_STATIC;OV_EXCLUDE_STATIC_CALLBACKS;FLAC__NO_DLL;MA_NO_MP3;MA_NO_FLAC;MA_NO_ENCODING;MA_NO_RESOURCE_MANAGER;MA_NO_GENERATION;MA_USE_STDINT;SFML_IS_BIG_ENDIAN=0;CMAKE_INTDIR="MinSizeRel"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ProgramDataBaseFileName>C:\EasyRPG\build_jogo\_deps\sfml-build\lib\MinSizeRel\sfml-audio-s.pdb</ProgramDataBaseFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;SFML_STATIC;OV_EXCLUDE_STATIC_CALLBACKS;FLAC__NO_DLL;MA_NO_MP3;MA_NO_FLAC;MA_NO_ENCODING;MA_NO_RESOURCE_MANAGER;MA_NO_GENERATION;MA_USE_STDINT;SFML_IS_BIG_ENDIAN=0;CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\EasyRPG\build_jogo\_deps\sfml-src\src;C:\EasyRPG\build_jogo\_deps\sfml-src\include;C:\EasyRPG\build_jogo\_deps\sfml-src\extlibs\headers\miniaudio;C:\EasyRPG\build_jogo\_deps\sfml-src\extlibs\headers\minimp3;C:\EasyRPG\build_jogo\_deps\vorbis-src\include;C:\EasyRPG\build_jogo\_deps\ogg-src\include;C:\EasyRPG\build_jogo\_deps\ogg-build\include;C:\EasyRPG\build_jogo\_deps\flac-src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>C:\EasyRPG\build_jogo\_deps\sfml-src\src;C:\EasyRPG\build_jogo\_deps\sfml-src\include;C:\EasyRPG\build_jogo\_deps\sfml-src\extlibs\headers\miniaudio;C:\EasyRPG\build_jogo\_deps\sfml-src\extlibs\headers\minimp3;C:\EasyRPG\build_jogo\_deps\vorbis-src\include;C:\EasyRPG\build_jogo\_deps\ogg-src\include;C:\EasyRPG\build_jogo\_deps\ogg-build\include;C:\EasyRPG\build_jogo\_deps\flac-src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\EasyRPG\build_jogo\_deps\sfml-src\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /external:I "C:/EasyRPG/build_jogo/_deps/sfml-src/include" /external:I "C:/EasyRPG/build_jogo/_deps/sfml-src/extlibs/headers/miniaudio" /external:I "C:/EasyRPG/build_jogo/_deps/sfml-src/extlibs/headers/minimp3" /external:I "C:/EasyRPG/build_jogo/_deps/vorbis-src/include" /external:I "C:/EasyRPG/build_jogo/_deps/ogg-src/include" /external:I "C:/EasyRPG/build_jogo/_deps/ogg-build/include" /external:I "C:/EasyRPG/build_jogo/_deps/flac-src/include" /w14242 /w14254 /w14263 /w14265 /w14287 /w14296 /w14311 /w14545 /w14546 /w14547 /w14549 /w14555 /w14619 /w14640 /w14826 /w14905 /w14906 /w14928</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck></BufferSecurityCheck>
+      <CallingConvention></CallingConvention>
+      <ConformanceMode>true</ConformanceMode>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <DisableSpecificWarnings>4068;4505;4800;4275</DisableSpecificWarnings>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <FloatingPointModel></FloatingPointModel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatSpecificWarningsAsErrors>4289</TreatSpecificWarningsAsErrors>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;SFML_STATIC;OV_EXCLUDE_STATIC_CALLBACKS;FLAC__NO_DLL;MA_NO_MP3;MA_NO_FLAC;MA_NO_ENCODING;MA_NO_RESOURCE_MANAGER;MA_NO_GENERATION;MA_USE_STDINT;SFML_IS_BIG_ENDIAN=0;CMAKE_INTDIR="RelWithDebInfo"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ProgramDataBaseFileName>C:\EasyRPG\build_jogo\_deps\sfml-build\lib\RelWithDebInfo\sfml-audio-s.pdb</ProgramDataBaseFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;SFML_STATIC;OV_EXCLUDE_STATIC_CALLBACKS;FLAC__NO_DLL;MA_NO_MP3;MA_NO_FLAC;MA_NO_ENCODING;MA_NO_RESOURCE_MANAGER;MA_NO_GENERATION;MA_USE_STDINT;SFML_IS_BIG_ENDIAN=0;CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\EasyRPG\build_jogo\_deps\sfml-src\src;C:\EasyRPG\build_jogo\_deps\sfml-src\include;C:\EasyRPG\build_jogo\_deps\sfml-src\extlibs\headers\miniaudio;C:\EasyRPG\build_jogo\_deps\sfml-src\extlibs\headers\minimp3;C:\EasyRPG\build_jogo\_deps\vorbis-src\include;C:\EasyRPG\build_jogo\_deps\ogg-src\include;C:\EasyRPG\build_jogo\_deps\ogg-build\include;C:\EasyRPG\build_jogo\_deps\flac-src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>C:\EasyRPG\build_jogo\_deps\sfml-src\src;C:\EasyRPG\build_jogo\_deps\sfml-src\include;C:\EasyRPG\build_jogo\_deps\sfml-src\extlibs\headers\miniaudio;C:\EasyRPG\build_jogo\_deps\sfml-src\extlibs\headers\minimp3;C:\EasyRPG\build_jogo\_deps\vorbis-src\include;C:\EasyRPG\build_jogo\_deps\ogg-src\include;C:\EasyRPG\build_jogo\_deps\ogg-build\include;C:\EasyRPG\build_jogo\_deps\flac-src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule C:/EasyRPG/build_jogo/_deps/sfml-src/src/SFML/Audio/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/EasyRPG -BC:/EasyRPG/build_jogo --check-stamp-file C:/EasyRPG/build_jogo/_deps/sfml-build/src/SFML/Audio/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\EasyRPG\build_jogo\CMakeFiles\cmake.verify_globs;C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\Dependencies.cmake.in;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakePackageConfigHelpers.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckCSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckLibraryExists.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\ExternalProject\shared_internal_commands.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FetchContent.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FetchContent\CMakeLists.cmake.in;C:\Program Files\CMake\share\cmake-4.4\Modules\FindGit.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindThreads.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\WriteBasicConfigVersionFile.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\EasyRPG\build_jogo\_deps\sfml-build\src\SFML\Audio\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule C:/EasyRPG/build_jogo/_deps/sfml-src/src/SFML/Audio/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/EasyRPG -BC:/EasyRPG/build_jogo --check-stamp-file C:/EasyRPG/build_jogo/_deps/sfml-build/src/SFML/Audio/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\EasyRPG\build_jogo\CMakeFiles\cmake.verify_globs;C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\Dependencies.cmake.in;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakePackageConfigHelpers.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckCSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckLibraryExists.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\ExternalProject\shared_internal_commands.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FetchContent.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FetchContent\CMakeLists.cmake.in;C:\Program Files\CMake\share\cmake-4.4\Modules\FindGit.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindThreads.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\WriteBasicConfigVersionFile.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\EasyRPG\build_jogo\_deps\sfml-build\src\SFML\Audio\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule C:/EasyRPG/build_jogo/_deps/sfml-src/src/SFML/Audio/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/EasyRPG -BC:/EasyRPG/build_jogo --check-stamp-file C:/EasyRPG/build_jogo/_deps/sfml-build/src/SFML/Audio/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\EasyRPG\build_jogo\CMakeFiles\cmake.verify_globs;C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\Dependencies.cmake.in;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakePackageConfigHelpers.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckCSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckLibraryExists.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\ExternalProject\shared_internal_commands.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FetchContent.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FetchContent\CMakeLists.cmake.in;C:\Program Files\CMake\share\cmake-4.4\Modules\FindGit.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindThreads.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\WriteBasicConfigVersionFile.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\EasyRPG\build_jogo\_deps\sfml-build\src\SFML\Audio\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule C:/EasyRPG/build_jogo/_deps/sfml-src/src/SFML/Audio/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/EasyRPG -BC:/EasyRPG/build_jogo --check-stamp-file C:/EasyRPG/build_jogo/_deps/sfml-build/src/SFML/Audio/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\EasyRPG\build_jogo\CMakeFiles\cmake.verify_globs;C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\Dependencies.cmake.in;C:\Program Files\CMake\share\cmake-4.4\Modules\CMakePackageConfigHelpers.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckCSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckIncludeFile.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\CheckLibraryExists.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\ExternalProject\shared_internal_commands.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FetchContent.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FetchContent\CMakeLists.cmake.in;C:\Program Files\CMake\share\cmake-4.4\Modules\FindGit.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\FindThreads.cmake;C:\Program Files\CMake\share\cmake-4.4\Modules\WriteBasicConfigVersionFile.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\EasyRPG\build_jogo\_deps\sfml-build\src\SFML\Audio\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\AudioResource.cpp" />
+    <ClInclude Include="C:\EasyRPG\build_jogo\_deps\sfml-src\include\SFML\Audio\AudioResource.hpp" />
+    <ClCompile Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\AudioDevice.cpp" />
+    <ClInclude Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\AudioDevice.hpp" />
+    <ClInclude Include="C:\EasyRPG\build_jogo\_deps\sfml-src\include\SFML\Audio\Export.hpp" />
+    <ClCompile Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\Listener.cpp" />
+    <ClInclude Include="C:\EasyRPG\build_jogo\_deps\sfml-src\include\SFML\Audio\Listener.hpp" />
+    <ClCompile Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\Miniaudio.cpp" />
+    <ClInclude Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\MiniaudioUtils.hpp" />
+    <ClCompile Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\MiniaudioUtils.cpp" />
+    <ClCompile Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\Music.cpp" />
+    <ClInclude Include="C:\EasyRPG\build_jogo\_deps\sfml-src\include\SFML\Audio\Music.hpp" />
+    <ClCompile Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\PlaybackDevice.cpp" />
+    <ClInclude Include="C:\EasyRPG\build_jogo\_deps\sfml-src\include\SFML\Audio\PlaybackDevice.hpp" />
+    <ClCompile Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\Sound.cpp" />
+    <ClInclude Include="C:\EasyRPG\build_jogo\_deps\sfml-src\include\SFML\Audio\Sound.hpp" />
+    <ClCompile Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\SoundBuffer.cpp" />
+    <ClInclude Include="C:\EasyRPG\build_jogo\_deps\sfml-src\include\SFML\Audio\SoundBuffer.hpp" />
+    <ClCompile Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\SoundBufferRecorder.cpp" />
+    <ClInclude Include="C:\EasyRPG\build_jogo\_deps\sfml-src\include\SFML\Audio\SoundBufferRecorder.hpp" />
+    <ClInclude Include="C:\EasyRPG\build_jogo\_deps\sfml-src\include\SFML\Audio\SoundChannel.hpp" />
+    <ClCompile Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\InputSoundFile.cpp" />
+    <ClInclude Include="C:\EasyRPG\build_jogo\_deps\sfml-src\include\SFML\Audio\InputSoundFile.hpp" />
+    <ClCompile Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\OutputSoundFile.cpp" />
+    <ClInclude Include="C:\EasyRPG\build_jogo\_deps\sfml-src\include\SFML\Audio\OutputSoundFile.hpp" />
+    <ClCompile Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\SoundRecorder.cpp" />
+    <ClInclude Include="C:\EasyRPG\build_jogo\_deps\sfml-src\include\SFML\Audio\SoundRecorder.hpp" />
+    <ClCompile Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\SoundSource.cpp" />
+    <ClInclude Include="C:\EasyRPG\build_jogo\_deps\sfml-src\include\SFML\Audio\SoundSource.hpp" />
+    <ClCompile Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\SoundStream.cpp" />
+    <ClInclude Include="C:\EasyRPG\build_jogo\_deps\sfml-src\include\SFML\Audio\SoundStream.hpp" />
+    <ClCompile Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\SoundFileFactory.cpp" />
+    <ClInclude Include="C:\EasyRPG\build_jogo\_deps\sfml-src\include\SFML\Audio\SoundFileFactory.hpp" />
+    <ClInclude Include="C:\EasyRPG\build_jogo\_deps\sfml-src\include\SFML\Audio\SoundFileFactory.inl" />
+    <ClInclude Include="C:\EasyRPG\build_jogo\_deps\sfml-src\include\SFML\Audio\SoundFileReader.hpp" />
+    <ClInclude Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\SoundFileReaderFlac.hpp" />
+    <ClCompile Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\SoundFileReaderFlac.cpp" />
+    <ClInclude Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\SoundFileReaderMp3.hpp" />
+    <ClCompile Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\SoundFileReaderMp3.cpp" />
+    <ClInclude Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\SoundFileReaderOgg.hpp" />
+    <ClCompile Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\SoundFileReaderOgg.cpp" />
+    <ClInclude Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\SoundFileReaderWav.hpp" />
+    <ClCompile Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\SoundFileReaderWav.cpp" />
+    <ClInclude Include="C:\EasyRPG\build_jogo\_deps\sfml-src\include\SFML\Audio\SoundFileWriter.hpp" />
+    <ClInclude Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\SoundFileWriterFlac.hpp" />
+    <ClCompile Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\SoundFileWriterFlac.cpp" />
+    <ClInclude Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\SoundFileWriterOgg.hpp" />
+    <ClCompile Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\SoundFileWriterOgg.cpp" />
+    <ClInclude Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\SoundFileWriterWav.hpp" />
+    <ClCompile Include="C:\EasyRPG\build_jogo\_deps\sfml-src\src\SFML\Audio\SoundFileWriterWav.cpp" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="C:\EasyRPG\build_jogo\ZERO_CHECK.vcxproj">
+      <Project>{D9693533-D480-3C01-958F-919070F0B786}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+    <ProjectReference Include="C:\EasyRPG\build_jogo\_deps\flac-build\src\libFLAC\FLAC.vcxproj">
+      <Project>{CD32FC7B-8A2F-3F04-B586-9FB7128DDF48}</Project>
+      <Name>FLAC</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\EasyRPG\build_jogo\_deps\ogg-build\ogg.vcxproj">
+      <Project>{86F719FE-616C-30B7-9731-AB1C1306FCB7}</Project>
+      <Name>ogg</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\EasyRPG\build_jogo\_deps\sfml-build\src\SFML\System\sfml-system.vcxproj">
+      <Project>{8541D18C-73D6-376C-8934-B8EEBF62D788}</Project>
+      <Name>sfml-system</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\EasyRPG\build_jogo\_deps\vorbis-build\lib\vorbis.vcxproj">
+      <Project>{6AF1732F-8F43-335A-B453-B6C531B5F665}</Project>
+      <Name>vorbis</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\EasyRPG\build_jogo\_deps\vorbis-build\lib\vorbisenc.vcxproj">
+      <Project>{16EF1746-9A96-374B-94DC-1241F56C9EFC}</Project>
+      <Name>vorbisenc</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\EasyRPG\build_jogo\_deps\vorbis-build\lib\vorbisfile.vcxproj">
+      <Project>{0AE9C1C8-B873-35AF-BB9A-102B38D6BDFF}</Project>
+      <Name>vorbisfile</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

@@ -1,0 +1,3 @@
+C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/CMakeFiles/vorbis-populate.dir
+C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/CMakeFiles/ALL_BUILD.dir
+C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/CMakeFiles/ZERO_CHECK.dir

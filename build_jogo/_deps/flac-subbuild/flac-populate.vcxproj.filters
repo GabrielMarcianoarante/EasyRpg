@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\EasyRPG\build_jogo\_deps\flac-subbuild\CMakeFiles\b20cebf2cb4e7bdf6cb12f55a9731ae1\flac-populate-mkdir.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\EasyRPG\build_jogo\_deps\flac-subbuild\CMakeFiles\b20cebf2cb4e7bdf6cb12f55a9731ae1\flac-populate-download.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\EasyRPG\build_jogo\_deps\flac-subbuild\CMakeFiles\b20cebf2cb4e7bdf6cb12f55a9731ae1\flac-populate-update.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\EasyRPG\build_jogo\_deps\flac-subbuild\CMakeFiles\b20cebf2cb4e7bdf6cb12f55a9731ae1\flac-populate-patch.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\EasyRPG\build_jogo\_deps\flac-subbuild\CMakeFiles\b20cebf2cb4e7bdf6cb12f55a9731ae1\flac-populate-configure.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\EasyRPG\build_jogo\_deps\flac-subbuild\CMakeFiles\b20cebf2cb4e7bdf6cb12f55a9731ae1\flac-populate-build.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\EasyRPG\build_jogo\_deps\flac-subbuild\CMakeFiles\b20cebf2cb4e7bdf6cb12f55a9731ae1\flac-populate-install.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\EasyRPG\build_jogo\_deps\flac-subbuild\CMakeFiles\b20cebf2cb4e7bdf6cb12f55a9731ae1\flac-populate-test.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\EasyRPG\build_jogo\_deps\flac-subbuild\CMakeFiles\40f7ff04aa41efe4291246811eaceb00\flac-populate-complete.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\EasyRPG\build_jogo\_deps\flac-subbuild\CMakeFiles\2bbed9baa85f646047205d605a4f3934\flac-populate.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\EasyRPG\build_jogo\_deps\flac-subbuild\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\EasyRPG\build_jogo\_deps\flac-subbuild\CMakeFiles\flac-populate" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{783366CD-6AB4-31A1-B187-5CD6B336CD76}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,154 @@
+^C:\EASYRPG\BUILD_JOGO\_DEPS\VORBIS-SUBBUILD\CMAKEFILES\930B47E10E9A175A08C30A95C85C7CED\VORBIS-POPULATE-MKDIR.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -Dcfgdir=/Debug -P C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/vorbis-populate-prefix/tmp/vorbis-populate-mkdirs.cmake
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/vorbis-populate-prefix/src/vorbis-populate-stamp/Debug/vorbis-populate-mkdir
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\EASYRPG\BUILD_JOGO\_DEPS\VORBIS-SUBBUILD\CMAKEFILES\930B47E10E9A175A08C30A95C85C7CED\VORBIS-POPULATE-DOWNLOAD.RULE
+setlocal
+cd C:\EasyRPG\build_jogo\_deps
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/vorbis-populate-prefix/tmp/vorbis-populate-gitclone.cmake
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/vorbis-populate-prefix/src/vorbis-populate-stamp/Debug/vorbis-populate-download
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\EASYRPG\BUILD_JOGO\_DEPS\VORBIS-SUBBUILD\CMAKEFILES\930B47E10E9A175A08C30A95C85C7CED\VORBIS-POPULATE-UPDATE.RULE
+setlocal
+cd C:\EasyRPG\build_jogo\_deps\vorbis-src
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -Dcan_fetch=YES -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/vorbis-populate-prefix/tmp/vorbis-populate-gitupdate.cmake
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\EASYRPG\BUILD_JOGO\_DEPS\VORBIS-SUBBUILD\CMAKEFILES\930B47E10E9A175A08C30A95C85C7CED\VORBIS-POPULATE-PATCH.RULE
+setlocal
+cd C:\EasyRPG\build_jogo\_deps\vorbis-src
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -DVORBIS_DIR=C:/EasyRPG/build_jogo/_deps/vorbis-src -P C:/EasyRPG/build_jogo/_deps/sfml-src/tools/vorbis/PatchVorbis.cmake
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/vorbis-populate-prefix/src/vorbis-populate-stamp/Debug/vorbis-populate-patch
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\EASYRPG\BUILD_JOGO\_DEPS\VORBIS-SUBBUILD\CMAKEFILES\930B47E10E9A175A08C30A95C85C7CED\VORBIS-POPULATE-CONFIGURE.RULE
+setlocal
+cd C:\EasyRPG\build_jogo\_deps\vorbis-build
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/vorbis-populate-prefix/src/vorbis-populate-stamp/Debug/vorbis-populate-configure
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\EASYRPG\BUILD_JOGO\_DEPS\VORBIS-SUBBUILD\CMAKEFILES\930B47E10E9A175A08C30A95C85C7CED\VORBIS-POPULATE-BUILD.RULE
+setlocal
+cd C:\EasyRPG\build_jogo\_deps\vorbis-build
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/vorbis-populate-prefix/src/vorbis-populate-stamp/Debug/vorbis-populate-build
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\EASYRPG\BUILD_JOGO\_DEPS\VORBIS-SUBBUILD\CMAKEFILES\930B47E10E9A175A08C30A95C85C7CED\VORBIS-POPULATE-INSTALL.RULE
+setlocal
+cd C:\EasyRPG\build_jogo\_deps\vorbis-build
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/vorbis-populate-prefix/src/vorbis-populate-stamp/Debug/vorbis-populate-install
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\EASYRPG\BUILD_JOGO\_DEPS\VORBIS-SUBBUILD\CMAKEFILES\930B47E10E9A175A08C30A95C85C7CED\VORBIS-POPULATE-TEST.RULE
+setlocal
+cd C:\EasyRPG\build_jogo\_deps\vorbis-build
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E echo_append
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/vorbis-populate-prefix/src/vorbis-populate-stamp/Debug/vorbis-populate-test
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\EASYRPG\BUILD_JOGO\_DEPS\VORBIS-SUBBUILD\CMAKEFILES\770DE181714948109777EC6BA16FDA4A\VORBIS-POPULATE-COMPLETE.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -E make_directory C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/CMakeFiles/Debug
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/CMakeFiles/Debug/vorbis-populate-complete
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/vorbis-populate-prefix/src/vorbis-populate-stamp/Debug/vorbis-populate-done
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\EASYRPG\BUILD_JOGO\_DEPS\VORBIS-SUBBUILD\CMAKEFILES\1CA862A8FD5ABEA44581AC277BA63C80\VORBIS-POPULATE.RULE
+setlocal
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\EASYRPG\BUILD_JOGO\_DEPS\VORBIS-SUBBUILD\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/EasyRPG/build_jogo/_deps/vorbis-subbuild -BC:/EasyRPG/build_jogo/_deps/vorbis-subbuild --check-stamp-file C:/EasyRPG/build_jogo/_deps/vorbis-subbuild/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

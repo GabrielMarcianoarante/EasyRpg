@@ -1,4 +1,4 @@
-// PRIVADO (so a cena "vila_esquerda"): porta para "casa_esq_2". Exige o item "Vela".
+// PRIVADO (so a cena "vila_esquerda"): porta para "casa_esq_2". Exige o item "VelaAcesa" (Vela + Fosforos, tecla C).
 // Colisor habilitado e NAO solido.
 #include <EasyRPG.hpp>
 
@@ -8,7 +8,7 @@ namespace
 
 class PortaCasa2 : public easyrpg::Script
 {
-    std::string itemNecessario = "Vela"; // vazio = sempre abre
+    std::string itemNecessario = "VelaAcesa"; // vazio = sempre abre
     float espera = 0.f;
 
     void onUpdate(float dt) override
@@ -21,14 +21,20 @@ class PortaCasa2 : public easyrpg::Script
     {
         if (outro.entity().name() != "player" || dialogueOpen())
             return;
-        if (inventory().has(itemNecessario))
+        const std::string passou = "porta_" + game().scene().name() + "_" + self.entity().name();
+        if (value(passou) || inventory().has(itemNecessario))
         {
-            say("Voce usou: " + itemNecessario);
+            if (!value(passou))
+            {
+                value(passou) = 1; // a chave e gasta na primeira vez; depois a porta fica destrancada
+                inventory().remove(itemNecessario);
+                say("Voce usou: " + itemNecessario);
+            }
             changeScene("casa_esq_2", "entrada_casa");
         }
         else if (espera <= 0.f)
         {
-            message("Escuro demais la dentro. Preciso de uma luz.", 3.f);
+            message("Escuro demais la dentro. Preciso de uma vela acesa.", 3.f);
             espera = 2.5f;
         }
     }

@@ -21,10 +21,15 @@ class PortaCasa1 : public easyrpg::Script
     {
         if (outro.entity().name() != "player" || dialogueOpen())
             return;
-        if (inventory().has(itemNecessario))
+        const std::string passou = "porta_" + game().scene().name() + "_" + self.entity().name();
+        if (value(passou) || inventory().has(itemNecessario))
         {
-            say("Voce usou: " + itemNecessario);
-            inventory().remove(itemNecessario);
+            if (!value(passou))
+            {
+                value(passou) = 1; // a chave e gasta na primeira vez; depois a porta fica destrancada
+                inventory().remove(itemNecessario);
+                say("Voce usou: " + itemNecessario);
+            }
             changeScene("casa_esq_1", "entrada_casa");
         }
         else if (espera <= 0.f)

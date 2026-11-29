@@ -23,6 +23,7 @@ struct Game::Window
 {
     sf::RenderWindow handle;
     Vec2             logicalSize;
+    bool             adapt = false; // largura logica acompanha a proporcao da janela (sem barras pretas)
 };
 
 namespace
@@ -214,12 +215,23 @@ void Game::updateCamera(float dt)
 
 void Game::setFramerateLimit(unsigned fps) { m_window->handle.setFramerateLimit(fps); }
 
+void Game::fillDesktop()
+{
+    const sf::Vector2u desk = sf::VideoMode::getDesktopMode().size;
+    const unsigned     w = std::max(640u, desk.x * 98u / 100u), h = std::max(480u, desk.y * 90u / 100u);
+    m_window->handle.setSize({w, h});
+    m_window->handle.setPosition({static_cast<int>((desk.x - w) / 2), 0});
+    m_window->adapt = true;
+}
+
 void Game::applyView()
 {
-    const Vec2         logical = m_window->logicalSize;
     const sf::Vector2u pixels = m_window->handle.getSize();
     if (pixels.x == 0 || pixels.y == 0)
         return; // janela minimizada
+    if (m_window->adapt)
+        m_window->logicalSize.x = m_window->logicalSize.y * static_cast<float>(pixels.x) / static_cast<float>(pixels.y);
+    const Vec2 logical = m_window->logicalSize;
 
     // Letterbox: preserva a proporcao com barras pretas.
     const float   fit = std::min(static_cast<float>(pixels.x) / logical.x, static_cast<float>(pixels.y) / logical.y);
