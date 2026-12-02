@@ -1,7 +1,0 @@
-# CMake generation dependency list for this directory.
-C:/EasyRPG/build_jogo/CMakeFiles/cmake.verify_globs
-C:/EasyRPG/build_jogo/_deps/vorbis-src/cmake/VorbisConfig.cmake.in
-C:/EasyRPG/build_jogo/_deps/vorbis-src/lib/CMakeLists.txt
-C:/Program Files/CMake/share/cmake-4.4/Modules/BasicConfigVersion-SameMajorVersion.cmake.in
-C:/Program Files/CMake/share/cmake-4.4/Modules/CMakePackageConfigHelpers.cmake
-C:/Program Files/CMake/share/cmake-4.4/Modules/WriteBasicConfigVersionFile.cmake

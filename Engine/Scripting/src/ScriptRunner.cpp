@@ -62,8 +62,46 @@ struct ScriptRunner::Impl
     std::set<std::string>                                loadedScenes;
     std::string                                          nextScene;
     std::string                                          nextEntrance;
+    std::function<bool(const std::string&, const std::string&)> sceneGate;
+    bool                                                 bypassGate = false;
     int                                                  errors = 0;
     std::optional<Vec2>                                  pendingPlayer;
+    std::vector<std::string>                             sharedPrefixes;
+    std::map<std::string, int>                           sharedSeen; // ultimo valor enviado/recebido (evita eco)
+
+    bool isShared(const std::string& k) const
+    {
+        for (const auto& p : sharedPrefixes)
+            if (k.compare(0, p.size(), p) == 0)
+                return false;
+        return true;
+    }
+    // Missoes/puzzles feitos por um valem para o outro. Valor so sobe (max): ninguem "desfaz" o progresso do parceiro.
+    void syncShared()
+    {
+        if (!game.online())
+        {
+            sharedSeen.clear(); // ao reconectar, tudo que ja existe e reenviado
+            return;
+        }
+        Game::NetMsg m;
+        while (game.netTake(m, "flag:"))
+        {
+            const std::string k = m.key.substr(5);
+            if (!isShared(k))
+                continue;
+            int& v = values[k];
+            if (m.a > v)
+                v = m.a;
+            sharedSeen[k] = v;
+        }
+        for (const auto& [k, v] : values)
+            if (v != 0 && isShared(k) && sharedSeen[k] != v)
+            {
+                sharedSeen[k] = v;
+                game.netSend("flag:" + k, v);
+            }
+    }
 
     std::string savePath(int slot) const { return game.projectPath("saves/slot" + std::to_string(slot) + ".json"); }
 
@@ -105,9 +143,10 @@ struct ScriptRunner::Impl
             values = std::move(newValues);
             game.inventory().clear();
             for (const InventoryItem& i : items)
-                game.inventory().add(i.name, i.count, i.icon);
+                game.inventory().addQuiet(i.name, i.count, i.icon);
             nextScene = scene;
             nextEntrance.clear();
+            bypassGate = true; // carregar save nao espera o parceiro
             if (root.contains("player"))
                 pendingPlayer = Vec2{root["player"][0].get<float>(), root["player"][1].get<float>()};
             return true;
@@ -196,6 +235,26 @@ ScriptRunner::ScriptRunner(Game& game) : m_impl(std::make_unique<Impl>(game)) {}
 ScriptRunner::~ScriptRunner() = default;
 
 int ScriptRunner::errorCount() const { return m_impl->errors; }
+
+void ScriptRunner::setSceneGate(std::function<bool(const std::string&, const std::string&)> gate) { m_impl->sceneGate = std::move(gate); }
+
+void ScriptRunner::shareValuesExcept(std::vector<std::string> localPrefixes) { m_impl->sharedPrefixes = std::move(localPrefixes); }
+
+void ScriptRunner::syncValues() { m_impl->syncShared(); }
+
+void ScriptRunner::unstick()
+{
+    m_impl->values["cutscene"] = 0;
+    m_impl->values["fuga"] = 0;
+    m_impl->game.setPaused(false);
+}
+
+void ScriptRunner::goScene(const std::string& scene, const std::string& entrance)
+{
+    m_impl->nextScene = scene;
+    m_impl->nextEntrance = entrance;
+    m_impl->bypassGate = true;
+}
 
 void ScriptRunner::changeScene(const std::string& name)
 {
@@ -287,6 +346,13 @@ void ScriptRunner::update(float dt)
 
     if (!impl.nextScene.empty())
     {
+        const bool bypass = std::exchange(impl.bypassGate, false);
+        if (!bypass && impl.sceneGate && !impl.sceneGate(impl.nextScene, impl.nextEntrance))
+        {
+            impl.nextScene.clear(); // segurou: esperando o parceiro chegar na mesma porta
+            impl.nextEntrance.clear();
+            return;
+        }
         const std::string target = std::exchange(impl.nextScene, {});
         const std::string entrance = std::exchange(impl.nextEntrance, {});
         try

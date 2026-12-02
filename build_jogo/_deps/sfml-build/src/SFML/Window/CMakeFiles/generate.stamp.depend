@@ -1,9 +1,0 @@
-# CMake generation dependency list for this directory.
-C:/EasyRPG/build_jogo/CMakeFiles/cmake.verify_globs
-C:/EasyRPG/build_jogo/_deps/sfml-src/src/SFML/Window/CMakeLists.txt
-C:/EasyRPG/build_jogo/_deps/sfml-src/src/SFML/Window/Dependencies.cmake.in
-C:/Program Files/CMake/share/cmake-4.4/Modules/CMakePackageConfigHelpers.cmake
-C:/Program Files/CMake/share/cmake-4.4/Modules/FindOpenGL.cmake
-C:/Program Files/CMake/share/cmake-4.4/Modules/FindPackageHandleStandardArgs.cmake
-C:/Program Files/CMake/share/cmake-4.4/Modules/FindPackageMessage.cmake
-C:/Program Files/CMake/share/cmake-4.4/Modules/WriteBasicConfigVersionFile.cmake

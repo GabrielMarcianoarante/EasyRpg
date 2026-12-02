@@ -12,7 +12,9 @@
 
 #include <functional>
 #include <memory>
+#include <cstdint>
 #include <deque>
+#include <utility>
 #include <map>
 #include <string>
 
@@ -61,6 +63,30 @@ public:
 
     /// Mostra uma frase na parte de baixo da tela por alguns segundos.
     void showMessage(const std::string& text, float seconds = 2.5f);
+    /// Aviso pequeno no canto direito da tela (varios empilham). Ex.: "Aren pegou Chave Negra".
+    void showToast(const std::string& text, float seconds = 3.f);
+
+    // ---- Mensagens entre os scripts dos dois jogadores (multiplayer). Sem parceiro, netSend nao faz nada.
+    struct NetMsg
+    {
+        std::string  key;
+        int          a = 0, b = 0;
+        std::uint8_t from = 0;
+    };
+    bool online() const { return m_mpActive; }       ///< true = partida em dupla em andamento
+    bool onlineHost() const { return m_mpHost; }     ///< true = este jogo e o Host (Aren); false = Client (Mira)
+    void netSend(const std::string& key, int a = 0, int b = 0) { if (m_mpActive) m_netOut.push_back({key, a, b, 0}); }
+    /// Pega a proxima mensagem recebida cuja chave comeca com "prefix" (false se nao ha).
+    bool netTake(NetMsg& out, const std::string& prefix = "")
+    {
+        for (auto it = m_netIn.begin(); it != m_netIn.end(); ++it)
+            if (it->key.compare(0, prefix.size(), prefix) == 0) { out = *it; m_netIn.erase(it); return true; }
+        return false;
+    }
+    // usados so pelo Multiplayer:
+    void setOnline(bool active, bool host) { m_mpActive = active; m_mpHost = host; if (!active) { m_netOut.clear(); m_netIn.clear(); } }
+    std::deque<NetMsg> takeNetOut() { return std::exchange(m_netOut, {}); }
+    void pushNetIn(NetMsg m) { if (m_netIn.size() < 2048) m_netIn.push_back(std::move(m)); }
 
     /// Caixa de dialogo: as falas entram numa fila; Enter/Espaco/Z passa para a proxima.
     /// O jogo (scripts) fica pausado no Player enquanto houver fala.
@@ -129,6 +155,9 @@ private:
     int                        m_answer = -1;
     std::map<std::string, HudText> m_texts;
     std::map<std::string, HudBar>  m_bars;
+    std::vector<std::pair<std::string, float>> m_toasts;
+    std::deque<NetMsg> m_netIn, m_netOut;
+    bool               m_mpActive = false, m_mpHost = false;
     std::string                m_message;
     float                      m_messageTime = 0.f;
     std::string                m_cameraScene; ///< cena cuja camera ja foi aplicada

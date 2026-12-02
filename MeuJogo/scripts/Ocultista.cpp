@@ -91,20 +91,32 @@ class OcultistaPerseguidor : public ComSusto
                 value("ocu_visto") = 1; value("fuga") = 1;
                 inicio = pp; atrasDe(pp); sortear(); mostrar(true);
                 estado = Estado::Susto;
-                susto(1.5f);
+                susto(1.5f, true, 100.f, false); // cada jogo dispara o seu: nao espelha (senao vinha 2x)
             }
             return;
         }
         if (pp.y < kFimY) { terminar(); return; }
         tempo += dt;
-        float dx = pp.x - pos.x, dy = pp.y - pos.y;
-        dist = std::hypot(dx, dy);
-        if (dist > kLonge) // ficou para tras: reaparece logo atras
+        dist = std::hypot(pp.x - pos.x, pp.y - pos.y); // distancia ate MIM (susto, pego, tela vermelha)
+        // Dupla: ele persegue quem estiver mais perto (eu ou o parceiro). Os dois jogos veem as mesmas posicoes.
+        Vec2  alvo = pp;
+        float dAlvo = dist;
+        for (int id = 0; id < 4; ++id)
         {
-            pos = {pp.x + (-dx / dist) * kAtras, pp.y + (-dy / dist) * kAtras};
-            dx = pp.x - pos.x; dy = pp.y - pos.y; dist = std::hypot(dx, dy);
+            const Sprite g = find("parceiro_" + std::to_string(id));
+            if (!g) continue;
+            const float d = std::hypot(g.position().x - pos.x, g.position().y - pos.y);
+            if (d < dAlvo) { dAlvo = d; alvo = g.position(); }
         }
-        if (dist > 0.1f) { pos.x += dx / dist * kVel * dt; pos.y += dy / dist * kVel * dt; }
+        float dx = alvo.x - pos.x, dy = alvo.y - pos.y;
+        const float dc = std::max(dAlvo, 0.001f);
+        if (dAlvo > kLonge) // ficou para tras: reaparece logo atras
+        {
+            pos = {alvo.x + (-dx / dc) * kAtras, alvo.y + (-dy / dc) * kAtras};
+            dx = alvo.x - pos.x; dy = alvo.y - pos.y; dAlvo = std::hypot(dx, dy);
+        }
+        if (dAlvo > 0.1f) { pos.x += dx / dAlvo * kVel * dt; pos.y += dy / dAlvo * kVel * dt; }
+        dist = std::hypot(pp.x - pos.x, pp.y - pos.y);
         self.setPosition(pos.x, pos.y + std::sin(tempo * 9.f) * 1.5f);
         sortear();
         mostrar(std::fmod(tempo, 1.9f) < 1.82f); // pisca de leve

@@ -9,15 +9,23 @@ protected:
     virtual void aoFimSusto() {}
     bool sustoAtivo() const { return susto_ >= 0.f; }
 
-    void susto(float duracao, bool pausar = true, float volume = 100.f)
+    // Dupla: todo susto aparece nos dois jogos (o parceiro so ve e ouve; o que "acontece depois" fica com quem o causou).
+    void susto(float duracao, bool pausar = true, float volume = 100.f, bool espelhar = true)
     {
-        susto_ = 0.f; dur_ = duracao; pausa_ = pausar;
-        playSound("susto.wav", volume, 1.f);
-        if (pausar) pauseGame(true);
+        iniciar(duracao, pausar, volume);
+        espelho_ = false;
+        if (espelhar && online()) netSend("susto:" + game().scene().name(), static_cast<int>(duracao * 100.f), pausar ? 1 : 0);
     }
 
     void desenharSusto(float dt)
     {
+        if (online())
+        {
+            Game::NetMsg m;
+            const std::string minha = "susto:" + game().scene().name();
+            while (netTake(m, "susto:"))
+                if (susto_ < 0.f && m.key == minha) { iniciar(static_cast<float>(m.a) / 100.f, m.b != 0, 100.f); espelho_ = true; }
+        }
         if (susto_ < 0.f) return;
         susto_ += dt;
         const Vec2  s = screenSize();
@@ -39,11 +47,20 @@ protected:
         {
             susto_ = -1.f;
             if (pausa_) pauseGame(false);
-            aoFimSusto();
+            const bool eco = espelho_;
+            espelho_ = false;
+            if (!eco) aoFimSusto();
         }
     }
 
 private:
+    void iniciar(float duracao, bool pausar, float volume)
+    {
+        susto_ = 0.f; dur_ = duracao; pausa_ = pausar;
+        playSound("susto.wav", volume, 1.f);
+        if (pausar) pauseGame(true);
+    }
+    bool  espelho_ = false;
     float susto_ = -1.f, dur_ = 0.f;
     bool  pausa_ = true;
 };

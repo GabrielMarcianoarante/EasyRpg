@@ -27,7 +27,7 @@ class Aldeao : public easyrpg::Script
     {
         quem = self.entity().name();
         self.setSolid(true);
-        if (quem == "ViuvaMina" && !value("viuva_mina")) { self.setVisible(false); self.setSolid(false); }
+        if (quem == "ViuvaMina" && (!value("viuva_mina") || value("cap3_viuva"))) { self.setVisible(false); self.setSolid(false); }
         const auto t = quem.find_last_of('_');
         if (t != std::string::npos) quem.erase(t);
     }
@@ -83,7 +83,7 @@ class Aldeao : public easyrpg::Script
     {
         if (outro.entity().name() != "player" || dialogueOpen() || espera > 0.f)
             return;
-        if (quem == "ViuvaMina" && !value("viuva_mina"))
+        if (quem == "ViuvaMina" && (!value("viuva_mina") || value("cap3_viuva")))
             return;
         espera = 1.5f;
         int& visitas = value("npc_" + quem);
@@ -195,7 +195,17 @@ class Aldeao : public easyrpg::Script
         }
         else if (quem == "ViuvaMina")
         {
-            if (value("resto_total"))
+            if (value("cap3") && inventory().has("CartaEliseu") && value("cap3_luta"))
+            {
+                d("Essa letra... o \"e\" dele sempre parecia um \"c\" ao contrario. Meu Deus. E a letra dele.");
+                inventory().remove("CartaEliseu");
+                value("cap3_viuva_gatilho") = 1; // a cutscene (Cap3Viuva) comeca quando a fala acabar
+            }
+            else if (value("cap3") && inventory().has("CartaEliseu"))
+                d("O que e isso na sua mao? ...Primeiro cuide do que vem atras de voce, filho.");
+            else if (value("cap3"))
+                d("Deixo a lamparina na janela toda noite. O Eliseu sempre achou o caminho de casa com luz. Se achar qualquer coisa dele, traga.");
+            else if (value("resto_total"))
             {
                 d("Voce achou ela, nao foi? ...Nao me diga onde. Eu ja sei pelo seu rosto.");
                 d("Nao conte ao Thomas. Ele e so uma crianca. Eu mesma cuido de dar a noticia, quando for a hora.");

@@ -1,9 +1,0 @@
-# CMake generation dependency list for this directory.
-C:/EasyRPG/build_jogo/CMakeFiles/cmake.verify_globs
-C:/EasyRPG/build_jogo/_deps/vorbis-src/CMakeLists.txt
-C:/EasyRPG/build_jogo/_deps/vorbis-src/vorbis.pc.in
-C:/EasyRPG/build_jogo/_deps/vorbis-src/vorbisenc.pc.in
-C:/EasyRPG/build_jogo/_deps/vorbis-src/vorbisfile.pc.in
-C:/Program Files/CMake/share/cmake-4.4/Modules/CheckIncludeFiles.cmake
-C:/Program Files/CMake/share/cmake-4.4/Modules/CheckLibraryExists.cmake
-C:/Program Files/CMake/share/cmake-4.4/Modules/GNUInstallDirs.cmake

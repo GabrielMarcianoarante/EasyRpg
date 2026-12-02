@@ -17,6 +17,8 @@ namespace easyrpg::detail
 /// 'target' ja deve estar com uma view do tamanho 'logical'.
 void drawHud(sf::RenderTarget& target, Vec2 logical, const Inventory& inventory, const std::string& message,
              const std::pair<std::string, std::string>* dialogue, ResourceManager& resources);
+/// Avisos pequenos no canto superior direito (texto, segundos restantes).
+void drawToasts(sf::RenderTarget& target, Vec2 logical, const std::vector<std::pair<std::string, float>>& toasts);
 /// Textos, barras e menu de escolha (ask).
 void drawUi(sf::RenderTarget& target, Vec2 logical, const std::map<std::string, HudText>& texts,
             const std::map<std::string, HudBar>& bars, const Choice& choice, const Vec2* anchor = nullptr);

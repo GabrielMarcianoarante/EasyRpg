@@ -1,0 +1,347 @@
+{
+  "format": "easyrpg.mappackage",
+  "packageVersion": 1,
+  "engineVersion": "0.4.0",
+  "scene": {
+    "format": "easyrpg.scene",
+    "version": 1,
+    "name": "house",
+    "background": [
+      18,
+      14,
+      20,
+      255
+    ],
+    "camera": {
+      "zoom": 3.0,
+      "follow": "player",
+      "smooth": 0.0,
+      "clampToMap": false
+    },
+    "tilemaps": [],
+    "entities": [
+      {
+        "id": 1,
+        "name": "floor",
+        "texture": "floor.png",
+        "position": [
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "rotation": 0.0,
+        "layer": -10,
+        "visible": true,
+        "collider": {
+          "enabled": false,
+          "solid": true,
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            240.0,
+            160.0
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "name": "back_wall",
+        "texture": "",
+        "position": [
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "rotation": 0.0,
+        "layer": 0,
+        "visible": true,
+        "collider": {
+          "enabled": true,
+          "solid": true,
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            240.0,
+            32.0
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "name": "table",
+        "texture": "table.png",
+        "position": [
+          40.0,
+          60.0
+        ],
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "rotation": 0.0,
+        "layer": 0,
+        "visible": true,
+        "collider": {
+          "enabled": true,
+          "solid": true,
+          "offset": [
+            0.0,
+            4.0
+          ],
+          "size": [
+            40.0,
+            24.0
+          ]
+        }
+      },
+      {
+        "id": 4,
+        "name": "relic",
+        "texture": "relic.png",
+        "script": "Item",
+        "position": [
+          186.0,
+          56.0
+        ],
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "rotation": 0.0,
+        "layer": 1,
+        "visible": true,
+        "collider": {
+          "enabled": true,
+          "solid": false,
+          "offset": [
+            2.0,
+            2.0
+          ],
+          "size": [
+            12.0,
+            12.0
+          ]
+        }
+      },
+      {
+        "id": 5,
+        "name": "porta",
+        "texture": "",
+        "script": "PortaSaida",
+        "position": [
+          104.0,
+          154.0
+        ],
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "rotation": 0.0,
+        "layer": 0,
+        "visible": true,
+        "collider": {
+          "enabled": true,
+          "solid": false,
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            32.0,
+            6.0
+          ]
+        }
+      },
+      {
+        "id": 6,
+        "name": "entrada_casa",
+        "texture": "",
+        "position": [
+          112.0,
+          120.0
+        ],
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "rotation": 0.0,
+        "layer": 0,
+        "visible": true,
+        "collider": {
+          "enabled": false,
+          "solid": true,
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            32.0,
+            32.0
+          ]
+        }
+      },
+      {
+        "id": 7,
+        "name": "player",
+        "texture": "hero.png",
+        "script": "Jogador",
+        "position": [
+          112.0,
+          120.0
+        ],
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "rotation": 0.0,
+        "layer": 5,
+        "visible": true,
+        "collider": {
+          "enabled": true,
+          "solid": true,
+          "offset": [
+            3.0,
+            13.0
+          ],
+          "size": [
+            10.0,
+            7.0
+          ]
+        }
+      },
+      {
+        "id": 20,
+        "name": "wall_top",
+        "texture": "",
+        "position": [
+          0.0,
+          -16.0
+        ],
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "rotation": 0.0,
+        "layer": 0,
+        "visible": true,
+        "collider": {
+          "enabled": true,
+          "solid": true,
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            240.0,
+            16.0
+          ]
+        }
+      },
+      {
+        "id": 21,
+        "name": "wall_bottom",
+        "texture": "",
+        "position": [
+          0.0,
+          160.0
+        ],
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "rotation": 0.0,
+        "layer": 0,
+        "visible": true,
+        "collider": {
+          "enabled": true,
+          "solid": true,
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            240.0,
+            16.0
+          ]
+        }
+      },
+      {
+        "id": 22,
+        "name": "wall_left",
+        "texture": "",
+        "position": [
+          -16.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "rotation": 0.0,
+        "layer": 0,
+        "visible": true,
+        "collider": {
+          "enabled": true,
+          "solid": true,
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            16.0,
+            160.0
+          ]
+        }
+      },
+      {
+        "id": 23,
+        "name": "wall_right",
+        "texture": "",
+        "position": [
+          240.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "rotation": 0.0,
+        "layer": 0,
+        "visible": true,
+        "collider": {
+          "enabled": true,
+          "solid": true,
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            16.0,
+            160.0
+          ]
+        }
+      }
+    ]
+  },
+  "assets": {
+    "floor.png": "iVBORw0KGgoAAAANSUhEUgAAAPAAAACgCAYAAAAy2+FlAAACiElEQVR4Xu3dIU5DQRRAUUoq0A2yiiCRrIAVIJBIlsBSCUGhkA2S1JXAAvoFmQw3PWcB7eskN5mKl1k9PjwdzoCk8+TUwC8BQ5iAIUzAECZgCBMwhAkYwgQMYQKGMAFDmIAhTMAQJmAIEzCECRjCBAxhAoYwAUOYgCFMwBAmYAgTMIQJGMIEDGEChjABQ5iAIUzAECZgCBMwhK1f397C48NpW99d70/7BCBs/TP71XaT/QnvH5/mn8j5z+U/MIQJGMIEDGEChjABQ5iAIUzAECZgCBMwhAkYwgQMYQKGMAFDmIAhbPV8f3sIzw8nbT16F9i+6FzOf67R5+8KDWEChjABQ5iAIUzAECZgCBMwhAkYwgQMYQKGMAFDmIAhTMAQJmAIsw8MYd4Hnmz0vuho5p/LFRrCBAxhAoYwAUOYgCFMwBAmYAgTMIQJGMIEDGEChjABQ5iAIUzAEGYfGMK8D7zAvutczv84V2gIEzCECRjCBAxhAoYwAUOYgCFMwBAmYAgTMIQJGMIEDGEChjABQ5h9YAjzPvBk9l3nqp+/KzSECRjCBAxhAoYwAUOYgCFMwBAmYAgTMIQJGMIEDGEChjABQ5iAIcw+MIR5H3hBfV/U/HONPn9XaAgTMIQJGMIEDGEChjABQ5iAIUzAECZgCBMwhAkYwgQMYQKGMAFDmH1gCPM+8GSj90VHM/9crtAQJmAIEzCECRjCBAxhAoYwAUOYgCFMwBAmYAgTMIQJGMIEDGEChjD7wP/cze5i6oQvl/up389x3gdeMH3fdfe1NOJQV9vN0M9fMv38/2j0/K7QECZgCBMwhAkYwgQMYQKGMAFDmIAhTMAQJmAIEzCECRjCBAxhAoawb8RShbekNq9BAAAAAElFTkSuQmCC",
+    "hero.png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAUCAYAAACEYr13AAAAy0lEQVR4XmNgoBAwYtOfYKHwH5v4ghMPMNQzoSvEpRkEsMmhGIBPMwygq2HB5tQJPWXYhBkKSrowxDG8gEszCGCTQwmUD0emgQNPL2oOWMOlZSlgGp0vYJMF14fVAEIA2QAULyBL4ALoajDCAJ8h2OQwEoZe0gasiQgGLs0LQNGD4gJYIOID6GowvEAqwJqQQGBX3AwUs9wWZWA1m+IwwHAB3yVIIiIW4A2DI2e2MIIwPsOoH4hvXpzBsBCbGAyguEBDRgJvIgIBdDUA+I9BlKyiWEMAAAAASUVORK5CYII=",
+    "relic.png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAkElEQVR4XmNgIABEUpr+E1KDE4A0h9159J8sQ2Can/3/T7oh6JpBrsDlEiZ094M0O1UkMExQlmUouPsYRRokju4dFANgmvEBdEPgBiBrxmY7MkA2hBFZghgXgMC+jgUMb+bUgfVihAGpAMUAkKkg0/EBZNuxugCfIeiaqeIFgskYXyIiCIjJCxTHAkFAKCcCAFZKcHvQGU1JAAAAAElFTkSuQmCC",
+    "table.png": "iVBORw0KGgoAAAANSUhEUgAAACgAAAAcCAYAAAATFf3WAAAAcUlEQVR4XmN005H4zzCIAQvIbVYaEoPSicduvGBgGpQuQwKjDqQUjIYgpWA0BCkFoyFIKRgNQUrBaAhSCkZDkFIAbg+C2l2DFTAiOyzKSgGldb3s2AMUeVoBfPaOpkFKwWgIUgpGQ5BSMBqClIJBH4IAq7UPSmGh69kAAAAASUVORK5CYII="
+  },
+  "scripts": {
+    "Item": "// Item coletavel: o colisor deve estar habilitado e NAO solido.\n// O nome do item e o nome da entidade (sem \"_1\", \"_2\"...). Aperte I no jogo para ver a mochila.\n#include <EasyRPG.hpp>\n\nclass Item : public easyrpg::Script\n{\n    void onTouch(Sprite outro) override\n    {\n        if (outro.entity().name() != \"player\")\n            return;\n\n        std::string nome = self.entity().name();\n        const auto traco = nome.find_last_of('_');\n        if (traco != std::string::npos && traco + 1 < nome.size() &&\n            nome.find_first_not_of(\"0123456789\", traco + 1) == std::string::npos)\n            nome.erase(traco);\n\n        inventory().add(nome, 1, self.entity().texture()); // a imagem vira o icone\n        playSound(\"blip.wav\");\n        message(\"Voce pegou: \" + nome);\n        self.destroy();\n    }\n};\n\nEASYRPG_SCRIPT(Item)\n",
+    "Jogador": "// Movimento do personagem: WASD ou setas.\n// Zoom e camera sao configurados na cena (editor: clique no fundo da cena, secao \"Camera\").\n#include <EasyRPG.hpp>\n\nclass Jogador : public easyrpg::Script\n{\n    float velocidade = 80.f; // mude aqui e compile de novo\n\n    void onUpdate(float dt) override\n    {\n        self.setLayer(10 + static_cast<int>(self.position().y) + 20); // OrdemY: quem esta mais abaixo desenha na frente\n        Vec2 direcao;\n        if (keyDown(Key::W) || keyDown(Key::Up)) direcao.y -= 1.f;\n        if (keyDown(Key::S) || keyDown(Key::Down)) direcao.y += 1.f;\n        if (keyDown(Key::A) || keyDown(Key::Left)) direcao.x -= 1.f;\n        if (keyDown(Key::D) || keyDown(Key::Right)) direcao.x += 1.f;\n\n        const Vec2 passo = easyrpg::normalized(direcao) * (velocidade * dt);\n        move(passo.x, passo.y);\n\n    }\n};\n\nEASYRPG_SCRIPT(Jogador)\n",
+    "PortaSaida": "// Porta: o colisor deve estar habilitado e NAO solido.\n#include <EasyRPG.hpp>\n\nclass PortaSaida : public easyrpg::Script\n{\n    void onTouch(Sprite outro) override\n    {\n        if (outro.entity().name() == \"player\")\n            changeScene(\"main\", \"entrada_vila\");\n    }\n};\n\nEASYRPG_SCRIPT(PortaSaida)\n"
+  }
+}

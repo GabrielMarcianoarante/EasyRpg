@@ -42,13 +42,19 @@ class MansaoBD_Intro : public easyrpg::Script
 class MansaoBD_Porta : public easyrpg::Script
 {
     float espera = 0.f;
+    bool  aberta = false;
     void abrir()
     {
+        aberta = true;
         self.entity().setTexture("porta_mansao_bd_aberta.png");
         self.setSolid(false);
     }
     void onStart() override { if (value("mbd_porta")) abrir(); }
-    void onUpdate(float dt) override { if (espera > 0.f) espera -= dt; }
+    void onUpdate(float dt) override
+    {
+        if (espera > 0.f) espera -= dt;
+        if (!aberta && value("mbd_porta")) abrir(); // o parceiro abriu: abre aqui tambem, na hora
+    }
     void onTouch(Sprite outro) override
     {
         if (outro.entity().name() != "player" || dialogueOpen() || espera > 0.f || value("mbd_porta")) return;

@@ -133,6 +133,13 @@ void Game::showMessage(const std::string& text, float seconds)
     m_messageTime = std::max(seconds, 0.f);
 }
 
+void Game::showToast(const std::string& text, float seconds)
+{
+    m_toasts.emplace_back(text, std::max(seconds, 0.5f));
+    if (m_toasts.size() > 4)
+        m_toasts.erase(m_toasts.begin());
+}
+
 void Game::syncSceneCamera()
 {
     const Scene&          current = scene();
@@ -317,6 +324,7 @@ void Game::render()
     m_window->handle.setView(hud);
     detail::drawHud(m_window->handle, m_window->logicalSize, m_inventory, m_messageTime > 0.f ? m_message : std::string(),
                     m_dialogue.empty() ? nullptr : &m_dialogue.front(), m_resources);
+    detail::drawToasts(m_window->handle, m_window->logicalSize, m_toasts);
     // O menu so aparece depois que as falas (say) acabam, para nao ficar em cima delas.
     detail::drawUi(m_window->handle, m_window->logicalSize, m_texts, m_bars, m_dialogue.empty() ? m_choice : Choice{}, hasAnchor ? &anchor : nullptr);
     detail::drawCanvas(m_window->handle, m_canvas, m_resources);
@@ -368,6 +376,8 @@ void Game::run()
             m_inventory.toggle();
         m_audio.update(dt);
         m_messageTime = std::max(0.f, m_messageTime - dt);
+        for (auto& t : m_toasts) t.second -= dt;
+        m_toasts.erase(std::remove_if(m_toasts.begin(), m_toasts.end(), [](const auto& t) { return t.second <= 0.f; }), m_toasts.end());
         if (m_update)
             m_update(dt);
         if (m_quitRequested)

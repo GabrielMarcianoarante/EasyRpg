@@ -19,7 +19,7 @@ class TelaInicio : public easyrpg::Script
     static constexpr const char* kRodape = "(c) Brothers Bros Studio. Todos os direitos reservados.";
     static constexpr const char* kVersao = "Capitulo 1  -  v0.5";
     static constexpr const char* kMusica = "titulo.wav";
-    static constexpr float kDurEstudio = 4.2f; // segundos de cada etapa da abertura
+    static constexpr float kDurEstudio = 6.4f; // segundos de cada etapa da abertura
     static constexpr float kDurAviso = 6.0f;
     static constexpr float kDurCarga = 5.0f;
 
@@ -27,7 +27,7 @@ class TelaInicio : public easyrpg::Script
     float tempo = 0.f, fade = 0.f, entrada = 0.f, raio = 0.f, figura = 0.f, lampada = 1.f, glitch = 0.f;
     int   cursor = 0, cursorAntes = -1, destino = -1;
     float selecao = 0.f;
-    bool  musica = false;
+    bool  musica = false, somBB = false;
     Vec2  mouseAntes;
 
     static std::uint8_t a8(float v) { return static_cast<std::uint8_t>(std::clamp(v, 0.f, 1.f) * 255.f); }
@@ -67,8 +67,9 @@ class TelaInicio : public easyrpg::Script
         hideText("dica");
         cameraZoom(kZoom);
         if (Sprite e = find("strange")) e.entity().setVisible(false);
-        tempo = 0.f; fade = 0.f; entrada = 0.f; figura = 0.f; destino = -1; musica = false;
+        tempo = 0.f; fade = 0.f; entrada = 0.f; figura = 0.f; destino = -1; musica = false; somBB = false;
         cursor = hasSave(1) ? 1 : 0;
+        tela = 0; cursorSub = 0;
     }
 
     // ---------- primitivas ----------
@@ -104,30 +105,63 @@ class TelaInicio : public easyrpg::Script
     }
 
     // ---------- etapa 1: logo do estudio ----------
+    // Monograma "BB" montado peca por peca (cada B e feito de 6 blocos que voam de fora da tela e se encaixam),
+    // brilho varre as letras, e so depois o nome aparece com o espacamento se fechando.
+    static float fora(float p) { p = std::clamp(p, 0.f, 1.f); return 1.f - (1.f - p) * (1.f - p) * (1.f - p); }
+
     void etapaEstudio(const Vec2 t, float u)
     {
         drawRect(0, 0, t.x, t.y, {0, 0, 0, 255});
         const float s = std::max(1.f, canvas().textScale());
-        const float piscar = 0.93f + 0.07f * std::sin(tempo * 40.f);
-        const float al = alfaEtapa(u, kDurEstudio, 1.0f, 0.9f) * piscar;
-        const float cx = t.x / 2.f, cy = t.y * 0.36f, q = s * 44.f;
-        // emblema: moldura com cantos vazados e sigla
-        const Cor verm{200, 40, 48, a8(al)};
-        drawRect(cx - q / 2.f, cy - q / 2.f, q, q, {0, 0, 0, 0}, verm, s * 1.5f);
-        drawRect(cx - q * 0.2f, cy - q / 2.f - s, q * 0.4f, s * 3.f, {0, 0, 0, a8(al)});       // abre a moldura no topo e na base
-        drawRect(cx - q * 0.2f, cy + q / 2.f - s * 2.f, q * 0.4f, s * 3.f, {0, 0, 0, a8(al)});
-        const float es = s * 3.f, tr = es * 0.5f, sw = larguraEsp(kSigla, es, tr);
-        textoEsp(kSigla, cx - sw / 2.f, cy - canvas().textHeight(es) / 2.f, es, tr, {240, 240, 245, a8(al)});
-        // nome
-        float e1 = s * 4.f;
-        while (e1 > s && larguraEsp(kEstudio1, e1, e1 * 0.45f) > t.x * 0.8f) e1 -= 0.5f;
-        const float ny = cy + q / 2.f + s * 16.f, nw = larguraEsp(kEstudio1, e1, e1 * 0.45f);
-        centroEsp(kEstudio1, ny, e1, e1 * 0.45f, {238, 238, 244, a8(al)});
-        const float linhaK = suave(u / 1.6f);
-        drawRect(cx - nw / 2.f * linhaK, ny + e1 * 10.f, nw * linhaK, s * 1.5f, {200, 40, 48, a8(al)});
-        const float e2 = e1 * 0.55f;
-        centroEsp(kEstudio2, ny + e1 * 12.f, e2, e2 * 1.6f, {200, 40, 48, a8(al)});
-        centroEsp("APRESENTA", t.y * 0.80f, s, s * 4.f, {140, 142, 156, a8(al * 0.9f)});
+        const float al = alfaEtapa(u, kDurEstudio, 0.3f, 0.9f);
+        const float q = s * 7.f, mw = 11.f * q, mh = 7.f * q;        // unidade do monograma
+        const float x0 = (t.x - mw) / 2.f, y0 = t.y * 0.20f, cx = t.x / 2.f, cy = y0 + mh / 2.f;
+        const float snap = 2.0f;                                      // instante em que tudo se encaixa
+        if (!somBB && u >= snap) { somBB = true; playSound("blip.wav", 35.f, 0.5f); }
+
+        const float g = suave((u - snap + 0.1f) / 0.5f);              // brilho vermelho atras, depois do encaixe
+        for (int k = 8; k >= 1; --k)
+            elipse(cx, cy, mw * 0.95f * static_cast<float>(k) / 8.f, mh * 1.3f * static_cast<float>(k) / 8.f, {200, 40, 48, a8(0.02f * g * al * (0.8f + 0.2f * std::sin(tempo * 3.f)))});
+        const float clar = u >= snap ? std::max(0.f, 1.f - (u - snap) / 0.3f) : 0.f; // clarao curto no encaixe
+        if (clar > 0.f) elipse(cx, cy, mw * 0.8f, mh * 1.4f, {255, 255, 255, a8(0.14f * clar * al)});
+
+        struct Peca { float x, y, w, h; int dir; }; // dir: 0 cai de cima, 1 sobe de baixo, 2 vem da esquerda, 3 da direita
+        static const Peca P[6] = {{0, 0, 1, 7, 0}, {1, 0, 3, 1, 2}, {1, 3, 3, 1, 3}, {1, 6, 3, 1, 2}, {4, 1, 1, 2, 3}, {4, 4, 1, 2, 1}};
+        const float sx = x0 - q * 2.f + (mw + q * 4.f) * suave((u - snap - 0.15f) / 0.8f); // faixa de luz que varre o monograma
+        const bool  varre = u > snap + 0.15f && u < snap + 0.95f;
+        for (int b = 0; b < 2; ++b)
+            for (int i = 0; i < 6; ++i)
+            {
+                const Peca& pc = P[i];
+                const float p = (u - (0.3f + static_cast<float>(b * 6 + i) * 0.1f)) / 0.6f;
+                if (p <= 0.f) continue;
+                const float r = 1.f - fora(p), r2 = 1.f - fora(p - 0.12f);
+                const float dx = pc.dir == 2 ? -t.x * 0.5f : pc.dir == 3 ? t.x * 0.5f : 0.f;
+                const float dy = pc.dir == 0 ? -t.y * 0.6f : pc.dir == 1 ? t.y * 0.6f : 0.f;
+                const float px = x0 + (static_cast<float>(b * 6) + pc.x) * q, py = y0 + pc.y * q, w = pc.w * q, h = pc.h * q;
+                const Cor   c = b == 0 ? Cor{240, 240, 246, 255} : Cor{200, 40, 48, 255};
+                const float a = al * std::min(1.f, p * 3.f);
+                if (p < 1.f) drawRect(px + dx * r2, py + dy * r2, w, h, {c.r, c.g, c.b, a8(a * 0.25f)}); // rastro de movimento
+                drawRect(px + dx * r, py + dy * r, w, h, {c.r, c.g, c.b, a8(a)});
+                if (varre && p >= 1.f)
+                {
+                    const float i0 = std::max(px, sx), i1 = std::min(px + w, sx + q * 1.6f);
+                    if (i1 > i0) drawRect(i0, py, i1 - i0, h, {255, 255, 255, a8(al * 0.9f)});
+                }
+            }
+
+        // nome: o espacamento das letras se fecha enquanto aparece
+        const float pr = suave((u - 2.5f) / 1.3f);
+        float e1 = s * 3.f;
+        while (e1 > s && larguraEsp(kEstudio1, e1, e1 * 1.6f) > t.x * 0.92f) e1 -= 0.25f;
+        const float tr = e1 * (1.6f - 1.15f * pr), ny = y0 + mh + s * 16.f;
+        centroEsp(kEstudio1, ny, e1, tr, {238, 238, 244, a8(al * pr)});
+        // "STUDIO" entre dois filetes
+        const float pe = suave((u - 3.3f) / 0.9f), e2 = e1 * 0.5f, tr2 = e2 * 2.4f, w2 = larguraEsp(kEstudio2, e2, tr2);
+        const float ly = ny + e1 * 10.f + canvas().textHeight(e2) / 2.f, gap = s * 8.f, len = t.x * 0.14f * pe;
+        centroEsp(kEstudio2, ny + e1 * 10.f, e2, tr2, {200, 40, 48, a8(al * pe)});
+        drawRect(cx - w2 / 2.f - gap - len, ly, len, std::max(1.f, s * 0.8f), {120, 122, 138, a8(al * pe)});
+        drawRect(cx + w2 / 2.f + gap, ly, len, std::max(1.f, s * 0.8f), {120, 122, 138, a8(al * pe)});
         filme(t, 1.f);
     }
 
@@ -333,20 +367,20 @@ class TelaInicio : public easyrpg::Script
     // Retorna 0/1/2 quando escolhido.
     int menu(const Vec2 t)
     {
-        static const char* nomes[3] = {"NOVO JOGO", "CONTINUAR", "SAIR"};
+        static const char* nomes[4] = {"NOVO JOGO", "CONTINUAR", "DUPLA (LAN)", "SAIR"};
         const float s = std::max(1.f, canvas().textScale());
         const float esc = s * 2.f, rowH = esc * 11.f, pad = esc * 5.f, x = t.x * 0.09f, y0 = t.y * 0.52f;
-        const float w = std::min(t.x * 0.30f, 330.f), h = rowH * 3.f + pad * 2.f, p = std::max(2.f, std::round(esc * 0.9f));
-        const bool  ativo[3] = {true, hasSave(1), true};
+        const float w = std::min(t.x * 0.30f, 330.f), h = rowH * 4.f + pad * 2.f, p = std::max(2.f, std::round(esc * 0.9f));
+        const bool  ativo[4] = {true, hasSave(1), true, true};
         const Vec2  m = uiMouse();
         const bool  moveu = m.x != mouseAntes.x || m.y != mouseAntes.y;
         mouseAntes = m;
         int clicado = -1;
         if (destino < 0 && entrada > 0.8f)
         {
-            if (keyPressed(Key::W) || keyPressed(Key::Up)) { do cursor = (cursor + 2) % 3; while (!ativo[cursor]); }
-            if (keyPressed(Key::S) || keyPressed(Key::Down)) { do cursor = (cursor + 1) % 3; while (!ativo[cursor]); }
-            for (int i = 0; i < 3; ++i)
+            if (keyPressed(Key::W) || keyPressed(Key::Up)) { do cursor = (cursor + 3) % 4; while (!ativo[cursor]); }
+            if (keyPressed(Key::S) || keyPressed(Key::Down)) { do cursor = (cursor + 1) % 4; while (!ativo[cursor]); }
+            for (int i = 0; i < 4; ++i)
             {
                 const float top = y0 + pad + rowH * static_cast<float>(i);
                 if (m.x >= x && m.x <= x + w && m.y >= top && m.y < top + rowH && ativo[i])
@@ -359,7 +393,7 @@ class TelaInicio : public easyrpg::Script
         }
         // painel no mesmo estilo da caixa de dialogo do jogo
         drawRect(x, y0, w, h, {12, 14, 32, a8(0.92f * entrada)}, {225, 225, 250, a8(entrada)}, 2.f);
-        for (int i = 0; i < 3; ++i)
+        for (int i = 0; i < 4; ++i)
         {
             const float top = y0 + pad + rowH * static_cast<float>(i), al = entrada;
             const bool  on = i == cursor;
@@ -373,9 +407,135 @@ class TelaInicio : public easyrpg::Script
             const Cor c = !ativo[i] ? Cor{72, 76, 98, a8(al)} : on ? Cor{255, 218, 128, a8(al)} : Cor{150, 156, 186, a8(al)};
             textoEsp(nomes[i], x + pad + p * 4.f, ty, esc, esc * 0.6f, c);
         }
-        if (!hasSave(1)) drawText("(nenhum jogo salvo)", x, y0 + h + 8.f, {96, 100, 124, a8(entrada)}, s);
+        if (!hasSave(1)) drawText("(sem save)", x + w + 10.f, y0 + pad + rowH + (rowH - canvas().textHeight(s)) / 2.f, {96, 100, 124, a8(entrada)}, s); // ao lado do CONTINUAR apagado
         drawText("W/S ou mouse: escolher     Enter: confirmar", x, t.y * 0.91f - canvas().textHeight() - 10.f, {110, 114, 134, a8(entrada)}, s);
         return clicado;
+    }
+
+
+    // ---------- DUPLA (LAN / Radmin VPN) ----------
+    // 1 = escolher, 2 = sala do Host (mostra o IP), 3 = digitar o IP do Host, 4 = conectando.
+    int         tela = 0, cursorSub = 0;
+    std::string ipDigitado;
+    static std::string& ipSalvo() { static std::string s; return s; }
+
+    struct Linha { std::string txt; float esc; Cor cor; };
+
+    float ajusta(const std::string& s, float esc, float maxW)
+    {
+        while (esc > 1.f && larg(s, esc) > maxW) esc -= 0.25f;
+        return esc;
+    }
+
+    void painelLinhas(const Vec2 t, const std::vector<Linha>& ls)
+    {
+        const float s = std::max(1.f, canvas().textScale());
+        const float x = t.x * 0.09f, w = std::min(t.x * 0.52f, 620.f), pad = s * 8.f;
+        float       h = pad * 2.f;
+        for (const Linha& l : ls) h += canvas().textHeight(l.esc) * 1.45f;
+        const float y0 = std::min(t.y * 0.50f, t.y * 0.905f - h); // abaixo do titulo, sem passar da faixa de baixo
+        drawRect(x, y0, w, h, {12, 14, 32, a8(0.92f * entrada)}, {225, 225, 250, a8(entrada)}, 2.f);
+        float y = y0 + pad;
+        for (const Linha& l : ls)
+        {
+            drawText(l.txt, x + pad, y, l.cor, ajusta(l.txt, l.esc, w - pad * 2.f));
+            y += canvas().textHeight(l.esc) * 1.45f;
+        }
+    }
+
+    void subtela(const Vec2 t)
+    {
+        auto&       mp = easyrpg::multiplayer();
+        using Fase = easyrpg::Multiplayer::Phase;
+        const float s = std::max(1.f, canvas().textScale());
+        const float g = s * 2.f, m = s * 1.5f, p = s * 1.2f;
+        const std::uint8_t al = a8(entrada);
+        const Cor claro{236, 236, 248, al}, dim{150, 156, 186, al}, ouro{255, 218, 128, al}, verm{255, 110, 110, al};
+        const bool mexe = destino < 0 && entrada > 0.8f;
+        const bool esc = mexe && keyPressed(Key::Escape);
+        const std::string pts(static_cast<std::size_t>(static_cast<int>(tempo * 2.5f) % 4), '.');
+        std::vector<Linha> ls;
+
+        if (tela == 1)
+        {
+            static const char* itens[3] = {"CRIAR SALA (SOU O HOST)", "ENTRAR NA SALA (DIGITAR O IP)", "VOLTAR"};
+            if (mexe)
+            {
+                if (keyPressed(Key::W) || keyPressed(Key::Up)) cursorSub = (cursorSub + 2) % 3;
+                if (keyPressed(Key::S) || keyPressed(Key::Down)) cursorSub = (cursorSub + 1) % 3;
+                if (esc) { tela = 0; pauseGame(false); return; }
+                if (keyPressed(Key::Enter) || keyPressed(Key::Space) || keyPressed(Key::Z))
+                {
+                    if (cursorSub == 0) { mp.host(); tela = 2; return; }
+                    if (cursorSub == 1) { ipDigitado = ipSalvo(); tela = 3; return; }
+                    tela = 0; pauseGame(false); return;
+                }
+            }
+            ls.push_back({"JOGAR EM DUPLA", g, ouro});
+            for (int i = 0; i < 3; ++i)
+                ls.push_back({std::string(i == cursorSub ? "> " : "  ") + itens[i], m, i == cursorSub ? ouro : dim});
+            ls.push_back({"W/S: escolher   Enter: confirmar   Esc: voltar", p, dim});
+        }
+        else if (tela == 2)
+        {
+            if (esc) { mp.cancel(); tela = 1; return; }
+            if (mp.phase() == Fase::Failed)
+            {
+                ls.push_back({"NAO FOI POSSIVEL CRIAR A SALA", g, verm});
+                ls.push_back({mp.status(), m, claro});
+                ls.push_back({"Esc: voltar", p, dim});
+            }
+            else
+            {
+                ls.push_back({"SALA CRIADA  -  VOCE E O HOST", g, ouro});
+                ls.push_back({"Passe este IP ao parceiro (Radmin: o que comeca com 26):", m, dim});
+                const auto ips = mp.localAddresses();
+                if (ips.empty()) ls.push_back({"(nenhum IP encontrado: abra o Radmin VPN)", m, verm});
+                for (const std::string& ip : ips) ls.push_back({ip + "   porta " + std::to_string(mp.port()), g, claro});
+                ls.push_back({"Aguardando o parceiro" + pts, m, ouro});
+                ls.push_back({"Esc: cancelar", p, dim});
+            }
+        }
+        else if (tela == 3)
+        {
+            if (mexe)
+            {
+                if (esc) { tela = 1; return; }
+                for (int i = 0; i < 10; ++i)
+                    if (keyPressed(static_cast<Key>(static_cast<int>(Key::Num0) + i)) && ipDigitado.size() < 15) ipDigitado += static_cast<char>('0' + i);
+                if ((keyPressed(Key::Period) || keyPressed(Key::Comma)) && ipDigitado.size() < 15) ipDigitado += '.';
+                if (keyPressed(Key::Backspace) && !ipDigitado.empty()) ipDigitado.pop_back();
+                if (keyPressed(Key::Enter) && !ipDigitado.empty())
+                {
+                    ipSalvo() = ipDigitado;
+                    mp.join(ipDigitado);
+                    tela = 4;
+                    return;
+                }
+            }
+            const bool piscar = static_cast<int>(tempo * 2.f) % 2 == 0;
+            ls.push_back({"ENTRAR NA SALA", g, ouro});
+            ls.push_back({"Digite o IP que aparece na tela do Host:", m, dim});
+            ls.push_back({"[ " + ipDigitado + (piscar ? "_" : " ") + " ]", g, claro});
+            ls.push_back({"Numeros e ponto. Backspace apaga. Enter conecta. Esc volta.", p, dim});
+        }
+        else if (tela == 4)
+        {
+            if (esc) { mp.cancel(); tela = 3; return; }
+            if (mp.phase() == Fase::Failed)
+            {
+                ls.push_back({"NAO FOI POSSIVEL ENTRAR", g, verm});
+                ls.push_back({mp.status(), m, claro});
+                ls.push_back({"Esc: voltar", p, dim});
+            }
+            else
+            {
+                ls.push_back({"CONECTANDO" + pts, g, ouro});
+                ls.push_back({mp.status(), m, dim});
+                ls.push_back({"Esc: cancelar", p, dim});
+            }
+        }
+        painelLinhas(t, ls);
     }
 
     void rodape(const Vec2 t)
@@ -415,14 +575,22 @@ class TelaInicio : public easyrpg::Script
 
         ambiente(t);
         logo(t);
-        const int r = menu(t);
+        int r = -1;
+        if (tela == 0) r = menu(t);
+        else subtela(t);
         rodape(t);
+        if (tela >= 2 && destino < 0 && easyrpg::multiplayer().takeStart()) // o parceiro entrou: comeca a partida
+        {
+            pauseGame(false);
+            destino = 0;
+            fadeOutMusic(1.f);
+        }
 
         if (destino < 0 && r >= 0)
         {
-            if (r == 2) { quitGame(); return; }
-            destino = r;
-            fadeOutMusic(1.f);
+            if (r == 3) { quitGame(); return; }
+            if (r == 2) { tela = 1; cursorSub = 0; pauseGame(true); } // o Esc passa a ser do menu da dupla
+            else { destino = r; fadeOutMusic(1.f); }
         }
         if (destino >= 0)
         {

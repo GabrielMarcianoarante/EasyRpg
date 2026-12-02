@@ -394,6 +394,22 @@ void drawHud(sf::RenderTarget& target, Vec2 logical, const Inventory& inventory,
     }
 }
 
+void drawToasts(sf::RenderTarget& target, Vec2 logical, const std::vector<std::pair<std::string, float>>& toasts)
+{
+    const float scale = std::max(1.f, std::floor(logical.y / 320.f));
+    const float lineH = 12.f * scale;
+    float       y = 8.f * scale;
+    for (const auto& [text, left] : toasts)
+    {
+        const float width = std::min(logical.x - 16.f, textWidth(text, scale) + 16.f * scale);
+        const float height = lineH + 8.f * scale;
+        const float slide = left < 0.3f ? (0.3f - left) / 0.3f * (width + 10.f) : 0.f; // sai deslizando para a direita
+        drawBox(target, {logical.x - width - 8.f * scale + slide, y}, {width, height});
+        drawText(target, text, {logical.x - width - 8.f * scale + 8.f * scale + slide, y + 4.f * scale}, scale, sf::Color(255, 235, 150));
+        y += height + 4.f * scale;
+    }
+}
+
 void drawUi(sf::RenderTarget& target, Vec2 logical, const std::map<std::string, HudText>& texts,
             const std::map<std::string, HudBar>& bars, const Choice& choice, const Vec2* anchor)
 {

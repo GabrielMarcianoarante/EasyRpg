@@ -15,6 +15,7 @@ class Tumbas : public easyrpg::Script
     const int ordem[4] = {3, 0, 2, 1};
     int atual = -1, visual[4] = {-1, -1, -1, -1};
     float aviso = 0.f;
+    int   visto = -1;
 
     int posNaOrdem(int i) const { for (int k = 0; k < 4; ++k) if (ordem[k] == i) return k; return 9; }
 
@@ -22,6 +23,8 @@ class Tumbas : public easyrpg::Script
     {
         if (aviso > 0.f) aviso -= dt;
         int& prog = value("tumbas_prog");
+        if (visto < 0) visto = value("tumbas_reset");
+        if (value("tumbas_reset") != visto) { visto = value("tumbas_reset"); prog = 0; } // o parceiro errou a ordem
         const bool resolvido = value("p_grade") != 0;
         for (int i = 0; i < 4; ++i)
         {
@@ -59,7 +62,7 @@ class Tumbas : public easyrpg::Script
         }
         else if (prog > 0 || idx != ordem[0])
         {
-            prog = 0;
+            prog = 0; visto = ++value("tumbas_reset");
             value("tumbas_erros") += 1; // a dupla comenta o erro (Momentos)
             playSound("blip.wav", 100.f, 0.5f);
             message("As gemas se apagam. A ordem estava errada. Recomece.", 3.f);

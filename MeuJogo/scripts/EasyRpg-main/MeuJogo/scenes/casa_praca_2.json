@@ -1,0 +1,1633 @@
+{
+  "format": "easyrpg.scene",
+  "version": 1,
+  "name": "casa_praca_2",
+  "background": [
+    8,
+    8,
+    12,
+    255
+  ],
+  "camera": {
+    "zoom": 3.0,
+    "follow": "player",
+    "smooth": 6.0,
+    "clampToMap": true
+  },
+  "tilemaps": [
+    {
+      "name": "chao",
+      "tileset": "mansao.png",
+      "tileSize": 16,
+      "position": [
+        0.0,
+        0.0
+      ],
+      "layer": -10,
+      "visible": true,
+      "solid": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        36,
+        37,
+        40,
+        59,
+        62,
+        64
+      ],
+      "tiles": [
+        [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        [
+          7,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          7
+        ],
+        [
+          7,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          7
+        ],
+        [
+          7,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          7
+        ],
+        [
+          7,
+          0,
+          1,
+          1,
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          1,
+          7
+        ],
+        [
+          7,
+          0,
+          1,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          1,
+          0,
+          1,
+          0,
+          7
+        ],
+        [
+          7,
+          1,
+          0,
+          0,
+          1,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          1,
+          0,
+          0,
+          0,
+          7
+        ],
+        [
+          7,
+          0,
+          1,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          7
+        ],
+        [
+          7,
+          0,
+          1,
+          1,
+          1,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          1,
+          1,
+          0,
+          0,
+          7
+        ],
+        [
+          7,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          7
+        ],
+        [
+          7,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          7
+        ],
+        [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          4,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ]
+      ]
+    },
+    {
+      "name": "objetos",
+      "tileset": "mansao.png",
+      "tileSize": 16,
+      "position": [
+        0.0,
+        0.0
+      ],
+      "layer": -5,
+      "visible": true,
+      "solid": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        36,
+        37,
+        40,
+        59,
+        62,
+        64
+      ],
+      "tiles": [
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          11,
+          -1,
+          12,
+          -1,
+          34,
+          -1,
+          -1,
+          10,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          43,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          44,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          35,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          23,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          36,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          24,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          31,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          37,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          37,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    {
+      "name": "topo",
+      "tileset": "mansao.png",
+      "tileSize": 16,
+      "position": [
+        0.0,
+        0.0
+      ],
+      "layer": 10000,
+      "visible": true,
+      "solid": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        36,
+        37,
+        40,
+        59,
+        62,
+        64
+      ],
+      "tiles": [
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": 1,
+      "name": "entrada_casa",
+      "texture": "",
+      "position": [
+        128.0,
+        144.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 0,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "name": "player",
+      "texture": "hero.png",
+      "script": "Jogador",
+      "position": [
+        128.0,
+        144.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 30,
+      "visible": true,
+      "collider": {
+        "enabled": true,
+        "solid": true,
+        "offset": [
+          3.0,
+          13.0
+        ],
+        "size": [
+          10.0,
+          7.0
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "name": "sair_praca2",
+      "texture": "",
+      "script": "PortaTabela",
+      "position": [
+        128.0,
+        178.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 0,
+      "visible": true,
+      "collider": {
+        "enabled": true,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          12.0
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "name": "wall_top",
+      "texture": "",
+      "position": [
+        0.0,
+        -16.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 0,
+      "visible": true,
+      "collider": {
+        "enabled": true,
+        "solid": true,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          256.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "name": "wall_bottom",
+      "texture": "",
+      "position": [
+        0.0,
+        192.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 0,
+      "visible": true,
+      "collider": {
+        "enabled": true,
+        "solid": true,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          256.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "name": "wall_left",
+      "texture": "",
+      "position": [
+        -16.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 0,
+      "visible": true,
+      "collider": {
+        "enabled": true,
+        "solid": true,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          192.0
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "name": "wall_right",
+      "texture": "",
+      "position": [
+        256.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 0,
+      "visible": true,
+      "collider": {
+        "enabled": true,
+        "solid": true,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          192.0
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "name": "janela_1",
+      "texture": "",
+      "script": "Examinar",
+      "position": [
+        64.0,
+        16.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 20,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "name": "retrato_1",
+      "texture": "",
+      "script": "Examinar",
+      "position": [
+        128.0,
+        16.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 20,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "name": "grade_1",
+      "texture": "",
+      "script": "Examinar",
+      "position": [
+        176.0,
+        16.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 20,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "name": "teia_1",
+      "texture": "",
+      "script": "Examinar",
+      "position": [
+        16.0,
+        32.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 20,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "name": "ossos_1",
+      "texture": "",
+      "script": "Examinar",
+      "position": [
+        224.0,
+        32.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 20,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "name": "lareira_1",
+      "texture": "",
+      "script": "Examinar",
+      "position": [
+        32.0,
+        48.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 20,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "name": "estante_1",
+      "texture": "",
+      "script": "Examinar",
+      "position": [
+        208.0,
+        48.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 20,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "name": "Bau_Moeda_1",
+      "texture": "",
+      "script": "Bau",
+      "position": [
+        144.0,
+        64.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 20,
+      "visible": true,
+      "collider": {
+        "enabled": true,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "name": "mesa_1",
+      "texture": "",
+      "script": "Examinar",
+      "position": [
+        80.0,
+        96.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 20,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "name": "retrato_2",
+      "texture": "",
+      "script": "Examinar",
+      "position": [
+        48.0,
+        112.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 20,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "name": "lampada_1",
+      "texture": "",
+      "script": "Examinar",
+      "position": [
+        192.0,
+        128.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 20,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "name": "Papel_11",
+      "texture": "papel.png",
+      "script": "Papel",
+      "position": [
+        176.0,
+        64.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 20,
+      "visible": true,
+      "collider": {
+        "enabled": true,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "name": "Eremita",
+      "texture": "cultista.png",
+      "script": "Aldeao",
+      "position": [
+        48.0,
+        72.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 30,
+      "visible": true,
+      "collider": {
+        "enabled": true,
+        "solid": true,
+        "offset": [
+          2.0,
+          10.0
+        ],
+        "size": [
+          12.0,
+          10.0
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "name": "menu_pausa",
+      "texture": "",
+      "script": "MenuPausa",
+      "position": [
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 20,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "name": "momentos",
+      "texture": "",
+      "script": "Momentos",
+      "position": [
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 20,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "name": "escuro",
+      "texture": "ambiente_escuro_casa.png",
+      "position": [
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 5000,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "name": "luz_0",
+      "texture": "brilho_quente.png",
+      "position": [
+        8.0,
+        24.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 5001,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "name": "luz_j4",
+      "texture": "brilho_janela.png",
+      "position": [
+        52.0,
+        14.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 5001,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "name": "luz_j11",
+      "texture": "brilho_janela.png",
+      "position": [
+        164.0,
+        14.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 5001,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "name": "estandarte_29",
+      "texture": "",
+      "script": "Examinar",
+      "position": [
+        96.0,
+        16.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 20,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "name": "planta_30",
+      "texture": "",
+      "script": "Examinar",
+      "position": [
+        16.0,
+        160.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 20,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "name": "planta_31",
+      "texture": "",
+      "script": "Examinar",
+      "position": [
+        224.0,
+        160.0
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "rotation": 0.0,
+      "layer": 20,
+      "visible": true,
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0.0,
+          0.0
+        ],
+        "size": [
+          16.0,
+          16.0
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+0: piso podre
+1: piso rachado
+2: piso sangue
+3: piso xadrez sujo
+4: tapete rasgado
+5: buraco no chao  [SOLIDO]
+6: parede topo  [SOLIDO]
+7: parede suja  [SOLIDO]
+8: parede rachada  [SOLIDO]
+9: parede sangue  [SOLIDO]
+10: janela tabuas  [SOLIDO]
+11: janela lua rachada  [SOLIDO]
+12: porta velha
+13: porta acorrentada  [SOLIDO]
+14: escada quebrada
+15: vazio  [SOLIDO]
+16: teia canto
+17: teia
+18: retrato olhos  [SOLIDO]
+19: espelho quebrado  [SOLIDO]
+20: estante tombada  [SOLIDO]
+21: cama destruida  [SOLIDO]
+22: cadeira tombada
+23: mesa quebrada  [SOLIDO]
+24: caixao  [SOLIDO]
+25: vela azul  [SOLIDO]
+26: fantasma
+27: ossos/caveira
+28: poca sangue
+29: pentagrama
+30: cortina rasgada
+31: lareira apagada  [SOLIDO]
+32: relogio parado  [SOLIDO]
+33: bau velho  [SOLIDO]
+34: boneca
+35: cadeira de balanco
+36: lustre quebrado
+37: nevoa
+38: grade  [SOLIDO]
+39: maos de sangue  [SOLIDO]

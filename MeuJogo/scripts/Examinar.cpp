@@ -36,6 +36,9 @@ class Examinar : public easyrpg::Script
         if (c == "esqueleto_mina") return {
             "Um esqueleto preso por correntes velhas. Nao e do Eliseu: os ossos tem mais de vinte anos.",
             "Mira: Ja fizeram isto aqui antes, Ren.^Aren: Entao quem desceu hoje nao foi o primeiro. E nem o ultimo."};
+        if (c == "corpo_vila") return {
+            "Ossos ainda vestidos. Um avental de padeiro, uma bota de crianca. A vila disse que eles tinham ido embora.",
+            "Mira: Esta de boca aberta, Ren.^Aren: Nao e a boca. Ele gritou. So que ninguem ouviu."};
         if (c == "bau_mina") return {"Um bau arrombado. Dentro, so serragem e um pedaco de pano preto."};
         // ----- capitulo 2: caminho e Mansao Braco Direito -----
         if (c == "placa") return {

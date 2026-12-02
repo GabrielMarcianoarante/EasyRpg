@@ -257,24 +257,20 @@ class Momentos : public easyrpg::Script
     {
         const std::string cena = game().scene().name();
         if (cena == "mansao")
-            ambientes.push_back({"amb_mansao", {A("Mi, essa mansao virou igreja. Sera que sobrou um quarto com cama melhor?"),
-                                                M("Voce acabou de acordar, Ren."), A("Habito.")}});
+            ambientes.push_back({"amb_mansao", {A("Mi, o padre nos chamou de madrugada. Ele nunca chamou ninguem por nada."), M("E sorriu quando a gente entrou. Ninguem sorri as quatro da manha."), A("Entao ele ja sabia que a gente vinha.")}});
         else if (cena == "vila2")
-            ambientes.push_back({"amb_vila2", {A("Mi, a nevoa esta andando sozinha."), M("Nevoa nao anda, Ren."),
-                                               A("Entao e ela que esta me seguindo.")}});
+            ambientes.push_back({"amb_vila2", {A("Mi, a nevoa abriu na nossa frente e fechou atras. Percebeu?"), M("Percebi. Nao e vento. Ela escolhe quem passa."), A("E a gente passou. Isso nao me conforta.")}});
         else if (cena == "mansao_bd")
-            ambientes.push_back({"amb_mansao_bd", {A("Mi, aquele espantalho mudou de lugar?"), M("Voce passou tempo demais olhando para ele."),
-                                                   A("Entao ele estava la antes, e eu notei so agora. Isso e pior.")}});
+            ambientes.push_back({"amb_mansao_bd", {A("O padre falou desse homem como um ajudante. Essa casa nao e de ajudante."), M("E de quem manda no padre. Ou de quem manda nele sem ele saber."), A("Prefiro nao descobrir qual das duas.")}});
         else if (cena == "mina")
-            ambientes.push_back({"amb_mina", {A("Escuta... parece picareta, la no fundo."), M("E o eco, Ren."),
-                                              A("Eco no ritmo de picareta. Tudo bem. So avisei.")}});
+            ambientes.push_back({"amb_mina", {A("Mi, as marcas de picareta no teto sao de baixo para cima."), M("Alguem tentou sair daqui. Nao entrar."), A("Entao os mineiros nao se perderam. Foram deixados.")}});
         else if (cena == "vila_praca")
         {
-            ambientes.push_back({"amb_praca1", {A("Mi, e so impressao ou a lua aqui e mais baixa?"), M("E impressao. Mas eu tambem senti.")}});
+            ambientes.push_back({"amb_praca1", {A("Mi, quantas lapides novas voce contou?"), M("Doze. Todas com a terra ainda mole."), A("Essa vila enterra mais rapido do que as pessoas morrem.")}});
             ambientes.push_back({"amb_praca2", {M("Obrigada por vir comigo. Eu nunca disse isso."), A("Nao precisa dizer. Eu viria de qualquer jeito.")}});
         }
         else if (cena == "vila_esquerda")
-            ambientes.push_back({"amb_esquerda", {A("Se a gente sair dessa, eu pago uma torta pra nos dois."), M("Torta de que?"), A("De qualquer coisa que nao seja medo.")}});
+            ambientes.push_back({"amb_esquerda", {A("Essa casa esta arrumada demais. Cama feita, prato na mesa."), M("Quem some no meio do jantar nao arruma a cama."), A("Alguem arrumou depois. Para a vila parecer normal.")}});
         else if (cena == "vila_direita")
             ambientes.push_back({"amb_direita", {M("Ren, se eu sumir no escuro, nao entre em panico."), A("Tarde demais. Ja estou em panico."), M("Entao olhe pro chao, nao pro escuro. Eu estou aqui.")}});
     }

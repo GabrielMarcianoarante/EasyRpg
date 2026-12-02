@@ -4,10 +4,18 @@
 
 #include <algorithm>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace easyrpg
 {
+/// Mudanca feita por script/jogador local (o multiplayer le e envia ao parceiro).
+struct InventoryChange
+{
+    std::string name, icon;
+    int         amount = 0; ///< > 0 pegou, < 0 tirou
+};
+
 struct InventoryItem
 {
     std::string name;
@@ -22,6 +30,15 @@ class Inventory
 public:
     /// Coloca itens na mochila. 'icon' so precisa ser dito na primeira vez.
     void add(const std::string& name, int amount = 1, const std::string& icon = "")
+    {
+        if (name.empty() || amount <= 0)
+            return;
+        m_changes.push_back({name, icon, amount});
+        addQuiet(name, amount, icon);
+    }
+
+    /// Igual a add(), mas sem entrar no log (usado ao receber do parceiro).
+    void addQuiet(const std::string& name, int amount, const std::string& icon = "")
     {
         if (name.empty() || amount <= 0)
             return;
@@ -41,6 +58,17 @@ public:
         InventoryItem* item = find(name);
         if (!item || amount <= 0 || item->count < amount)
             return false;
+        m_changes.push_back({name, "", -amount});
+        return removeQuiet(name, amount);
+    }
+
+    /// Igual a remove(), mas sem log; tira no maximo o que existir.
+    bool removeQuiet(const std::string& name, int amount)
+    {
+        InventoryItem* item = find(name);
+        if (!item || amount <= 0)
+            return false;
+        amount = std::min(amount, item->count);
         item->count -= amount;
         if (item->count == 0)
             m_items.erase(std::remove_if(m_items.begin(), m_items.end(),
@@ -56,6 +84,8 @@ public:
     }
     bool has(const std::string& name, int amount = 1) const { return count(name) >= amount; }
     void clear() { m_items.clear(); }
+    /// Devolve (e zera) as mudancas locais desde a ultima chamada.
+    std::vector<InventoryChange> takeChanges() { return std::exchange(m_changes, {}); }
     const std::vector<InventoryItem>& items() const { return m_items; }
 
     // Mochila na tela
@@ -82,7 +112,8 @@ private:
         return const_cast<Inventory*>(this)->find(name);
     }
 
-    std::vector<InventoryItem> m_items;
+    std::vector<InventoryItem>   m_items;
+    std::vector<InventoryChange> m_changes;
     bool                       m_open = false;
     bool                       m_enabled = true;
     Key                        m_key = Key::I;

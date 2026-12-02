@@ -1,0 +1,48 @@
+0: piso laje
+1: piso rachado
+2: piso sangue
+3: piso xadrez
+4: tapete
+5: poca agua
+6: poeira
+7: ossos
+8: parede  [SOLIDO]
+9: parede topo  [SOLIDO]
+10: parede tocha  [SOLIDO]
+11: parede cranios  [SOLIDO]
+12: cela grade  [SOLIDO]
+13: porta ferro
+14: escada descendo
+15: vazio  [SOLIDO]
+16: sarcofago  [SOLIDO]
+17: sarcofago aberto  [SOLIDO]
+18: pilar BASE  [SOLIDO]
+19: pilar TOPO (topo)
+20: altar  [SOLIDO]
+21: caldeirao  [SOLIDO]
+22: estante  [SOLIDO]
+23: mesa ritual  [SOLIDO]
+24: tocha BASE  [SOLIDO]
+25: tocha TOPO (topo)
+26: correntes (topo)
+27: teia (topo)
+28: vela
+29: pentagrama
+30: bau
+31: esqueleto preso
+32: agua cripta  [SOLIDO]
+33: goteira
+34: gargula BASE  [SOLIDO]
+35: gargula TOPO (topo)
+36: cortina  [SOLIDO]
+37: espelho  [SOLIDO]
+38: caixao  [SOLIDO]
+39: livro
+40: barril  [SOLIDO]
+41: caixote  [SOLIDO]
+42: armas  [SOLIDO]
+43: lustre (topo)
+44: relogio  [SOLIDO]
+45: caixa  [SOLIDO]
+46: lapide
+47: arco (topo)

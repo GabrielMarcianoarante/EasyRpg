@@ -28,7 +28,15 @@ FetchContent_Declare(nlohmann_json
     EXCLUDE_FROM_ALL
     SYSTEM)
 
-FetchContent_MakeAvailable(SFML nlohmann_json)
+# --- ENet (rede UDP do multiplayer em LAN/VPN) ---
+FetchContent_Declare(enet
+    GIT_REPOSITORY https://github.com/lsalzman/enet.git
+    GIT_TAG v1.3.18
+    GIT_SHALLOW TRUE
+    EXCLUDE_FROM_ALL
+    SYSTEM)
+
+FetchContent_MakeAvailable(SFML nlohmann_json enet)
 
 # --- Dear ImGui + ImGui-SFML (somente o editor usa) ---
 if(EASYRPG_BUILD_EDITOR)

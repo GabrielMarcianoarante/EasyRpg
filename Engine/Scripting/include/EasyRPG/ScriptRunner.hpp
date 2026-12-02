@@ -2,8 +2,10 @@
 
 #include "EasyRPG/Script.hpp"
 
+#include <functional>
 #include <memory>
 #include <string>
+#include <vector>
 
 namespace easyrpg
 {
@@ -23,6 +25,17 @@ public:
     /// Chame uma vez por quadro, tambem com o jogo pausado: roda o onUI dos scripts da cena atual.
     void updateUI(float dt);
     int  errorCount() const;
+    /// Porteiro de troca de cena (modo dupla): devolve false para segurar a troca (ele mesmo cuida de refazer).
+    void setSceneGate(std::function<bool(const std::string&, const std::string&)> gate);
+    /// Troca de cena ja liberada pelo porteiro.
+    void goScene(const std::string& scene, const std::string& entrance);
+    /// Modo dupla: TODOS os numeros de value() (missoes, puzzles, portas, quests...) valem para os dois jogadores,
+    /// exceto os que comecam com um destes prefixos (coisas locais: cutscene, estatisticas, classe...).
+    void shareValuesExcept(std::vector<std::string> localPrefixes);
+    /// Chame todo quadro (mesmo pausado): troca os value() compartilhados com o parceiro.
+    void syncValues();
+    /// Destrava o jogador (zera "cutscene"/"fuga", despausa). Usado pelo F5 e ao trocar de cena junto com o parceiro.
+    void unstick();
 
 private:
     friend class Script;

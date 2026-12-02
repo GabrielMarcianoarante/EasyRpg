@@ -14,8 +14,15 @@ class Gema : public easyrpg::Script
     void pintar(int i, bool acesa) { Sprite g = find("gema_" + std::to_string(i)); if (g) g.entity().setTexture(std::string("gema_") + cor[i] + (acesa ? "_acesa.png" : ".png")); }
     bool acesa(int i) const { for (int k = 0; k < 4; ++k) if (ordem[k] == i) return k < const_cast<Gema*>(this)->value("mina_prog"); return false; }
 
-    void onStart() override { pintar(indice(), value("p_mina") != 0 || acesa(indice())); }
-    void onUpdate(float dt) override { if (espera > 0.f) espera -= dt; }
+    int visto = 0, pintada = -1;
+    void atualizar() { const int a = (value("p_mina") != 0 || acesa(indice())) ? 1 : 0; if (a != pintada) { pintada = a; pintar(indice(), a != 0); } }
+    void onStart() override { visto = value("mina_reset"); atualizar(); }
+    void onUpdate(float dt) override
+    {
+        if (espera > 0.f) espera -= dt;
+        if (value("mina_reset") != visto) { visto = value("mina_reset"); value("mina_prog") = 0; } // o parceiro errou a ordem
+        atualizar(); // reflete as gemas acesas pelo parceiro
+    }
     void onTouch(Sprite outro) override
     {
         if (outro.entity().name() != "player" || espera > 0.f || dialogueOpen() || value("p_mina")) return;
@@ -37,7 +44,7 @@ class Gema : public easyrpg::Script
         }
         else
         {
-            prog = 0; value("mina_erros") += 1; playSound("blip.wav", 100.f, 0.5f); // a dupla comenta o erro (Momentos)
+            prog = 0; visto = ++value("mina_reset"); pintada = 0; value("mina_erros") += 1; playSound("blip.wav", 100.f, 0.5f); // a dupla comenta o erro (Momentos)
             for (int k = 0; k < 4; ++k) pintar(k, false);
             message("As gemas se apagam. A ordem estava errada.", 3.f);
         }

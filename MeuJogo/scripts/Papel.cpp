@@ -3,6 +3,7 @@
 // >>> EDITE OS TEXTOS ABAIXO (sem acento: a fonte da engine nao tem). Sao rascunhos. <<<
 #include <EasyRPG.hpp>
 #include "Pistas.hpp"
+#include "Coleta.hpp"
 
 class Papel : public easyrpg::Script
 {
@@ -37,7 +38,9 @@ class Papel : public easyrpg::Script
         const std::string nome = self.entity().name();
         const auto traco = nome.find_last_of('_');
         const int n = traco == std::string::npos ? 1 : std::atoi(nome.c_str() + traco + 1);
+        if (value("papel_" + std::to_string(n))) { self.destroy(); return; } // o parceiro ja leu este
         value("papel_" + std::to_string(n)) = 1;
+        netSend("papel:" + std::to_string(n)); // o parceiro tambem passa a ter o papel lido (menu/contador)
         inventory().add("Papel", 1, "papel.png");
         playSound("blip.wav");
         say("Papel " + std::to_string(n) + "/" + std::to_string(kTotal),

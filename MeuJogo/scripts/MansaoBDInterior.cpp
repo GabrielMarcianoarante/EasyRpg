@@ -77,8 +77,19 @@ class VelaBD : public easyrpg::Script
     int indice() const { const std::string n = self.entity().name(); return std::atoi(n.c_str() + n.find_last_of('_') + 1); }
     void pintar(int i, bool acesa) { Sprite v = find("vela_" + std::to_string(i)); if (v) v.entity().setTexture(acesa ? "vela.png" : "vela_apagada.png"); }
     bool acesa(int i) { for (int k = 0; k < value("bd_vela_prog"); ++k) if (ordem[k] == i) return true; return false; }
-    void onStart() override { pintar(indice(), value("bd_estudo") != 0 || acesa(indice())); }
-    void onUpdate(float dt) override { if (espera > 0.f) espera -= dt; }
+    int  erroVisto = 0, pintada = -1;
+    void onStart() override { erroVisto = value("bd_vela_erro"); atualizar(); }
+    void atualizar()
+    {
+        const int acende = (value("bd_estudo") != 0 || acesa(indice())) ? 1 : 0;
+        if (acende != pintada) { pintada = acende; pintar(indice(), acende != 0); }
+    }
+    void onUpdate(float dt) override
+    {
+        if (espera > 0.f) espera -= dt;
+        if (value("bd_vela_erro") != erroVisto) { erroVisto = value("bd_vela_erro"); value("bd_vela_prog") = 0; } // o parceiro errou a ordem
+        atualizar(); // reflete as velas acesas pelo parceiro
+    }
     void onTouch(Sprite outro) override
     {
         if (outro.entity().name() != "player" || espera > 0.f || dialogueOpen() || value("bd_estudo")) return;
@@ -99,8 +110,9 @@ class VelaBD : public easyrpg::Script
         }
         else
         {
-            prog = 0; playSound("blip.wav", 100.f, 0.5f);
+            prog = 0; erroVisto = ++value("bd_vela_erro"); playSound("blip.wav", 100.f, 0.5f);
             for (int k = 0; k < 3; ++k) pintar(k, false);
+            pintada = 0;
             message("As chamas morrem de uma vez. A ordem estava errada.", 3.f);
         }
     }
@@ -109,8 +121,14 @@ class VelaBD : public easyrpg::Script
 class PortaEstudioBD : public easyrpg::Script
 {
     float espera = 0.f;
-    void onStart() override { if (value("bd_estudo")) { self.entity().setTexture("porta_estudio_aberta.png"); self.setSolid(false); } }
-    void onUpdate(float dt) override { if (espera > 0.f) espera -= dt; }
+    bool aberta = false;
+    void abrir() { aberta = true; self.entity().setTexture("porta_estudio_aberta.png"); self.setSolid(false); }
+    void onStart() override { if (value("bd_estudo")) abrir(); }
+    void onUpdate(float dt) override
+    {
+        if (espera > 0.f) espera -= dt;
+        if (!aberta && value("bd_estudo")) abrir(); // o parceiro acendeu as velas: abre aqui tambem
+    }
     void onTouch(Sprite outro) override
     {
         if (outro.entity().name() != "player" || dialogueOpen() || espera > 0.f || value("bd_estudo")) return;
@@ -148,10 +166,11 @@ class CartaBD : public easyrpg::Script
         if (!agora && perto) { perto = false; if (dono() == this) { dono() = nullptr; hideText("dica"); } }
         if (!perto || !keyPressed(Key::E)) return;
         say("Sobre o altar, uma carta com a letra do padre: \"J., os dois forasteiros ja passaram pelo cemiterio. Deixe a porta aberta e as velas para eles. Quero ve-los chegar ate o fim. -- P.\"");
-        if (!value("cap2_fim"))
+        if (!value("cap2_fim_eu"))
         {
+            value("cap2_fim_eu") = 1;
             value("cap2_fim") = 1;
-            for (const auto& f : dupla::dividir("Mira: A porta aberta, a chave no poco, as velas... tudo foi preparado para a gente.^Aren: Entao a gente ja estava no roteiro dele. Hoje eu quero escrever o meu."))
+            for (const auto& f : dupla::dividir("Mira: A porta aberta, a chave no poco, as velas... tudo foi preparado para a gente.^Aren: Entao a gente ja estava no roteiro dele. Hoje eu quero escrever o meu.^Mira: Olha o rodape da carta: \"P.S. Que ninguem desca a catacumba sob o altar da igreja.\" Ele nos mostrou onde NAO ir.^Aren: Ninguem proibe o que nao esconde nada. A gente volta a igreja agora."))
                 say(f.quem, f.texto);
             pendente = true;
         }
@@ -169,7 +188,7 @@ class CartaBD : public easyrpg::Script
         auto centro = [&](const std::string& t, float y, float esc, easyrpg::UiColor c) { drawText(t, (s.x - canvas().textWidth(t, esc)) / 2.f, y, c, esc); };
         centro("CAPITULO 2 CONCLUIDO", s.y * 0.40f, e * 2.f, {200, 200, 205, a});
         centro("A HISTORIA CONTINUA...", s.y * 0.40f + e * 34.f, e * 2.f, {200, 60, 60, a});
-        if (cartao >= kCartao || keyPressed(Key::Enter)) { cartao = -1.f; pauseGame(false); }
+        if (cartao >= kCartao || keyPressed(Key::Enter)) { cartao = -1.f; pauseGame(false); value("cap3") = 1; changeScene("igreja_sub"); }
     }
 };
 
@@ -178,7 +197,8 @@ class PortaChaveBD : public easyrpg::Script
 {
     float espera = 0.f;
     std::string item;
-    void abrir() { self.entity().setTexture("porta_lado_aberta.png"); self.setSolid(false); }
+    bool aberta = false;
+    void abrir() { aberta = true; self.entity().setTexture("porta_lado_aberta.png"); self.setSolid(false); }
     void onStart() override
     {
         const std::string n = self.entity().name();
@@ -186,7 +206,11 @@ class PortaChaveBD : public easyrpg::Script
         item = n.substr(a + 1, b - a - 1);
         if (value("bd_open_" + item)) abrir();
     }
-    void onUpdate(float dt) override { if (espera > 0.f) espera -= dt; }
+    void onUpdate(float dt) override
+    {
+        if (espera > 0.f) espera -= dt;
+        if (!aberta && !item.empty() && value("bd_open_" + item)) abrir(); // o parceiro abriu: abre aqui tambem, na hora
+    }
     void onTouch(Sprite outro) override
     {
         if (outro.entity().name() != "player" || dialogueOpen() || espera > 0.f || value("bd_open_" + item)) return;

@@ -70,6 +70,18 @@ std::optional<Key> toKey(sf::Keyboard::Key key)
         case S::F10: return Key::F10;
         case S::F11: return Key::F11;
         case S::F12: return Key::F12;
+        case S::Period: return Key::Period;
+        case S::Comma: return Key::Comma;
+        case S::Numpad0: return Key::Num0;
+        case S::Numpad1: return Key::Num1;
+        case S::Numpad2: return Key::Num2;
+        case S::Numpad3: return Key::Num3;
+        case S::Numpad4: return Key::Num4;
+        case S::Numpad5: return Key::Num5;
+        case S::Numpad6: return Key::Num6;
+        case S::Numpad7: return Key::Num7;
+        case S::Numpad8: return Key::Num8;
+        case S::Numpad9: return Key::Num9;
         default: return std::nullopt;
     }
 }

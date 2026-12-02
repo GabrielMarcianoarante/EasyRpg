@@ -1,3 +1,0 @@
-C:/EasyRPG/build_jogo/_deps/sfml-subbuild/CMakeFiles/sfml-populate.dir
-C:/EasyRPG/build_jogo/_deps/sfml-subbuild/CMakeFiles/ALL_BUILD.dir
-C:/EasyRPG/build_jogo/_deps/sfml-subbuild/CMakeFiles/ZERO_CHECK.dir

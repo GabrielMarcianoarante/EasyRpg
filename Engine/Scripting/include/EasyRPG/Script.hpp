@@ -71,6 +71,11 @@ protected:
     /// Poe o centro da camera num ponto do mundo.
     void cameraLookAt(float x, float y) { game().camera().center = {x, y}; }
 
+    /// Multiplayer: online() = em dupla; souHost() = sou o Aren (Host); netSend("chave", a, b) manda aos dois; netTake(msg, "prefixo") le.
+    bool online() const { return game().online(); }
+    bool souHost() const { return game().onlineHost(); }
+    void netSend(const std::string& key, int a = 0, int b = 0) { game().netSend(key, a, b); }
+    bool netTake(Game::NetMsg& out, const std::string& prefix = "") { return game().netTake(out, prefix); }
     /// Mochila: add("Pocao"), remove("Chave"), count("Moeda"), has("Chave").
     Inventory& inventory() const { return game().inventory(); }
     /// Caixa de dialogo: say("Ola!") ou say("Velho", "Boa sorte!"). Varias chamadas viram varias falas.
@@ -211,6 +216,10 @@ private:
         bool                  repeat;
         std::function<void()> action;
     };
+public:
+    /// Usado pelo modo dupla: os dois jogos sorteiam a mesma sequencia (mesmas falas aleatorias).
+    static void seedRng(std::uint32_t seed) { rng().seed(seed); }
+private:
     static std::mt19937& rng()
     {
         static std::mt19937 generator{std::random_device{}()};

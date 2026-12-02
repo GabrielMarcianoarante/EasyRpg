@@ -1,3 +1,0 @@
-C:/EasyRPG/build_jogo/_deps/flac-subbuild/CMakeFiles/flac-populate.dir
-C:/EasyRPG/build_jogo/_deps/flac-subbuild/CMakeFiles/ALL_BUILD.dir
-C:/EasyRPG/build_jogo/_deps/flac-subbuild/CMakeFiles/ZERO_CHECK.dir

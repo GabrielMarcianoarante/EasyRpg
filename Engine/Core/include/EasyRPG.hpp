@@ -10,6 +10,7 @@
 #include "EasyRPG/Input.hpp"
 #include "EasyRPG/Inventory.hpp"
 #include "EasyRPG/Math.hpp"
+#include "EasyRPG/Multiplayer.hpp"
 #include "EasyRPG/ResourceManager.hpp"
 #include "EasyRPG/SceneSerializer.hpp"
 #include "EasyRPG/Tilemap.hpp"

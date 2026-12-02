@@ -9,6 +9,7 @@ endfunction()
 
 easyrpg_add_test(core_tests core_tests.cpp)
 easyrpg_add_test(graphics_tests graphics_tests.cpp)
+easyrpg_add_test(multiplayer_tests multiplayer_tests.cpp)
 if(TARGET EasyRPGEditorCore)
     easyrpg_add_test(editor_tests editor_tests.cpp)
     target_link_libraries(editor_tests PRIVATE EasyRPGEditorCore)

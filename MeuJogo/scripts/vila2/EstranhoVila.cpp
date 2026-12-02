@@ -18,6 +18,7 @@ class EstranhoVila : public easyrpg::Script
     void onUpdate(float) override
     {
         self.setLayer(10 + static_cast<int>(self.position().y) + 20);
+        if (value("estranho2_sumiu") && self.entity().visible()) { self.setSolid(false); self.entity().setVisible(false); return; } // o parceiro o fez sumir
         if (value("estranho2_sumiu") || !value("estranho2_falou") || dialogueOpen() || dist() < kLonge) return;
         value("estranho2_sumiu") = 1;
         value("p_estranho") = 1;

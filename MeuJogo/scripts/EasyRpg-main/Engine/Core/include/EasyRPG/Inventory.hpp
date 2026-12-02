@@ -1,0 +1,90 @@
+#pragma once
+
+#include "EasyRPG/Input.hpp"
+
+#include <algorithm>
+#include <string>
+#include <vector>
+
+namespace easyrpg
+{
+struct InventoryItem
+{
+    std::string name;
+    int         count = 0;
+    std::string icon; ///< PNG opcional em assets/ (aparece na mochila)
+};
+
+/// Mochila do jogador: nomes de itens e quantidades. Serve para qualquer jogo
+/// (pocoes, chaves, moedas...). A tecla I abre a mochila na tela.
+class Inventory
+{
+public:
+    /// Coloca itens na mochila. 'icon' so precisa ser dito na primeira vez.
+    void add(const std::string& name, int amount = 1, const std::string& icon = "")
+    {
+        if (name.empty() || amount <= 0)
+            return;
+        if (InventoryItem* item = find(name))
+        {
+            item->count += amount;
+            if (!icon.empty())
+                item->icon = icon;
+        }
+        else
+            m_items.push_back({name, amount, icon});
+    }
+
+    /// Tira itens. Retorna false (sem mudar nada) se nao houver o suficiente.
+    bool remove(const std::string& name, int amount = 1)
+    {
+        InventoryItem* item = find(name);
+        if (!item || amount <= 0 || item->count < amount)
+            return false;
+        item->count -= amount;
+        if (item->count == 0)
+            m_items.erase(std::remove_if(m_items.begin(), m_items.end(),
+                                         [](const InventoryItem& i) { return i.count == 0; }),
+                          m_items.end());
+        return true;
+    }
+
+    int  count(const std::string& name) const
+    {
+        const InventoryItem* item = find(name);
+        return item ? item->count : 0;
+    }
+    bool has(const std::string& name, int amount = 1) const { return count(name) >= amount; }
+    void clear() { m_items.clear(); }
+    const std::vector<InventoryItem>& items() const { return m_items; }
+
+    // Mochila na tela
+    bool isOpen() const { return m_open; }
+    void open() { if (m_enabled) m_open = true; }
+    void close() { m_open = false; }
+    void toggle() { if (m_open) close(); else open(); }
+    /// false desliga a mochila (a tecla deixa de abrir).
+    void setEnabled(bool enabled) { m_enabled = enabled; if (!enabled) m_open = false; }
+    bool enabled() const { return m_enabled; }
+    void setToggleKey(Key key) { m_key = key; }
+    Key  toggleKey() const { return m_key; }
+
+private:
+    InventoryItem* find(const std::string& name)
+    {
+        for (auto& i : m_items)
+            if (i.name == name)
+                return &i;
+        return nullptr;
+    }
+    const InventoryItem* find(const std::string& name) const
+    {
+        return const_cast<Inventory*>(this)->find(name);
+    }
+
+    std::vector<InventoryItem> m_items;
+    bool                       m_open = false;
+    bool                       m_enabled = true;
+    Key                        m_key = Key::I;
+};
+} // namespace easyrpg
