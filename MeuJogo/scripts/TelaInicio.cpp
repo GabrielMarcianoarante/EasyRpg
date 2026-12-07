@@ -19,13 +19,27 @@ class TelaInicio : public easyrpg::Script
     static constexpr const char* kRodape = "(c) Brothers Bros Studio. Todos os direitos reservados.";
     static constexpr const char* kVersao = "Capitulo 1  -  v0.5";
     static constexpr const char* kMusica = "titulo.wav";
+    // ---- TELA DE ESCOLHA DE PERSONAGEM (aparece depois de NOVO JOGO) ----
+    // Para trocar o DESENHO: substitua os PNGs assets/personagem_aren.png e assets/personagem_mira.png (16x20, mesmo tamanho).
+    // O mesmo arquivo e usado na tela de escolha e dentro do jogo (script Jogador). Retratos: retrato_aren.png / retrato_mira.png.
+    static constexpr const char* kSprite1 = "personagem_aren.png";
+    static constexpr const char* kSprite2 = "personagem_mira.png";
+    static constexpr const char* kRetrato1 = "retrato_aren.png";
+    static constexpr const char* kRetrato2 = "retrato_mira.png";
+    static constexpr const char* kNome1 = "AREN";
+    static constexpr const char* kNome2 = "MIRA";
+    static constexpr const char* kDesc1a = "Curioso e teimoso.";
+    static constexpr const char* kDesc1b = "Nao deixa uma porta fechada em paz.";
+    static constexpr const char* kDesc2a = "Calma e observadora.";
+    static constexpr const char* kDesc2b = "Enxerga o que os outros deixam passar.";
     static constexpr float kDurEstudio = 6.4f; // segundos de cada etapa da abertura
     static constexpr float kDurAviso = 6.0f;
     static constexpr float kDurCarga = 5.0f;
 
     using Cor = easyrpg::UiColor;
     float tempo = 0.f, fade = 0.f, entrada = 0.f, raio = 0.f, figura = 0.f, lampada = 1.f, glitch = 0.f;
-    int   cursor = 0, cursorAntes = -1, destino = -1;
+    int   cursor = 0, cursorAntes = -1, destino = -1, cursorEsc = 0;
+    Vec2  mouseEsc;
     float selecao = 0.f;
     bool  musica = false, somBB = false;
     Vec2  mouseAntes;
@@ -538,6 +552,69 @@ class TelaInicio : public easyrpg::Script
         painelLinhas(t, ls);
     }
 
+
+    // ---------- escolha de personagem (tela == 5) ----------
+    void escolher(const Vec2 t)
+    {
+        const float s = std::max(1.f, canvas().textScale()), al = entrada;
+        drawRect(0, 0, t.x, t.y, {0, 0, 0, a8(0.62f * al)});
+        centroEsp("ESCOLHA SEU PERSONAGEM", t.y * 0.12f, s * 2.f, s * 3.f, {236, 236, 248, a8(al)});
+        const char* nomes[2] = {kNome1, kNome2};
+        const char* desc[2][2] = {{kDesc1a, kDesc1b}, {kDesc2a, kDesc2b}};
+        const char* spr[2] = {kSprite1, kSprite2};
+        const char* ret[2] = {kRetrato1, kRetrato2};
+        const float cw = std::min(t.x * 0.30f, 360.f), ch = t.y * 0.62f, gap = t.x * 0.06f;
+        const float x0 = (t.x - cw * 2.f - gap) / 2.f, y0 = t.y * 0.22f;
+        const Vec2  m = uiMouse();
+        const bool  moveu = m.x != mouseEsc.x || m.y != mouseEsc.y;
+        mouseEsc = m;
+        const bool mexe = destino < 0 && entrada > 0.8f;
+        int        clicado = -1;
+        if (mexe)
+        {
+            if (keyPressed(Key::A) || keyPressed(Key::Left) || keyPressed(Key::D) || keyPressed(Key::Right)) cursorEsc = 1 - cursorEsc;
+            if (keyPressed(Key::Escape)) { tela = 0; return; }
+            for (int i = 0; i < 2; ++i)
+            {
+                const float x = x0 + (cw + gap) * static_cast<float>(i);
+                if (m.x >= x && m.x <= x + cw && m.y >= y0 && m.y <= y0 + ch)
+                {
+                    if (moveu) cursorEsc = i;
+                    if (game().input().wasMousePressed(MouseButton::Left)) clicado = i;
+                }
+            }
+            if (keyPressed(Key::Enter) || keyPressed(Key::Space) || keyPressed(Key::Z)) clicado = cursorEsc;
+        }
+        for (int i = 0; i < 2; ++i)
+        {
+            const bool  on = i == cursorEsc;
+            const float x = x0 + (cw + gap) * static_cast<float>(i), cx = x + cw / 2.f;
+            const float a = on ? al : al * 0.55f;
+            drawRect(x, y0, cw, ch, {12, 14, 32, a8(0.92f * a)}, on ? Cor{255, 218, 128, a8(al)} : Cor{90, 94, 120, a8(al)}, on ? 3.f : 2.f);
+            const float k = std::max(2.f, std::floor(ch * 0.40f / 20.f)), w = 16.f * k, h = 20.f * k;
+            const float bob = on ? static_cast<float>(static_cast<int>(tempo * 3.f) % 2) * k : 0.f;
+            drawImage(spr[i], cx - w / 2.f, y0 + ch * 0.08f - bob, w, h, {255, 255, 255, a8(a)});
+            const float pk = std::max(1.f, std::floor(k * 0.5f));
+            drawImage(ret[i], x + cw * 0.06f, y0 + ch * 0.05f, 16.f * pk, 16.f * pk, {255, 255, 255, a8(a)});
+            float en = s * 2.5f;
+            while (en > 1.f && larg(nomes[i], en) > cw * 0.9f) en -= 0.25f;
+            drawText(nomes[i], cx - larg(nomes[i], en) / 2.f, y0 + ch * 0.08f + h + s * 10.f, on ? Cor{255, 218, 128, a8(a)} : Cor{190, 194, 214, a8(a)}, en);
+            for (int l = 0; l < 2; ++l)
+            {
+                float ed = s * 1.4f;
+                while (ed > 1.f && larg(desc[i][l], ed) > cw * 0.9f) ed -= 0.25f;
+                drawText(desc[i][l], cx - larg(desc[i][l], ed) / 2.f, y0 + ch * 0.08f + h + s * 10.f + canvas().textHeight(en) * 1.5f + canvas().textHeight(ed) * 1.6f * static_cast<float>(l), {170, 176, 200, a8(a)}, ed);
+            }
+        }
+        centro("A/D ou setas: escolher     Enter ou clique: confirmar     Esc: voltar", t.y * 0.91f - canvas().textHeight() - 10.f, s, {110, 114, 134, a8(al)});
+        if (clicado >= 0)
+        {
+            value("personagem") = clicado + 1; // 1 = Aren, 2 = Mira (lido pelo script Jogador)
+            destino = 0;
+            fadeOutMusic(1.f);
+        }
+    }
+
     void rodape(const Vec2 t)
     {
         const float al = entrada, s = std::max(1.f, canvas().textScale());
@@ -574,12 +651,16 @@ class TelaInicio : public easyrpg::Script
         cursorAntes = cursor;
 
         ambiente(t);
-        logo(t);
         int r = -1;
-        if (tela == 0) r = menu(t);
-        else subtela(t);
+        if (tela == 5) escolher(t);
+        else
+        {
+            logo(t);
+            if (tela == 0) r = menu(t);
+            else subtela(t);
+        }
         rodape(t);
-        if (tela >= 2 && destino < 0 && easyrpg::multiplayer().takeStart()) // o parceiro entrou: comeca a partida
+        if (tela >= 2 && tela <= 4 && destino < 0 && easyrpg::multiplayer().takeStart()) // o parceiro entrou: comeca a partida
         {
             pauseGame(false);
             destino = 0;
@@ -590,6 +671,7 @@ class TelaInicio : public easyrpg::Script
         {
             if (r == 3) { quitGame(); return; }
             if (r == 2) { tela = 1; cursorSub = 0; pauseGame(true); } // o Esc passa a ser do menu da dupla
+            else if (r == 0) { tela = 5; cursorEsc = 0; } // NOVO JOGO: primeiro escolhe o personagem
             else { destino = r; fadeOutMusic(1.f); }
         }
         if (destino >= 0)

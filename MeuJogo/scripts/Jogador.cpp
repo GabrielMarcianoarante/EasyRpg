@@ -37,6 +37,12 @@ class Jogador : public easyrpg::Script
         if (travado > 40.f) { value("cutscene") = 0; value("fuga") = 0; travado = 0.f; }
     }
 
+    // Personagem escolhido na tela de inicio (value "personagem": 1 = Aren, 2 = Mira). Para mudar o desenho, troque os PNGs em assets/.
+    void onStart() override
+    {
+        self.entity().setTexture(value("personagem") == 2 ? "personagem_mira.png" : "personagem_aren.png");
+    }
+
     void onUpdate(float dt) override
     {
         if (online()) sincronizarDupla(dt);

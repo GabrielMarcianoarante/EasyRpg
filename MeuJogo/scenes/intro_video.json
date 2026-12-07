@@ -1,0 +1,49 @@
+{
+  "format": "easyrpg.scene",
+  "version": 1,
+  "name": "intro_video",
+  "background": [
+    0,
+    0,
+    0,
+    255
+  ],
+  "camera": {
+    "zoom": 3,
+    "follow": "",
+    "smooth": 0,
+    "clampToMap": true
+  },
+  "tilemaps": [],
+  "entities": [
+    {
+      "id": 1,
+      "name": "video",
+      "texture": "",
+      "position": [
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1
+      ],
+      "rotation": 0,
+      "layer": 0,
+      "visible": true,
+      "script": "IntroVideo",
+      "collider": {
+        "enabled": false,
+        "solid": false,
+        "offset": [
+          0,
+          0
+        ],
+        "size": [
+          16,
+          16
+        ]
+      }
+    }
+  ]
+}

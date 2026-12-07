@@ -26,7 +26,8 @@ struct ResourceManager::Impl
         auto              texture = std::make_unique<sf::Texture>();
         if (bytes.empty() || !texture->loadFromMemory(bytes.data(), bytes.size()))
             throw Error("Imagem invalida ou nao suportada: " + full);
-        texture->setSmooth(false); // pixel art sem borrao
+        // pixel art sem borrao; so os quadros do video (intro_f*.jpg) sao suavizados ao ampliar
+        texture->setSmooth(full.find("intro_f") != std::string::npos);
 
         auto& slot = textures[full];
         slot = std::move(texture);
