@@ -197,6 +197,7 @@ class Cap3Final : public CenaMapa
             falas("Aren: A lamparina dela se apagou. Eu quero ver a dele apagar tambem.^Mira: Ele nos deixou vivos de proposito. Quer que a gente abra a gruta.^Aren: Entao a gente abre. E depois acaba com ele."),
             anim(&fade_, 1.f, 1.5f),
             cartao("CAPITULO 3 CONCLUIDO", "O FIM COMECA", 4.5f),
+            cartao("CAPITULO 4", "A GRUTA DO CEMITERIO", 4.5f),
         }, [this] {
             value("cap3_fim") = 1;
             value("cap4") = 1;
@@ -269,6 +270,7 @@ class Cap3Padre : public CenaMapa
             falas("Aren: Ele precisa de nos para abrir a gruta.^Mira: E a gente precisa chegar la primeiro.^Aren: A lamparina da Helena se apagou hoje. Eu quero ver a dele apagar tambem.^Mira: Amanhece em poucas horas. Vamos."),
             anim(&fade_, 1.f, 1.5f),
             cartao("CAPITULO 3 CONCLUIDO", "O FIM COMECA", 4.5f),
+            cartao("CAPITULO 4", "A GRUTA DO CEMITERIO", 4.5f),
         }, [this] {
             value("cap3_fim") = 1;
             value("cap4") = 1;
