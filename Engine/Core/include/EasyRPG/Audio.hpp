@@ -28,6 +28,9 @@ public:
     void pauseMusic();
     void resumeMusic();
     bool isMusicPlaying() const;
+    /// Arquivo da musica de fundo atual ("" se nao ha). Serve para retomar a trilha depois de uma cutscene em video.
+    std::string currentMusic() const;
+    bool        currentMusicLoops() const;
 
     /// Muda o volume da musica gradualmente ate 'volume' (0-100) em 'seconds' segundos.
     void fadeMusicTo(float volume, float seconds);

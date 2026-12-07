@@ -7,6 +7,7 @@
 #include "Dupla.hpp"
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
 #include <functional>
 #include <string>
 #include <vector>
@@ -28,6 +29,40 @@ protected:
     float                 fade_ = 0.f, flashR_ = 0.f, flashB_ = 0.f, tremor_ = 0.f, cartaoA_ = 0.f, tempo_ = 0.f;
     bool                  barras_ = false;
     std::string           cartaoT_, cartaoS_;
+    // video (passo video(): quadros "<base>_f0001.jpg"... + audio "<base>.ogg" em assets/)
+    std::string           vBase_, vAntes_;
+    int                   vQuadros_ = 0, vUlt_ = -1;
+    float                 vFps_ = 12.f, vT_ = 0.f, vAntesVol_ = 100.f;
+    bool                  vOn_ = false, vAntesLoop_ = true;
+
+    static std::string vNome(const std::string& base, int i)
+    {
+        char b[24];
+        std::snprintf(b, sizeof b, "_f%04d.jpg", i + 1);
+        return base + b;
+    }
+
+    void fimVideo()
+    {
+        if (!vOn_) return;
+        vOn_ = false;
+        stopMusic();
+        if (vUlt_ >= 0) game().resources().unload(vNome(vBase_, vUlt_)); // nao deixa os quadros na memoria
+        vUlt_ = -1;
+        if (!vAntes_.empty()) playMusic(vAntes_, vAntesLoop_, vAntesVol_); // volta a trilha que tocava antes
+        vAntes_.clear();
+    }
+
+    void desenharVideo()
+    {
+        const Vec2 s = screenSize();
+        drawRect(0, 0, s.x, s.y, {0, 0, 0, 255});
+        const int i = std::clamp(static_cast<int>(vT_ * vFps_), 0, std::max(0, vQuadros_ - 1));
+        const float w = std::min(s.x, s.y * 16.f / 9.f), h = w * 9.f / 16.f;
+        drawImage(vNome(vBase_, i), (s.x - w) / 2.f, (s.y - h) / 2.f, w, h);
+        if (vUlt_ >= 0 && vUlt_ != i) game().resources().unload(vNome(vBase_, vUlt_));
+        vUlt_ = i;
+    }
 
     bool cenaRodando() const { return rodando_; }
 
@@ -80,6 +115,7 @@ protected:
             drawText(cartaoT_, (s.x - canvas().textWidth(cartaoT_, e * 3.f)) / 2.f, s.y * 0.38f, {205, 205, 210, a(cartaoA_)}, e * 3.f);
             drawText(cartaoS_, (s.x - canvas().textWidth(cartaoS_, e * 2.f)) / 2.f, s.y * 0.38f + e * 40.f, {200, 60, 60, a(cartaoA_)}, e * 2.f);
         }
+        if (vOn_) desenharVideo(); // por cima de tudo
     }
 
     // ---- passos
@@ -133,6 +169,28 @@ protected:
             cartaoA_ = std::clamp(std::min(tt, dur - tt), 0.f, 1.f);
             if (tt >= dur) { cartaoA_ = 0.f; return true; }
             return false;
+        };
+    }
+    // Toca um video em tela cheia e so segue quando acabar; o jogo fica parado (o roteiro ja trava o jogador).
+    // Arquivos em assets/: <base>_f0001.jpg, <base>_f0002.jpg ... (quadros) e <base>.ogg (audio). Enter pula (depois de 3 s).
+    // A musica que tocava volta sozinha no fim. Dica: antes e depois, use anim(&fade_, ...) para o corte nao ser seco.
+    Passo video(std::string base, int quadros, float fps)
+    {
+        return [this, base, quadros, fps, ini = false](float dt) mutable
+        {
+            if (!ini)
+            {
+                ini = true;
+                vAntes_ = currentMusic(); vAntesLoop_ = currentMusicLoops(); vAntesVol_ = musicVolume();
+                stopMusic();
+                playMusic(base + ".ogg", false, 100.f);
+                vBase_ = base; vQuadros_ = quadros; vFps_ = fps; vT_ = 0.f; vUlt_ = -1; vOn_ = true;
+                return false;
+            }
+            vT_ += dt;
+            if (vT_ * vFps_ < static_cast<float>(quadros) && !(vT_ > 3.f && keyPressed(Key::Enter))) return false;
+            fimVideo();
+            return true;
         };
     }
     void som(float vol = 100.f, float pitch = 1.f) { playSound("blip.wav", vol, pitch); }

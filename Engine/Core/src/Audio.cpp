@@ -113,6 +113,11 @@ bool Audio::isMusicPlaying() const
 {
     return m_impl->music && m_impl->music->getStatus() == sf::SoundSource::Status::Playing;
 }
+std::string Audio::currentMusic() const
+{
+    return m_impl->music && m_impl->music->getStatus() != sf::SoundSource::Status::Stopped ? m_impl->musicFile : std::string();
+}
+bool Audio::currentMusicLoops() const { return m_impl->music && m_impl->music->isLooping(); }
 void Audio::update(float dt)
 {
     if (!m_fading || !m_impl->music)
@@ -133,6 +138,8 @@ void Audio::setMusicPitch(float) {}
 void Audio::pauseMusic() {}
 void Audio::resumeMusic() {}
 bool Audio::isMusicPlaying() const { return false; }
+std::string Audio::currentMusic() const { return {}; }
+bool Audio::currentMusicLoops() const { return false; }
 void Audio::update(float) {}
 void Audio::playSound(const std::string&, float, float) { m_impl->warn("engine compilada sem audio (EASYRPG_AUDIO=OFF)"); }
 void Audio::playMusic(const std::string&, bool, float) { m_impl->warn("engine compilada sem audio (EASYRPG_AUDIO=OFF)"); }

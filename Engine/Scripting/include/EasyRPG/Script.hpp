@@ -140,6 +140,9 @@ protected:
     void setMusicPitch(float pitch) { game().audio().setMusicPitch(pitch); }
     void pauseMusic() { game().audio().pauseMusic(); }
     void resumeMusic() { game().audio().resumeMusic(); }
+    /// Arquivo da musica tocando agora ("" se nenhuma) e se ela repete: para retomar a trilha depois de um video.
+    std::string currentMusic() { return game().audio().currentMusic(); }
+    bool        currentMusicLoops() { return game().audio().currentMusicLoops(); }
 
     /// Tempo: after(2.0f, [this] { ... }) roda uma vez depois de 2 s; every(...) repete. cancelTimers() para tudo.
     void after(float seconds, std::function<void()> action) { m_timers.push_back({seconds, seconds, false, std::move(action)}); }

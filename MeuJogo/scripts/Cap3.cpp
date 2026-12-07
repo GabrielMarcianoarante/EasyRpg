@@ -99,6 +99,7 @@ class Cap3Obj : public Cinema
     std::vector<Slide> flashback()
     {
         std::vector<Slide> s = {Cartao("VINTE ANOS ATRAS", "A NOITE DO RITUAL"),
+            Video("cap3_ritual", 888, 12.f), // cutscene em video do ritual na floresta
             S("Anselmo", "Eliseu, volta pra casa. Isso nao e coisa de mineiro.", "padre.png", "fantasma.png", 0, 3),
             S("Eliseu", "Padre, eu so tenho uma coisa que vale o risco. Ela esta em casa, com a lamparina acesa.", "padre.png", "fantasma.png", 0, 3),
             S("???", "A Reliquia, padre. Ou o homem.", "ocultista.png", nullptr, 1, 1),

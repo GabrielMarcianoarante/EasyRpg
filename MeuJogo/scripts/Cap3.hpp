@@ -7,6 +7,7 @@
 #include <EasyRPG.hpp>
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
 #include <functional>
 #include <string>
 #include <vector>
@@ -21,6 +22,9 @@ struct Slide
     int         fx = 0;         // 1 flash vermelho, 2 tremer, 3 flash branco
     int         fundo = 0;      // 0 noite, 1 vermelho escuro, 2 preto, 3 sepia (passado)
     bool        cartao = false; // cartao de capitulo: quem = titulo, texto = subtitulo
+    std::string video;          // slide de VIDEO: nome-base dos quadros em assets/ (<video>_f0001.jpg ... e <video>.ogg)
+    int         quadros = 0;    // quantos quadros o video tem
+    float       fps = 12.f;     // quadros por segundo em que foi convertido
 };
 
 inline Slide S(std::string quem, std::string texto, const char* img = nullptr, const char* img2 = nullptr, int fx = 0, int fundo = 0)
@@ -32,6 +36,13 @@ inline Slide N(std::string texto, const char* img = nullptr, const char* img2 = 
 inline Slide Cartao(std::string titulo, std::string sub, int fundo = 2)
 {
     Slide s; s.quem = std::move(titulo); s.texto = std::move(sub); s.fundo = fundo; s.cartao = true;
+    return s;
+}
+
+// Slide de video em tela cheia: Video("cap3_ritual", 888, 12.f). Enter pula depois de 3 s. A musica de antes volta no fim.
+inline Slide Video(std::string base, int quadros, float fps = 12.f)
+{
+    Slide s; s.video = std::move(base); s.quadros = quadros; s.fps = fps; s.fundo = 2;
     return s;
 }
 
@@ -53,6 +64,33 @@ protected:
     int                   idx_ = -1;
     float                 t_ = 0.f;
 
+    std::string           vAntes_;
+    bool                  vAntesLoop_ = true;
+    float                 vAntesVol_ = 100.f;
+    int                   vUlt_ = -1;
+
+    static std::string vNome(const std::string& base, int i)
+    {
+        char b[24];
+        std::snprintf(b, sizeof b, "_f%04d.jpg", i + 1);
+        return base + b;
+    }
+    void iniciarVideo(const Slide& s)
+    {
+        vAntes_ = currentMusic(); vAntesLoop_ = currentMusicLoops(); vAntesVol_ = musicVolume();
+        stopMusic();
+        playMusic(s.video + ".ogg", false, 100.f);
+        vUlt_ = -1;
+    }
+    void terminarVideo(const Slide& s)
+    {
+        stopMusic();
+        if (vUlt_ >= 0) game().resources().unload(vNome(s.video, vUlt_)); // nao deixa os quadros na memoria
+        vUlt_ = -1;
+        if (!vAntes_.empty()) playMusic(vAntes_, vAntesLoop_, vAntesVol_); // volta a trilha que tocava antes
+        vAntes_.clear();
+    }
+
     bool cinemaAtivo() const { return idx_ >= 0; }
 
     void tocar(std::vector<Slide> s, std::function<void()> fim = nullptr)
@@ -65,10 +103,16 @@ protected:
         som();
     }
 
-    void som() { const int fx = slides_[idx_].fx; if (fx == 1 || fx == 3) playSound("blip.wav", 100.f, 0.4f); }
+    void som()
+    {
+        if (!slides_[idx_].video.empty()) { iniciarVideo(slides_[idx_]); return; }
+        const int fx = slides_[idx_].fx;
+        if (fx == 1 || fx == 3) playSound("blip.wav", 100.f, 0.4f);
+    }
 
     void proximo()
     {
+        if (!slides_[idx_].video.empty()) terminarVideo(slides_[idx_]);
         ++idx_; t_ = 0.f;
         if (idx_ >= static_cast<int>(slides_.size()))
         {
@@ -111,6 +155,17 @@ protected:
         const bool enter = keyPressed(Key::Enter) || keyPressed(Key::Space);
 
         drawRect(0, 0, sz.x, sz.y, fundos[std::clamp(s.fundo, 0, 3)]);
+
+        if (!s.video.empty()) // slide de video: quadros JPG em tela cheia, no ritmo do fps
+        {
+            const int   i = std::clamp(static_cast<int>(t_ * s.fps), 0, std::max(0, s.quadros - 1));
+            const float w = std::min(sz.x, sz.y * 16.f / 9.f), h = w * 9.f / 16.f;
+            drawImage(vNome(s.video, i), (sz.x - w) / 2.f, (sz.y - h) / 2.f, w, h);
+            if (vUlt_ >= 0 && vUlt_ != i) game().resources().unload(vNome(s.video, vUlt_));
+            vUlt_ = i;
+            if (t_ * s.fps >= static_cast<float>(s.quadros) || (t_ > 3.f && enter)) proximo();
+            return;
+        }
         const auto centro = [&](const std::string& t, float y, float esc, easyrpg::UiColor c)
         { drawText(t, (sz.x - canvas().textWidth(t, esc)) / 2.f, y, c, esc); };
 

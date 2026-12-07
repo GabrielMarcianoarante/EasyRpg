@@ -81,6 +81,11 @@ class Cap3Viuva : public CenaMapa
             faz([this, L] { faca = spawn("faca_cena", "faca.png", L.x - 8.f, L.y - 6.f); faca.setLayer(80); som(60.f, 1.6f); }),
             esperar(1.1f),
             anda(&o[0], Hh.x + 14.f, Hh.y + 6.f, 95.f),
+            // ---- CUTSCENE EM VIDEO: o jogo pausa, o padre mata a viuva, e a gente volta para a mina
+            anim(&fade_, 1.f, 0.7f),
+            video("cap3_final", 1116, 12.f),
+            faz([this] { fade_ = 1.f; }),
+            anim(&fade_, 0.f, 0.9f),
             faz([this, Hh] {
                 flashR_ = 1.f; tremor_ = 6.f; som(100.f, 0.3f);
                 corte = spawn("corte_cena", "corte.png", Hh.x - 6.f, Hh.y - 8.f); corte.setLayer(90);
